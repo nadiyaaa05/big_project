@@ -1,14 +1,32 @@
 <?php
 
+use App\Http\Controllers\Auth\LoginController;
+use App\Http\Controllers\Auth\RegisterController;
+use App\Http\Controllers\DashboardController;
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\RegisterController;
 
 Route::get('/', function () {
     return view('welcome');
 });
 
-Route::middleware('guest')->group(function(){
-    Route::get('/register', [RegisterController::class, 'create'])->name('auth.register');
-
+Route::middleware('guest')->group(function () {
+    Route::get('/register', [RegisterController::class, 'create'])->name('register.index');
     Route::post('/register', [RegisterController::class, 'store'])->name('register.store');
+    Route::get('/login', [LoginController::class, 'create'])->name('login');
+    Route::post('/login', [LoginController::class, 'store'])->name('login.store');
+});
+
+// Route::middleware('auth')->group(function () {
+//     Route::post('/logout', [LoginController::class, 'destroy'])->name('logout');
+// });
+
+// Route::middleware('auth')->group(function () {});
+
+Route::middleware('auth')->group(function () {
+    Route::get('/', function () {
+        return view('customer.dashboard');
+    })->name('customer.dashboard');
+    Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
+
+    Route::post('logout', [LoginController::class, 'destroy'])->name('logout');
 });

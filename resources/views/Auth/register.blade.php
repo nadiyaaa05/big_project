@@ -101,7 +101,7 @@
 
         <p class="text-center text-sm text-stone-500 mt-6">
             Sudah punya akun?
-            <a href="{{ route('auth.register') }}"
+            <a href="{{ route('login') }}"
                 class="text-green-700 font-semibold hover:underline">
                 Login
             </a>
