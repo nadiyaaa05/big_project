@@ -3,6 +3,7 @@
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\PeralatanController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -29,4 +30,10 @@ Route::middleware('auth')->group(function () {
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
 
     Route::post('logout', [LoginController::class, 'destroy'])->name('logout');
+
+    Route::resource('peralatan', PeralatanController::class);
+
+    Route::get('/kategori', [])
 });
+
+Route::resource('peralatan', PeralatanController::class);

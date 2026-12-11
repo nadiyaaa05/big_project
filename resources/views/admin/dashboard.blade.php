@@ -77,37 +77,46 @@
 
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
 
-                <div class="bg-white p-5 rounded-xl shadow-sm border">
+            <a href="{{ route('peralatan.index') }}" class="bg-white p-5 rounded-xl hover:shadow-lg hover:border-green-600 border shadow-sm transition duration-200 group">
+                <div class="bg-white p-5 rounded-xl">
                     <div class="text-3xl mb-3">📂</div>
                     <h4 class="font-semibold">Kategori Peralatan</h4>
                     <p class="text-sm text-stone-500 mt-2">
                         Kelola kategori peralatan outdoor.
                     </p>
+                    
                 </div>
+            </a>
 
-                <div class="bg-white p-5 rounded-xl shadow-sm border">
+            <a href="{{ route('peralatan.index') }}" class="bg-white p-5 rounded-xl hover:shadow-lg hover:border-green-600 border shadow-sm transition duration-200 group">
+                <div class="bg-white p-5 rounded-xl">
                     <div class="text-3xl mb-3">🎒</div>
                     <h4 class="font-semibold">Data Peralatan</h4>
                     <p class="text-sm text-stone-500 mt-2">
                         Kelola inventaris peralatan.
                     </p>
                 </div>
+            </a>
 
-                <div class="bg-white p-5 rounded-xl shadow-sm border">
+            <a href="{{ route('peralatan.index') }}" class="bg-white p-5 rounded-xl hover:shadow-lg hover:border-green-600 border shadow-sm transition duration-200 group">
+                <div class="bg-white p-5 rounded-xl">
                     <div class="text-3xl mb-3">🏕️</div>
                     <h4 class="font-semibold">Paket Penyewaan</h4>
                     <p class="text-sm text-stone-500 mt-2">
                         Kelola paket rental outdoor.
                     </p>
                 </div>
-
-                <div class="bg-white p-5 rounded-xl shadow-sm border">
+            </a>
+            
+            <a href="{{ route('peralatan.index') }}" class="bg-white p-5 rounded-xl hover:shadow-lg hover:border-green-600 border shadow-sm transition duration-200 group">
+                <div class="bg-white p-5 rounded-xl">
                     <div class="text-3xl mb-3">📝</div>
                     <h4 class="font-semibold">Transaksi Penyewaan</h4>
                     <p class="text-sm text-stone-500 mt-2">
                         Kelola transaksi penyewaan.
                     </p>
                 </div>
+            </a>
 
             </div>
         </div>
