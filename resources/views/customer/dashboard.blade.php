@@ -1,25 +1,25 @@
-
 <!DOCTYPE html>
 <html lang="id">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dashboard Customer - Outdoor Rental</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
+
 <body class="bg-stone-100 min-h-screen">
 
     <!-- Navbar -->
     <nav class="bg-green-800 text-white px-6 py-4 flex justify-between items-center">
-        <h1 class="text-xl font-bold">Outdoor Rental</h1>
+        <h1 class="text-xl font-bold">DJDtrck Rental</h1>
 
         <div class="flex items-center gap-4">
             <span class="text-sm">{{ $user->name }}</span>
 
             <form action="{{ route('logout') }}" method="POST">
                 @csrf
-                <button type="submit"
-                    class="bg-red-500 hover:bg-red-600 px-4 py-2 rounded-lg text-sm">
+                <button type="submit" class="bg-red-500 hover:bg-red-600 px-4 py-2 rounded-lg text-sm">
                     Logout
                 </button>
             </form>
@@ -95,4 +95,5 @@
     </main>
 
 </body>
+
 </html>

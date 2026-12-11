@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Peralatan extends Model
 {
@@ -15,4 +16,9 @@ class Peralatan extends Model
         'kondisi',
         'keterangan',
     ];
+
+    public function kategori(): BelongsTo
+    {
+        return $this->belongsTo(kategori::class, 'kategori_id');
+    }
 }
