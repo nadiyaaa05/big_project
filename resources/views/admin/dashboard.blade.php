@@ -44,6 +44,25 @@
                 <span class="hidden sm:inline-block text-xs text-gray-500">
                     MANAGEMENT
                 </span>
+
+                <a href="{{ route('peralatan.index') }}" class="block bg-white p-5 rounded-xl shadow-sm border hover:shadow-lg hover:border-green-600 transition duration-200">
+
+                    <div class="text-3xl mb-3">🎒</div>
+
+                    <h4 class="font-semibold text-stone-800">
+                        Data Peralatan
+                    </h4>
+
+                    <p class="text-sm text-stone-500 mt-2">
+                        Kelola inventaris peralatan camping dan outdoor.
+                    </p>
+
+                    <div class="mt-4">
+                        <span class="bg-green-800 text-white px-4 py-2 rounded-lg text-sm">
+                            Kelola Data
+                        </span>
+                    </div>
+                </a>
             </div>
 
 
