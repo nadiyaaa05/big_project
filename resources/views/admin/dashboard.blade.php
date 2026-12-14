@@ -45,7 +45,8 @@
                     MANAGEMENT
                 </span>
 
-                <a href="{{ route('peralatan.index') }}" class="block bg-white p-5 rounded-xl shadow-sm border hover:shadow-lg hover:border-green-600 transition duration-200">
+                {{-- <a href="{{ route('peralatan.index') }}"
+                    class="block bg-white p-5 rounded-xl shadow-sm border hover:shadow-lg hover:border-green-600 transition duration-200">
 
                     <div class="text-3xl mb-3">🎒</div>
 
@@ -62,7 +63,7 @@
                             Kelola Data
                         </span>
                     </div>
-                </a>
+                </a> --}}
             </div>
 
 
@@ -70,7 +71,7 @@
 
 
                 <!-- Kategori Peralatan -->
-                <a href="{{ route('admin.kategori.index') }}"
+                <a href="#"
                     class="group bg-[#242424] border border-white/10 rounded-xl p-6 hover:border-red-500 hover:bg-[#292222] hover:-translate-y-1 hover:shadow-lg hover:shadow-red-950/20 transition duration-300">
 
                     <div class="flex items-center justify-between mb-5">

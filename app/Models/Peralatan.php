@@ -10,15 +10,15 @@ class Peralatan extends Model
     protected $fillable = [
         'kode_peralatan',
         'nama_peralatan',
+        'harga_sewa',
         'kategori',
-        'harga sewa',
         'stok',
         'kondisi',
         'keterangan',
     ];
 
-    public function kategori(): BelongsTo
-    {
-        return $this->belongsTo(kategori::class, 'kategori_id');
-    }
+    // public function kategori(): BelongsTo
+    // {
+    //     return $this->belongsTo(kategori::class, 'kategori_id');
+    // }
 }

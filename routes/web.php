@@ -32,13 +32,12 @@ Route::middleware('auth')->group(function () {
 
     Route::post('logout', [LoginController::class, 'destroy'])->name('logout');
 
-    Route::resource('peralatan', PeralatanController::class);
+    // Route::get('/kategori', [KategoriController::class]);
 
-    Route::get('/kategori', [KategoriController::class]);
-
-    Route::prefix('admin')->name('admin.')->group(function () {
-        Route::resource('kategori', KategoriController::class)->except(['show']);
-    });
+    // Route::prefix('admin')->name('admin.')->group(function () {
+    // Route::resource('kategori', KategoriController::class);
+    // });
+    Route::resource('/peralatan', PeralatanController::class);
 });
 
-Route::resource('peralatan', PeralatanController::class);
+// Route::resource('peralatan', PeralatanController::class);
