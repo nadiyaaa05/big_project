@@ -4,8 +4,9 @@ use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\KategoriController;
-use App\Http\Controllers\PeralatanController;
 use App\Http\Controllers\PaketPenyewaanController;
+use App\Http\Controllers\PeralatanController;
+use App\Http\Controllers\ProfilController;
 use App\Http\Controllers\TransaksiController;
 use Illuminate\Support\Facades\Route;
 
@@ -32,6 +33,10 @@ Route::middleware('auth')->group(function () {
     // })->name('customer.dashboard');
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
 
+    // route profil customer
+    Route::get('/profil', [ProfilController::class, 'edit'])->name('profile.edit');
+    Route::put('/profil', [ProfilController::class, 'update'])->name('profile.update');
+
     Route::post('logout', [LoginController::class, 'destroy'])->name('logout');
 
     Route::resource('admin/kategori', KategoriController::class);
@@ -46,7 +51,7 @@ Route::middleware('auth')->group(function () {
 
     Route::resource('transaksi', TransaksiController::class);
 
-    Route::resource('paket-penyewaan',PaketPenyewaanController::class);
+    Route::resource('paket-penyewaan', PaketPenyewaanController::class);
 
     Route::resource('transaksi', TransaksiController::class);
 });
