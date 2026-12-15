@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\PaketPenyewaan;
 use Illuminate\Http\Request;
 
 class PaketPenyewaanController extends Controller
@@ -9,9 +10,19 @@ class PaketPenyewaanController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(Request $request)
     {
-        //
+        $user = auth()->user();
+
+        $pakets = PaketPenyewaan::with('peralatan')
+            ->when($request->search, function ($query, $search) {
+                $query->where('nama_paket', 'like', "%{$search}%");
+            })
+            ->latest()
+            ->paginate(10)
+            ->withQueryString();
+
+        return view('admin.paket_sewa.index', compact('pakets', 'user'));
     }
 
     /**
@@ -19,7 +30,9 @@ class PaketPenyewaanController extends Controller
      */
     public function create()
     {
-        //
+        $peralatans = Peralatan::OrderBy('nama_peralatan')->get();
+
+        return view('admin.paket_sewa.create', compact('peralatans'));
     }
 
     /**

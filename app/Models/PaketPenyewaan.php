@@ -3,23 +3,19 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 
 class PaketPenyewaan extends Model
 {
     protected $fillable = [
         'nama_paket',
+        'peralatan_id',
         'harga',
         'lama_sewa',
-        'keterangan',
+
     ];
 
-    public function peralatan(): BelongsToMany
+    public function paketPenyewaans()
     {
-        return $this->BelongsToMany(
-            'paket_peralatan',
-            'paket_penyewaan_id',
-            'peralatan_id',
-        )->withPivot('jumlah')->withTimestamps();
+        return $this->hasMany(PaketPenyewaan::class);
     }
 }
