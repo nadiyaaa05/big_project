@@ -13,7 +13,7 @@
             Tambah Data Peralatan
         </h1>
 
-        <form action="{{ route('peralatan.store') }}" method="POST">
+        <form action="{{ route('peralatan.store') }}" method="POST" enctype="multipart/form-data">
             @csrf
 
             @include('peralatan._form')

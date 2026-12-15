@@ -54,7 +54,7 @@ class PeralatanSeeder extends Seeder
                 ['kode_peralatan' => $item[0]],
                 [
                     'nama_peralatan' => $item[1],
-                    'kategori_id' => $kategori->id,
+                    'kategori' => $kategori->name,
                     'harga_sewa' => $item[3],
                     'stok' => $item[4],
                     'kondisi' => 'Baik',

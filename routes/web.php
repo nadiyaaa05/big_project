@@ -5,6 +5,8 @@ use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\KategoriController;
 use App\Http\Controllers\PeralatanController;
+use App\Http\Controllers\PaketPenyewaanController;
+use App\Http\Controllers\TransaksiController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -32,12 +34,21 @@ Route::middleware('auth')->group(function () {
 
     Route::post('logout', [LoginController::class, 'destroy'])->name('logout');
 
+    Route::resource('admin/kategori', KategoriController::class);
     // Route::get('/kategori', [KategoriController::class]);
 
     // Route::prefix('admin')->name('admin.')->group(function () {
     // Route::resource('kategori', KategoriController::class);
     // });
     Route::resource('/peralatan', PeralatanController::class);
+
+    Route::resource('paket-penyewaan', PaketPenyewaanController::class);
+
+    Route::resource('transaksi', TransaksiController::class);
+
+    Route::resource('paket-penyewaan',PaketPenyewaanController::class);
+
+    Route::resource('transaksi', TransaksiController::class);
 });
 
 // Route::resource('peralatan', PeralatanController::class);

@@ -25,7 +25,7 @@
 
         <div class="bg-white rounded-xl shadow-sm border p-6">
 
-            <form action="{{ route('admin.kategori.store') }}" method="POST">
+            <form action="{{ route('kategori.store') }}" method="POST">
                 @csrf
 
                 <div class="mb-5">
@@ -56,7 +56,7 @@
 
                 <div class="flex justify-end gap-3">
 
-                    <a href="{{ route('admin.kategori.index') }}"
+                    <a href="{{ route('kategori.index') }}"
                         class="bg-stone-200 hover:bg-stone-300 px-5 py-3 rounded-lg">
                         Batal
                     </a>

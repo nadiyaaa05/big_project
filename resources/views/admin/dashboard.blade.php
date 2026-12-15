@@ -71,7 +71,7 @@
 
 
                 <!-- Kategori Peralatan -->
-                <a href="#"
+                <a href="{{ route('kategori.index') }}"
                     class="group bg-[#242424] border border-white/10 rounded-xl p-6 hover:border-red-500 hover:bg-[#292222] hover:-translate-y-1 hover:shadow-lg hover:shadow-red-950/20 transition duration-300">
 
                     <div class="flex items-center justify-between mb-5">
@@ -137,7 +137,7 @@
 
 
                 <!-- Paket Penyewaan -->
-                <a href="#"
+                <a href="{{ route('paket-penyewaan.index') }}"
                     class="group bg-[#242424] border border-white/10 rounded-xl p-6 hover:border-red-500 hover:bg-[#292222] hover:-translate-y-1 hover:shadow-lg hover:shadow-red-950/20 transition duration-300">
 
                     <div class="flex items-center justify-between mb-5">
@@ -170,7 +170,7 @@
 
 
                 <!-- Transaksi Penyewaan -->
-                <a href="#"
+                <a href="{{ route('transaksi.index') }}"
                     class="group bg-[#242424] border border-white/10 rounded-xl p-6 hover:border-red-500 hover:bg-[#292222] hover:-translate-y-1 hover:shadow-lg hover:shadow-red-950/20 transition duration-300">
 
                     <div class="flex items-center justify-between mb-5">

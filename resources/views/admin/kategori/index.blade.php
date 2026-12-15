@@ -39,7 +39,7 @@
                 </p>
             </div>
 
-            <a href="{{ route('admin.kategori.create') }}"
+            <a href="{{ route('kategori.create') }}"
                 class="bg-red-600 hover:bg-red-700 text-white px-4 py-2.5 rounded-lg text-sm font-semibold transition duration-200">
                 + Tambah Kategori
             </a>

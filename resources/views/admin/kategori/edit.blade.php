@@ -25,7 +25,7 @@
 
         <div class="bg-white rounded-xl shadow-sm border p-6">
 
-            <form action="{{ route('admin.categories.update', $category->id) }}" method="POST">
+            <form action="{{ route('categories.update', $category->id) }}" method="POST">
 
                 @csrf
                 @method('PUT')

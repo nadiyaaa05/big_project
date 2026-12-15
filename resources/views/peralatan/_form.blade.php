@@ -73,6 +73,33 @@
     </div>
 
     <div class="md:col-span-2">
+        <label class="block mb-2 font-medium">Gambar Peralatan</label>
+
+        <input type="file" name="gambar" id="gambar" accept="image/*" class="w-full border rounded-lg p-3" onchance="previewGambar(event)">
+
+        <div class="mt-4">
+            <img id="preview" src="{{ isset($peralatan) && $peralatan->gambar ? asset('storage/' . $peralatan->gambar) : '' }}"
+            class="{{ isset($peralatan) && $peralatan->gambar ? '' : 'hidden' }} w-40 h-40 object-cover rounded-lg border">
+        </div>
+
+        @error('gambar')
+            <p class="text-red-500 text-sm">{{ $message }}</p>
+        @enderror
+    </div>
+
+    <script>
+        function previewGambar(event) {
+            const gambar = event.target.files[0];
+            const preview = document.getElementById('preview');
+
+            if (gambar) {
+                preview.src = URL.createObjectURL(gambar);
+                preview.classList.remove('hidden');
+            }
+        }
+    </script>
+
+    <div class="md:col-span-2">
         <label class="block mb-2 font-medium">Keterangan</label>
         <textarea name="keterangan" rows="3"
             class="w-full border rounded-lg p-3">{{ old('keterangan', $peralatan->keterangan ?? '') }}</textarea>
