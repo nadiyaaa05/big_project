@@ -14,7 +14,7 @@ return new class extends Migration
         Schema::create('paket_penyewaans', function (Blueprint $table) {
             $table->id();
             $table->string('nama_paket', 100)->unique();
-            $table->foreignId('peralatan_id')->constrained('peralatans')->cascadeOnUpdate()->restrictOnDelete();
+            $table->json('peralatan_id');
             $table->decimal('harga', 12, 2);
             $table->string('lama_sewa', 50);
             $table->string('keterangan')->nullable();

@@ -47,11 +47,11 @@ Route::middleware('auth')->group(function () {
     // });
     Route::resource('/peralatan', PeralatanController::class);
 
-    Route::resource('paket-penyewaan', PaketPenyewaanController::class);
+    Route::resource('paket', PaketPenyewaanController::class);
 
     Route::resource('transaksi', TransaksiController::class);
 
-    Route::resource('paket-penyewaan', PaketPenyewaanController::class);
+    // Route::resource('paket-penyewaan', PaketPenyewaanController::class);
 
     Route::resource('transaksi', TransaksiController::class);
 });

@@ -14,8 +14,7 @@ class PaketPenyewaan extends Model
 
     ];
 
-    public function paketPenyewaans()
-    {
-        return $this->hasMany(PaketPenyewaan::class);
-    }
+     protected $casts = [
+        'peralatan_id' => 'array',
+    ];
 }

@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\PaketPenyewaan;
+use App\Models\Peralatan;
 use Illuminate\Http\Request;
 
 class PaketPenyewaanController extends Controller
@@ -14,7 +15,7 @@ class PaketPenyewaanController extends Controller
     {
         $user = auth()->user();
 
-        $pakets = PaketPenyewaan::with('peralatan')
+        $pakets = PaketPenyewaan::query()
             ->when($request->search, function ($query, $search) {
                 $query->where('nama_paket', 'like', "%{$search}%");
             })
@@ -40,31 +41,73 @@ class PaketPenyewaanController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        $validatedData = $request->validate([
+            'nama_paket' => 'required|string|max:100|unique:paket_penyewaans,nama_paket',
+            'peralatan_id' => 'required|array|min:1',
+            'peralatan_id.*' => 'required|exists:peralatans,id',
+            'harga' => 'required|numeric|min:0',
+            'lama_sewa' => 'required|integer|min:1',
+        ]);
+
+        PaketPenyewaan::create($validatedData);
+
+        return redirect()->route('paket.index')->with('success', 'Paket penyewaan berhasil ditambahkan.');
     }
 
     /**
      * Display the specified resource.
      */
-    public function show(string $id)
+    public function show($id)
     {
-        //
+        $user = auth()->user();
+
+        $paket = PaketPenyewaan::findOrFail($id);
+
+        // Mengambil data peralatan berdasarkan ID JSON
+        $peralatans = Peralatan::whereIn('id', $paket->peralatan_id ?? [])->get();
+
+        return view('admin.paket_sewa.show', compact('paket', 'peralatans', 'user'));
     }
 
     /**
      * Show the form for editing the specified resource.
      */
-    public function edit(string $id)
+    public function edit($id)
     {
-        //
+        $user = auth()->user();
+
+        $paket = PaketPenyewaan::findOrFail($id);
+
+        $peralatans = Peralatan::all();
+
+        return view('admin.paket_sewa.edit', compact('paket', 'peralatans', 'user'));
     }
 
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, string $id)
+    public function update(Request $request, $id)
     {
-        //
+        $paket = PaketPenyewaan::findOrFail($id);
+
+        $validatedData = $request->validate([
+            'nama_paket' => 'required|string|max:100|unique:paket_penyewaans,nama_paket,' . $id,
+            'peralatan_id' => 'required|array|min:1',
+            'peralatan_id.*' => 'required|exists:peralatans,id',
+            'harga' => 'required|numeric|min:0',
+            'lama_sewa' => 'required|integer|min:1',
+            'keterangan' => 'nullable|string',
+        ]);
+
+        $paket->update([
+            'nama_paket' => $validatedData['nama_paket'],
+            'peralatan_id' => $validatedData['peralatan_id'],
+            'harga' => $validatedData['harga'],
+            'lama_sewa' => $validatedData['lama_sewa'],
+            'keterangan' => $validatedData['keterangan'] ?? null,
+        ]);
+
+        return redirect()->route('paket.index')->with('success', 'Paket penyewaan berhasil diperbarui.');
     }
 
     /**
