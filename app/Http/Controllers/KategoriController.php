@@ -39,7 +39,7 @@ class KategoriController extends Controller
 
         kategori::create($validate);
 
-        return redirect()->route('admin.kategori.index')->with('success', 'Kategori berhasil ditambahkan');
+        return redirect()->route('kategori.index')->with('success', 'Kategori berhasil ditambahkan');
     }
 
     public function edit(kategori $kategori)
@@ -62,7 +62,7 @@ class KategoriController extends Controller
 
         $kategori->update($validate);
 
-        return redirect()->route('admin.kategori.index')->with('success', 'Kategori berhasil diperbarui');
+        return redirect()->route('kategori.index')->with('success', 'Kategori berhasil diperbarui');
     }
 
     // Menghapus kategori
@@ -71,11 +71,11 @@ class KategoriController extends Controller
         $isUsed = DB::table('equitments')->where('kategori_id', $kategori->id)->exists();
 
         if (isUsed) {
-            return redirect()->route('admin.kategori.index')->with('error', 'Kategori tidak dapat dihapus karena masih digunakan oleh data peralatan');
+            return redirect()->route('kategori.index')->with('error', 'Kategori tidak dapat dihapus karena masih digunakan oleh data peralatan');
         }
 
         $kategori->delete();
 
-        return redirect()->route('admin.kategori.index')->with('success', 'Kategori berhasil dihapus!!');
+        return redirect()->route('kategori.index')->with('success', 'Kategori berhasil dihapus!!');
     }
 }

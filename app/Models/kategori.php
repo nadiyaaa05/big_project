@@ -12,8 +12,8 @@ class kategori extends Model
         'description',
     ];
 
-    public function peralatan(): HasMany
+    public function peralatans(): HasMany
     {
-        return $this->hasMany(Peralatan::class, 'kategori_id');
+        return $this->hasMany(Peralatan::class);
     }
 }

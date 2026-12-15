@@ -3,15 +3,15 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Peralatan extends Model
 {
     protected $fillable = [
         'kode_peralatan',
         'nama_peralatan',
+        'kategori_id',
         'harga_sewa',
-        'kategori',
         'gambar',
         'stok',
         'kondisi',
@@ -28,8 +28,8 @@ class Peralatan extends Model
         )->withPivot('jumlah')->withtimestamps();
     }
 
-    // public function kategori(): BelongsTo
-    // {
-    //     return $this->belongsTo(kategori::class, 'kategori_id');
-    // }
+    public function kategori(): BelongsTo
+    {
+        return $this->belongsTo(kategori::class);
+    }
 }

@@ -1,6 +1,6 @@
-
 <!DOCTYPE html>
 <html lang="id">
+
 <head>
     <meta charset="UTF-8">
     <title>Data Peralatan - CampRent</title>
@@ -22,8 +22,7 @@
                 </p>
             </div>
 
-            <a href="{{ route('peralatan.create') }}"
-                class="bg-green-800 text-white px-5 py-3 rounded-lg">
+            <a href="{{ route('peralatan.create') }}" class="bg-green-800 text-white px-5 py-3 rounded-lg">
                 + Tambah Peralatan
             </a>
         </div>
@@ -37,23 +36,16 @@
 
         <!-- Pencarian -->
         <div class="bg-white p-5 rounded-xl shadow mb-6">
-            <form action="{{ route('peralatan.index') }}"
-                method="GET"
-                class="flex gap-3">
+            <form action="{{ route('peralatan.index') }}" method="GET" class="flex gap-3">
 
-                <input type="text"
-                    name="search"
-                    value="{{ request('search') }}"
-                    placeholder="Cari kode atau nama peralatan..."
-                    class="border rounded-lg px-4 py-3 flex-1">
+                <input type="text" name="search" value="{{ request('search') }}"
+                    placeholder="Cari kode atau nama peralatan..." class="border rounded-lg px-4 py-3 flex-1">
 
-                <button type="submit"
-                    class="bg-green-800 text-white px-5 rounded-lg">
+                <button type="submit" class="bg-green-800 text-white px-5 rounded-lg">
                     Cari
                 </button>
 
-                <a href="{{ route('peralatan.index') }}"
-                    class="bg-gray-500 text-white px-5 py-3 rounded-lg">
+                <a href="{{ route('peralatan.index') }}" class="bg-gray-500 text-white px-5 py-3 rounded-lg">
                     Reset
                 </a>
             </form>
@@ -63,7 +55,6 @@
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
 
             @forelse ($peralatans as $peralatan)
-
                 <div class="bg-white rounded-xl shadow overflow-hidden">
 
                     <!-- Gambar -->
@@ -71,8 +62,7 @@
 
                         @if ($peralatan->gambar)
                             <img src="{{ asset('storage/' . $peralatan->gambar) }}"
-                                alt="{{ $peralatan->nama_peralatan }}"
-                                class="w-full h-full object-cover">
+                                alt="{{ $peralatan->nama_peralatan }}" class="w-full h-full object-cover">
                         @else
                             <span class="text-gray-400">
                                 Gambar belum tersedia
@@ -85,7 +75,7 @@
                     <div class="p-5">
 
                         <p class="text-sm text-green-800 font-medium">
-                            {{ $peralatan->kategori }}
+                            {{ $peralatan->kategori->name }}
                         </p>
 
                         <h2 class="text-lg font-bold text-gray-800 mt-1">
@@ -126,15 +116,13 @@
                                 Edit
                             </a>
 
-                            <form action="{{ route('peralatan.destroy', $peralatan->id) }}"
-                                method="POST"
+                            <form action="{{ route('peralatan.destroy', $peralatan->id) }}" method="POST"
                                 onsubmit="return confirm('Yakin ingin menghapus data ini?')">
 
                                 @csrf
                                 @method('DELETE')
 
-                                <button type="submit"
-                                    class="bg-red-500 text-white px-3 py-2 rounded">
+                                <button type="submit" class="bg-red-500 text-white px-3 py-2 rounded">
                                     Hapus
                                 </button>
 
@@ -151,7 +139,6 @@
                 <div class="col-span-full bg-white p-6 rounded-xl text-center text-gray-500">
                     Data peralatan belum tersedia.
                 </div>
-
             @endforelse
 
         </div>
@@ -163,8 +150,7 @@
 
         <!-- Dashboard -->
         <div class="mt-6">
-            <a href="{{ route('dashboard') }}"
-                class="text-green-800 font-medium">
+            <a href="{{ route('dashboard') }}" class="text-green-800 font-medium">
                 ← Kembali ke Dashboard
             </a>
         </div>
@@ -172,4 +158,5 @@
     </div>
 
 </body>
+
 </html>

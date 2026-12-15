@@ -2,8 +2,8 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\kategori;
 use App\Models\Peralatan;
-use App\Models\Kategori;
 use Illuminate\Http\Request;
 
 class PeralatanController extends Controller
@@ -13,11 +13,12 @@ class PeralatanController extends Controller
      */
     public function index(Request $request)
     {
+        $categories = kategori::all();
         $peralatans = Peralatan::when($request->search, function ($query, $search) {
             $query->where('kode_peralatan', 'like', "%{$search}%")->orWhere('nama_peralatan', 'like', "%{$search}%");
         })->latest()->paginate(10);
 
-        return view('peralatan.index', compact('peralatans'));
+        return view('peralatan.index', compact('peralatans', 'categories'));
     }
 
     /**
@@ -25,8 +26,9 @@ class PeralatanController extends Controller
      */
     public function create()
     {
-        $kategoris = Kategori::all();
-        return view('peralatan.create', compact('kategoris'));
+        $categories = kategori::all();
+
+        return view('peralatan.create', compact('categories'));
     }
 
     /**
@@ -39,8 +41,7 @@ class PeralatanController extends Controller
         $request->validate([
             'kode_peralatan' => 'required|string|max:20|unique:peralatans,kode_peralatan',
             'nama_peralatan' => 'required|string|max:100',
-            // 'kategori_id' => 'required|exsists:kategoris,id',
-            'kategori' => 'string',
+            'kategori_id' => 'exists:kategoris,id',
             'harga_sewa' => 'required|numeric|min:0',
             'stok' => 'required|integer|min:0',
             'kondisi' => 'required|string|max:30',
@@ -72,7 +73,8 @@ class PeralatanController extends Controller
      */
     public function edit(Peralatan $peralatan)
     {
-        $kategoris = Kategori::all();
+        $kategoris = kategori::all();
+
         return view('peralatan.edit', compact('peralatan', 'kategoris'));
     }
 
@@ -94,7 +96,7 @@ class PeralatanController extends Controller
 
         $data = $request->except('gambar');
 
-        if  ($request->hasFile('gambar')) {
+        if ($request->hasFile('gambar')) {
             $data['gambar'] = $request->file('gambar')->store('peralatan', 'public');
         }
 
