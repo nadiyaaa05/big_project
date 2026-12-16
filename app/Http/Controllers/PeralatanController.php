@@ -73,9 +73,9 @@ class PeralatanController extends Controller
      */
     public function edit(Peralatan $peralatan)
     {
-        $kategoris = kategori::all();
+        $categories = kategori::all();
 
-        return view('peralatan.edit', compact('peralatan', 'kategoris'));
+        return view('peralatan.edit', compact('peralatan', 'categories'));
     }
 
     /**
@@ -86,7 +86,7 @@ class PeralatanController extends Controller
         $request->validate([
             'kode_peralatan' => 'required|string|max:20|unique:peralatans,kode_peralatan,'.$peralatan->id,
             'nama_peralatan' => 'required|string|max:100',
-            'kategori' => 'required|string',
+            'kategori_id' => 'exists:kategoris,id',
             'harga_sewa' => 'required|numeric|min:0',
             'stok' => 'required|integer|min:0',
             'kondisi' => 'required|string|max:30',

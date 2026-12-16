@@ -94,6 +94,18 @@
                 </label>
             </div>
 
+            <div class="text-end mb-3">
+                <a href="{{ route('password.request') }}" class="text-success text-decoration-none small">
+                    Lupa Password?
+                </a>
+            </div>
+
+            {{-- <div class="text-end mb-3">
+                <a href="{{ route('password.request') }}" class="text-success text-decoration-none small">
+                    Lupa Password?
+                </a>
+            </div> --}}
+
             <!-- Submit Button -->
             <button type="submit"
                 class="w-full bg-green-700 hover:bg-green-800 text-white font-semibold py-3 rounded-lg transition duration-200">
