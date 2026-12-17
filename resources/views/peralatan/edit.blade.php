@@ -6,7 +6,7 @@
     <title>Edit Peralatan - CampRent</title>
     <script src="https://cdn.tailwindcss.com"></script>
 </head>
-<body class="bg-ray-100 p-8">
+<body class="bg-gray-100 p-8">
 
     <div class="max-w-4xl mx-auto bg-white p-8 rounded-xl shadow">
 
@@ -14,7 +14,7 @@
             Edit Data Peralatan
         </h1>
 
-        <form action="{{ route('peralatan.update', $peralatan->id) }}" method="POST">
+        <form action="{{ route('peralatan.update', $peralatan->id) }}" method="POST" enctype="multipart/form-data">
 
             @csrf
             @method('PUT')

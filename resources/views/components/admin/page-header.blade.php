@@ -11,9 +11,7 @@
     </h2>
 
     <p class="text-gray-400 mt-2">
-        Selamat datang kembali,
-        <span class="text-red-400 font-semibold">{{ $user->name }}</span>.
-        Kelola sistem rental peralatan outdoor di sini.
+        Admin is back! 🔥 Cek rentalan, atur peralatan, dan pastikan semuanya aman terkendali.
     </p>
 
     <div class="w-16 h-1 bg-red-600 rounded-full mt-5"></div>

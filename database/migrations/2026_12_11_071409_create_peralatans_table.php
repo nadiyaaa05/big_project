@@ -16,7 +16,6 @@ return new class extends Migration
             $table->foreignId('kategori_id')->constrained('kategoris')->cascadeOnUpdate()->restrictOnDelete();
             $table->string('kode_peralatan', 20)->unique();
             $table->string('nama_peralatan', 100);
-            $table->string('kategori', 50);
             $table->string('harga_sewa', 12, 2);
             $table->string('stok')->default(0);
             $table->string('kondisi', 30);

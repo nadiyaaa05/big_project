@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\kategori;
 use App\Models\Peralatan;
 use Illuminate\Http\Request;
 
@@ -12,11 +13,12 @@ class PeralatanController extends Controller
      */
     public function index(Request $request)
     {
+        $categories = kategori::all();
         $peralatans = Peralatan::when($request->search, function ($query, $search) {
-            $query->where('kode_peralatan', 'like', "%search%")->orWhere('nama_peralatan', 'like', "%search%");
+            $query->where('kode_peralatan', 'like', "%{$search}%")->orWhere('nama_peralatan', 'like', "%{$search}%");
         })->latest()->paginate(10);
 
-        return  view('peralatan.index', compact('peralatans'));
+        return view('peralatan.index', compact('peralatans', 'categories'));
     }
 
     /**
@@ -24,7 +26,9 @@ class PeralatanController extends Controller
      */
     public function create()
     {
-        return view('peralatan.create');
+        $categories = kategori::all();
+
+        return view('peralatan.create', compact('categories'));
     }
 
     /**
@@ -32,17 +36,26 @@ class PeralatanController extends Controller
      */
     public function store(Request $request)
     {
+
+        // dd($request->all());
         $request->validate([
-            'kode_peralatan' => 'required|string|max:20|unique:peralatans',
+            'kode_peralatan' => 'required|string|max:20|unique:peralatans,kode_peralatan',
             'nama_peralatan' => 'required|string|max:100',
-            'kategori' => 'required|string|max:50',
+            'kategori_id' => 'exists:kategoris,id',
             'harga_sewa' => 'required|numeric|min:0',
             'stok' => 'required|integer|min:0',
             'kondisi' => 'required|string|max:30',
+            'gambar' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
             'keterangan' => 'nullable|string',
         ]);
 
-        Peralatan::create($request->all());
+        $data = $request->except('gambar');
+
+        if ($request->hasFile('gambar')) {
+            $data['gambar'] = $request->file('gambar')->store('peralatan', 'public');
+        }
+
+        Peralatan::create($data);
 
         return redirect()->route('peralatan.index')->with('success', 'Data peralatan berhasil ditambahkan!');
     }
@@ -52,7 +65,7 @@ class PeralatanController extends Controller
      */
     public function show(Peralatan $peralatan)
     {
-        return view('peralatan.show',compact('peralatan'));
+        return view('peralatan.show', compact('peralatan'));
     }
 
     /**
@@ -60,7 +73,9 @@ class PeralatanController extends Controller
      */
     public function edit(Peralatan $peralatan)
     {
-        return view('peralatan.edit', compact('peralatan'));
+        $categories = kategori::all();
+
+        return view('peralatan.edit', compact('peralatan', 'categories'));
     }
 
     /**
@@ -69,16 +84,23 @@ class PeralatanController extends Controller
     public function update(Request $request, Peralatan $peralatan)
     {
         $request->validate([
-            'kode_peralatan' => 'required|string|max:20|unique:peralatans, kode_peralatan,' . $peralatan->id,
+            'kode_peralatan' => 'required|string|max:20|unique:peralatans,kode_peralatan,'.$peralatan->id,
             'nama_peralatan' => 'required|string|max:100',
-            'kategori' => 'required|string|max:50',
+            'kategori_id' => 'exists:kategoris,id',
             'harga_sewa' => 'required|numeric|min:0',
             'stok' => 'required|integer|min:0',
             'kondisi' => 'required|string|max:30',
+            'gambar' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
             'keterangan' => 'nullable|string',
         ]);
 
-        $peralatan->update($request->all());
+        $data = $request->except('gambar');
+
+        if ($request->hasFile('gambar')) {
+            $data['gambar'] = $request->file('gambar')->store('peralatan', 'public');
+        }
+
+        $peralatan->update($data);
 
         return redirect()->route('peralatan.index')->with('success', 'Data peralatan berhasil diperbarui!');
     }
@@ -90,6 +112,6 @@ class PeralatanController extends Controller
     {
         $peralatan->delete();
 
-        return redirect()->route('peralatan.index')->with('success', 'Data peralatan berhasil diperbarui!');
+        return redirect()->route('peralatan.index')->with('success', 'Data peralatan berhasil dihapus!');
     }
 }
