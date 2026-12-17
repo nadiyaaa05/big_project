@@ -108,12 +108,12 @@
                                 <td class="p-4">
                                     <div class="flex justify-center gap-2">
 
-                                        <a href="#"
+                                        <a href="{{ route('kategori.edit', $category->id) }}"
                                             class="bg-yellow-500 hover:bg-yellow-600 text-white px-3 py-2 rounded-lg text-sm">
                                             Edit
                                         </a>
 
-                                        <form action="#" method="POST"
+                                        <form action="{{ route('kategori.destroy', $category->id) }}" method="POST"
                                             onsubmit="return confirm('Yakin ingin menghapus kategori ini?')">
 
                                             @csrf

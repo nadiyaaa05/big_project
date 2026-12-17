@@ -7,22 +7,22 @@
     <script src="https://cdn.tailwindcss.com"></script>
 </head>
 
-<body class="bg-gray-100 p-8">
+<body class="bg-[#111111] min-h-screen p-8 text-white">
 
-    <div class="max-w-7xl mx-auto">
+    <div class="max-w-7xl mx-auto bg-[#222222] border border-[#393939] rounded-xl shadow">
 
         <!-- Header -->
         <div class="flex justify-between items-center mb-6">
             <div>
-                <h1 class="text-3xl font-bold text-gray-800">
+                <h1 class="text-3xl font-bold text-red-600 mt-1 ml-2">
                     Data Peralatan
                 </h1>
-                <p class="text-gray-500 mt-1">
+                <p class="text-white-500 mt-1 ml-2">
                     Kelola inventaris peralatan camping.
                 </p>
             </div>
 
-            <a href="{{ route('peralatan.create') }}" class="bg-green-800 text-white px-5 py-3 rounded-lg">
+            <a href="{{ route('peralatan.create') }}" class="bg-green-800 text-white px-5 py-3 rounded-lg mr-2">
                 + Tambah Peralatan
             </a>
         </div>
@@ -35,24 +35,25 @@
         @endif
 
         <!-- Pencarian -->
-        <div class="bg-white p-5 rounded-xl shadow mb-6">
+        <div class=" rounded-xl shadow mb-6">
             <form action="{{ route('peralatan.index') }}" method="GET" class="flex gap-3">
 
                 <input type="text" name="search" value="{{ request('search') }}"
-                    placeholder="Cari kode atau nama peralatan..." class="border rounded-lg px-4 py-3 flex-1">
+                    placeholder="Cari kode atau nama peralatan..."
+                    class="border ml-2 rounded-lg px-4 py-3 flex-1 text-black">
 
                 <button type="submit" class="bg-green-800 text-white px-5 rounded-lg">
                     Cari
                 </button>
 
-                <a href="{{ route('peralatan.index') }}" class="bg-gray-500 text-white px-5 py-3 rounded-lg">
+                <a href="{{ route('peralatan.index') }}" class="bg-gray-500 text-white px-3 py-3 mr-2 rounded-lg">
                     Reset
                 </a>
             </form>
         </div>
 
         <!-- Grid Peralatan -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 ml-3">
 
             @forelse ($peralatans as $peralatan)
                 <div class="bg-white rounded-xl shadow overflow-hidden">
@@ -149,8 +150,8 @@
         </div>
 
         <!-- Dashboard -->
-        <div class="mt-6">
-            <a href="{{ route('dashboard') }}" class="text-green-800 font-medium">
+        <div class="mt-6 mb-2">
+            <a href="{{ route('dashboard') }}" class="text-green-800 font-medium ml-3">
                 ← Kembali ke Dashboard
             </a>
         </div>

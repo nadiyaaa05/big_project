@@ -37,6 +37,8 @@ return [
 
     'mailers' => [
 
+        // mail transfer protocol
+        // mengirim email
         'smtp' => [
             'transport' => 'smtp',
             'scheme' => env('MAIL_SCHEME', 'smtp'),

@@ -3,7 +3,7 @@
     <div>
         <label class="block mb-2 font-medium">Kode Peralatan</label>
         <input type="text" name="kode_peralatan" value="{{ old('kode_peralatan', $peralatan->kode_peralatan ?? '') }}"
-            class="w-full border rounded-lg p-3" required>
+            class="w-full border rounded-lg p-3 text-black" required>
         @error('kode_peralatan')
             <p class="text-red-500 text-sm">{{ $message }}</p>
         @enderror
@@ -12,7 +12,7 @@
     <div>
         <label class="block mb-2 font-medium">Nama Peralatan</label>
         <input type="text" name="nama_peralatan" value="{{ old('nama_peralatan', $peralatan->nama_peralatan ?? '') }}"
-            class="w-full border rounded-lg p-3" required>
+            class="w-full border rounded-lg p-3 text-black" required>
         @error('nama_peralatan')
             <p class="text-red-500 text-sm">{{ $message }}</p>
         @enderror
@@ -20,7 +20,7 @@
 
     <div>
         <label class="block mb-2 font-medium">Kategori</label>
-        <select name="kategori_id" class="w-full border rounded-lg p-3" required>
+        <select name="kategori_id" class="w-full text-black border rounded-lg p-3" required>
             <option value="">Pilih Kategori</option>
             @foreach ($categories as $category)
                 <option value="{{ $category->id }}">{{ $category->name }}</option>
@@ -34,7 +34,7 @@
     <div>
         <label class="block mb-2 font-medium">Harga Sewa per Hari (Rp)</label>
         <input type="number" name="harga_sewa" value="{{ old('harga_sewa', $peralatan->harga_sewa ?? '') }}"
-            class="w-full border rounded-lg p-3" min="0" required>
+            class="w-full text-black border rounded-lg p-3" min="0" required>
         @error('harga_sewa')
             <p class="text-red-500 text-sm">{{ $message }}</p>
         @enderror
@@ -43,7 +43,7 @@
     <div>
         <label class="block mb-2 font-medium">Stok</label>
         <input type="number" name="stok" value="{{ old('stok', $peralatan->stok ?? '') }}"
-            class="w-full border rounded-lg p-3" min="0" required>
+            class="w-full text-black border rounded-lg p-3" min="0" required>
         @error('stok')
             <p class="text-red-500 text-sm">{{ $message }}</p>
         @enderror
@@ -51,7 +51,7 @@
 
     <div>
         <label class="block mb-2 font-medium">Kondisi</label>
-        <select name="kondisi" class="w-full border rounded-lg p-3" required>
+        <select name="kondisi" class="w-full text-black border rounded-lg p-3" required>
             <option value="">Pilih Kondisi</option>
             @foreach (['Baik', 'Rusak', 'Perlu Perbaikan'] as $kondisi)
                 <option value="{{ $kondisi }}"
@@ -96,7 +96,7 @@
 
     <div class="md:col-span-2">
         <label class="block mb-2 font-medium">Keterangan</label>
-        <textarea name="keterangan" rows="3" class="w-full border rounded-lg p-3">{{ old('keterangan', $peralatan->keterangan ?? '') }}</textarea>
+        <textarea name="keterangan" rows="3" class="w-full text-black border rounded-lg p-3">{{ old('keterangan', $peralatan->keterangan ?? '') }}</textarea>
         @error('keterangan')
             <p class="text-red-500 text-sm">{{ $message }}</p>
         @enderror

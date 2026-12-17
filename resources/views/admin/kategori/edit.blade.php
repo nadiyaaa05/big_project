@@ -25,7 +25,7 @@
 
         <div class="bg-white rounded-xl shadow-sm border p-6">
 
-            <form action="{{ route('categories.update', $category->id) }}" method="POST">
+            <form action="{{ route('kategori.update', $kategori->id) }}" method="POST">
 
                 @csrf
                 @method('PUT')
@@ -35,7 +35,7 @@
                         Nama Kategori
                     </label>
 
-                    <input type="text" name="name" value="{{ old('name', $category->name) }}" required
+                    <input type="text" name="name" value="{{ old('name', $kategori->name) }}" required
                         class="w-full border rounded-lg px-4 py-3 outline-none focus:ring-2 focus:ring-green-600">
 
                     @error('name')
@@ -49,7 +49,7 @@
                     </label>
 
                     <textarea name="description" rows="4"
-                        class="w-full border rounded-lg px-4 py-3 outline-none focus:ring-2 focus:ring-green-600">{{ old('description', $category->description) }}</textarea>
+                        class="w-full border rounded-lg px-4 py-3 outline-none focus:ring-2 focus:ring-green-600">{{ old('description', $kategori->description) }}</textarea>
 
                     @error('description')
                         <p class="text-red-500 text-sm mt-1">{{ $message }}</p>
@@ -58,7 +58,7 @@
 
                 <div class="flex justify-end gap-3">
 
-                    <a href="{{ route('admin.categories.index') }}"
+                    <a href="{{ route('kategori.index') }}"
                         class="bg-stone-200 hover:bg-stone-300 px-5 py-3 rounded-lg">
                         Batal
                     </a>

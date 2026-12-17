@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 
 class Peralatan extends Model
 {
@@ -18,15 +19,15 @@ class Peralatan extends Model
         'keterangan',
     ];
 
-    public function paketPenyewaan(): BelongsToMany
-    {
-        return $this->belongsToMany(
-            paketPenyewaan::class,
-            'paket_peralatan',
-            'peralatan_id',
-            'paket_penyewaan',
-        )->withPivot('jumlah')->withtimestamps();
-    }
+    // public function paketPenyewaan(): BelongsToMany
+    // {
+    //     return $this->belongsToMany(
+    //         paketPenyewaan::class,
+    //         'paket_peralatan',
+    //         'peralatan_id',
+    //         'paket_penyewaan_id',
+    //     )->withPivot('jumlah')->withtimestamps();
+    // }
 
     public function kategori(): BelongsTo
     {

@@ -55,7 +55,7 @@ class KategoriController extends Controller
                 'required',
                 'string',
                 'max:100',
-                Rule::unique('kategori', 'name')->ignore($kategori->id),
+                Rule::unique('kategoris', 'name')->ignore($kategori->id),
             ],
             'description' => ['nullable', 'string'],
         ]);
@@ -68,9 +68,9 @@ class KategoriController extends Controller
     // Menghapus kategori
     public function destroy(kategori $kategori)
     {
-        $isUsed = DB::table('equitments')->where('kategori_id', $kategori->id)->exists();
+        $isUsed = DB::table('peralatans')->where('kategori_id', $kategori->id)->exists();
 
-        if (isUsed) {
+        if ($isUsed) {
             return redirect()->route('kategori.index')->with('error', 'Kategori tidak dapat dihapus karena masih digunakan oleh data peralatan');
         }
 

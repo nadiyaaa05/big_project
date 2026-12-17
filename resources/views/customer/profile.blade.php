@@ -164,7 +164,7 @@
 
 
                 <!-- Tombol -->
-                <div class="flex flex-wrap gap-3">
+                <div class="flex flex-wrap justify-self-center gap-3">
 
                     <button type="submit"
                         class="bg-red-600 hover:bg-red-700 px-6 py-3

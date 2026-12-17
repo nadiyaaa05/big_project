@@ -41,6 +41,7 @@ class PaketPenyewaanController extends Controller
      */
     public function store(Request $request)
     {
+        //
         $validatedData = $request->validate([
             'nama_paket' => 'required|string|max:100|unique:paket_penyewaans,nama_paket',
             'peralatan_id' => 'required|array|min:1',
@@ -61,10 +62,12 @@ class PaketPenyewaanController extends Controller
     {
         $user = auth()->user();
 
-        $paket = PaketPenyewaan::findOrFail($id);
+        $paket = PaketPenyewaan('peralatans')::findOrFail($id);
 
         // Mengambil data peralatan berdasarkan ID JSON
-        $peralatans = Peralatan::whereIn('id', $paket->peralatan_id ?? [])->get();
+        $paket = PaketPenyewaan::with('peralatans')->findOrFail($id);
+
+        $peralatans = $paket->peralatans;
 
         return view('admin.paket_sewa.show', compact('paket', 'peralatans', 'user'));
     }
@@ -91,7 +94,7 @@ class PaketPenyewaanController extends Controller
         $paket = PaketPenyewaan::findOrFail($id);
 
         $validatedData = $request->validate([
-            'nama_paket' => 'required|string|max:100|unique:paket_penyewaans,nama_paket,' . $id,
+            'nama_paket' => 'required|string|max:100|unique:paket_penyewaans,nama_paket,'.$id,
             'peralatan_id' => 'required|array|min:1',
             'peralatan_id.*' => 'required|exists:peralatans,id',
             'harga' => 'required|numeric|min:0',
@@ -101,11 +104,12 @@ class PaketPenyewaanController extends Controller
 
         $paket->update([
             'nama_paket' => $validatedData['nama_paket'],
-            'peralatan_id' => $validatedData['peralatan_id'],
             'harga' => $validatedData['harga'],
             'lama_sewa' => $validatedData['lama_sewa'],
             'keterangan' => $validatedData['keterangan'] ?? null,
         ]);
+
+        $paket->peralatans()->sync($validatedData['peralatan_id']);
 
         return redirect()->route('paket.index')->with('success', 'Paket penyewaan berhasil diperbarui.');
     }
@@ -115,6 +119,7 @@ class PaketPenyewaanController extends Controller
      */
     public function destroy(string $id)
     {
-        //
+        $paket->peralatans()->detach();
+        $paket->delete();
     }
 }

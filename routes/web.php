@@ -22,34 +22,21 @@ Route::middleware('guest')->group(function () {
     Route::post('/login', [LoginController::class, 'store'])->name('login.store');
 
     // Forgot Password
-    Route::get('/forgot-password', [ForgotPasswordController::class, 'showLinkRequestForm'])
-        ->middleware('guest')
-        ->name('password.request');
+    Route::get('/forgot-password', [ForgotPasswordController::class, 'index'])->name('password.request');
 
-    Route::post('/forgot-password', [ForgotPasswordController::class, 'sendResetLinkEmail'])
-        ->middleware('guest')
-        ->name('password.email');
+    Route::post('/forgot-password', [ForgotPasswordController::class, 'update'])->name('password.update');
 
     // Reset Password
-    Route::get('/reset-password/{token}', [ForgotPasswordController::class, 'showResetForm'])
-        ->middleware('guest')
-        ->name('password.reset');
+    // Route::get('/reset-password/{token}', [ForgotPasswordController::class, 'showResetForm'])
+    //     ->middleware('guest')
+    //     ->name('password.reset');
 
-    Route::post('/reset-password', [ForgotPasswordController::class, 'reset'])
-        ->middleware('guest')
-        ->name('password.update');
+    // Route::post('/reset-password', [ForgotPasswordController::class, 'reset'])
+    //     ->middleware('guest')
+    //     ->name('password.update');
 });
 
-// Route::middleware('auth')->group(function () {
-//     Route::post('/logout', [LoginController::class, 'destroy'])->name('logout');
-// });
-
-// Route::middleware('auth')->group(function () {});
-
 Route::middleware('auth')->group(function () {
-    // Route::get('/', function () {
-    //     return view('customer.dashboard');
-    // })->name('customer.dashboard');
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
 
     // route profil customer
@@ -59,20 +46,12 @@ Route::middleware('auth')->group(function () {
     Route::post('logout', [LoginController::class, 'destroy'])->name('logout');
 
     Route::resource('admin/kategori', KategoriController::class);
-    // Route::get('/kategori', [KategoriController::class]);
 
-    // Route::prefix('admin')->name('admin.')->group(function () {
-    // Route::resource('kategori', KategoriController::class);
-    // });
     Route::resource('/peralatan', PeralatanController::class);
 
     Route::resource('paket', PaketPenyewaanController::class);
 
     Route::resource('transaksi', TransaksiController::class);
 
-    // Route::resource('paket-penyewaan', PaketPenyewaanController::class);
-
     Route::resource('transaksi', TransaksiController::class);
 });
-
-// Route::resource('peralatan', PeralatanController::class);

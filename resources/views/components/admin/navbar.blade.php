@@ -2,12 +2,12 @@
 
     <div class="flex items-center gap-3">
         <div class="bg-red-600 w-10 h-10 rounded-xl flex items-center justify-center">
-            <span class="text-xl">🏕️</span>
+            <span class="text-sm font-extrabold text-white tracking-wider">DJD</span>
         </div>
 
         <div>
             <h1 class="text-xl font-bold tracking-wide">
-                DJDtrck <span class="text-red-500">Rental</span>
+                <span class="text-red-500">TrackRental</span>
             </h1>
         </div>
     </div>
@@ -19,7 +19,7 @@
                 {{ $user->name }}
             </p>
             <p class="text-xs text-red-500">
-                Administrator
+                Admin DJDtrck
             </p>
         </div>
 

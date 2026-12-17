@@ -3,56 +3,37 @@
 namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
+use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
-use Illuminate\Support\Facades\Password;
-use Illuminate\Support\Str;
 
 class ForgotPasswordController extends Controller
 {
-    public function showLinkRequestForm()
+    public function index()
     {
         return view('Auth.forgot-password');
     }
 
-    public function sendResetLinkEmail(Request $request)
+    public function update(Request $request)
     {
         $request->validate([
-            'email' => 'required|email',
+            'email' => ['required', 'email'],
+            'password' => ['required', 'string', 'min:8', 'confirmed'],
         ]);
 
-        $status = Password::sendResetLink(
-            $request->only('email')
-        );
+        $user = User::where('email', $request->email)->first();
 
-        return $status === Password::RESET_LINK_SENT ? back()->with('success', __($status))
-        : back()->withErrors(['email' => __($status)]);
-    }
+        if (! $user) {
+            return back()->withErrors([
+                'email' => 'Email tidak ditemukan!',
+            ])->withInput();
+        }
 
-    public function showResetForm(Request $request, string $token)
-    {
-        return view('Auth.reset-password', [
-            'token' => $token,
-            'email' => $request->email,
+        $user->update([
+            'password' => Hash::make($request->password),
         ]);
-    }
+        // $user->save();
 
-    public function reset(Request $request)
-    {
-        $request->validate([
-            'token' => 'required',
-            'email' => 'required|email',
-            'password' => 'required|min:8|confirmed',
-        ]);
-
-        $status = Password::reset(
-            $request->only('email', 'password', 'password_confirmation', 'token'),
-            function ($user, $password) {
-                $user->forceFill([
-                    'password' => Hash::make($password),
-                    'remember_token' => Str::random(60),
-                ])->save();
-            }
-        );
+        return redirect()->route('login')->with('success', 'Password berhasil diubah. Silahkan login kembali!!');
     }
 }

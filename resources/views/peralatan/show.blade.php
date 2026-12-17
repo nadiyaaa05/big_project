@@ -18,19 +18,19 @@
 
         <div class="space-y-4">
 
-            <p><strong>Kode:</strong>{{ $peralatan->kode_peralatan }}</p>
+            <p><strong>Kode: </strong>{{ $peralatan->kode_peralatan }}</p>
 
-            <p><strong>Nama:</strong>{{ $peralatan->nama_peralatan }}</p>
+            <p><strong>Nama: </strong>{{ $peralatan->nama_peralatan }}</p>
 
-            <p><strong>Kategori:</strong>{{ $peralatan->kategori }}</p>
+            <p><strong>Kategori: </strong>{{ $peralatan->kategori_id }}</p>
 
-            <p><strong>Harga Sewa:</strong>Rp {{ $peralatan->harga_sewa }}</p>
+            <p><strong>Harga Sewa: </strong>Rp {{ $peralatan->harga_sewa }}</p>
 
-            <p><strong>Stok:</strong>{{ $peralatan->stok }}</p>
+            <p><strong>Stok: </strong>{{ $peralatan->stok }}</p>
 
-            <p><strong>Kondisi:</strong>{{ $peralatan->kondisi }}</p>
+            <p><strong>Kondisi: </strong>{{ $peralatan->kondisi }}</p>
 
-            <p><strong>Keterangan:</strong>{{ $peralatan->keterangan ?? '.' }}</p>
+            <p><strong>Keterangan: </strong>{{ $peralatan->keterangan ?? '.' }}</p>
 
         </div>
 

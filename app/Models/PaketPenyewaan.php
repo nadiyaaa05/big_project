@@ -14,7 +14,7 @@ class PaketPenyewaan extends Model
 
     ];
 
-     protected $casts = [
+    protected $casts = [
         'peralatan_id' => 'array',
     ];
 }
