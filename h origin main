@@ -1,0 +1,47 @@
+[33mcommit 6d4a6a15ec2bc14ab42dda4c7b8fc4b11d5c3f4b[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mmain[m[33m)[m
+Merge: 54d2b3a 148ffab
+Author: febydwinurwahidwahid-jpg <febydwinurwahidwahid@gmail.com>
+Date:   Thu Dec 17 19:51:26 2026 +0700
+
+    Merge branch 'main' of https://github.com/nadiyaaa05/big_project
+
+ .../Controllers/Auth/ForgotPasswordController.php  |  39 [32m+++[m
+ app/Http/Controllers/KategoriController.php        |  14 [32m+[m[31m-[m
+ app/Http/Controllers/PaketPenyewaanController.php  | 125 [32m++++++++++[m
+ app/Http/Controllers/PeralatanController.php       |  46 [32m+++[m[31m-[m
+ app/Http/Controllers/ProfilController.php          |  49 [32m++++[m
+ app/Http/Controllers/TransaksiController.php       |  64 [32m+++++[m
+ app/Models/PaketPenyewaan.php                      |  20 [32m++[m
+ app/Models/Peralatan.php                           |  18 [32m+[m[31m-[m
+ app/Models/User.php                                |   2 [32m+[m
+ app/Models/kategori.php                            |   4 [32m+[m[31m-[m
+ config/mail.php                                    |   8 [32m+[m[31m-[m
+ .../2026_12_11_071409_create_peralatans_table.php  |   1 [31m-[m
+ ..._12_14_142335_create_paket_penyewaans_table.php |  32 [32m+++[m
+ ...6_12_14_142510_create_paket_peralatan_table.php |  31 [32m+++[m
+ ...12_14_180415_add_gambar_to_peralatans_table.php |  28 [32m+++[m
+ database/seeders/DatabaseSeeder.php                |   4 [32m+[m
+ database/seeders/PeralatanSeeder.php               |  66 [32m+++++[m
+ resources/views/Auth/forgot-password.blade.php     | 139 [32m+++++++++++[m
+ resources/views/Auth/login.blade.php               |   8 [32m+[m
+ resources/views/Auth/reset-password.blade.php      |  60 [32m+++++[m
+ resources/views/admin/dashboard.blade.php          |  48 [32m+[m[31m---[m
+ resources/views/admin/kategori/create.blade.php    |   4 [32m+[m[31m-[m
+ resources/views/admin/kategori/edit.blade.php      |   8 [32m+[m[31m-[m
+ resources/views/admin/kategori/index.blade.php     |   6 [32m+[m[31m-[m
+ resources/views/admin/paket_sewa/create.blade.php  | 155 [32m++++++++++++[m
+ resources/views/admin/paket_sewa/edit.blade.php    | 267 [32m+++++++++++++++++++++[m
+ resources/views/admin/paket_sewa/index.blade.php   | 156 [32m++++++++++++[m
+ resources/views/admin/paket_sewa/show.blade.php    | 172 [32m+++++++++++++[m
+ resources/views/components/admin/navbar.blade.php  |   6 [32m+[m[31m-[m
+ .../views/components/admin/page-header.blade.php   |   4 [32m+[m[31m-[m
+ .../views/components/admin/stat-card.blade.php     |  62 [32m++[m[31m---[m
+ resources/views/customer/dashboard.blade.php       | 154 [32m+++++++++[m[31m---[m
+ resources/views/customer/profile.blade.php         | 196 [32m+++++++++++++++[m
+ resources/views/peralatan/_form.blade.php          |  65 [32m+++[m[31m--[m
+ resources/views/peralatan/create.blade.php         |  17 [32m+[m[31m-[m
+ resources/views/peralatan/edit.blade.php           |   4 [32m+[m[31m-[m
+ resources/views/peralatan/index.blade.php          | 186 [32m+++++++[m[31m-------[m
+ resources/views/peralatan/show.blade.php           |  23 [32m+[m[31m-[m
+ routes/web.php                                     |  65 [32m+++[m[31m--[m
+ 39 files changed, 2037 insertions(+), 319 deletions(-)

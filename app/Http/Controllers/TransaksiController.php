@@ -2,63 +2,95 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\TransaksiPenyewaan;
+use App\Models\Peralatan;
+use App\Models\PaketPenyewaan;
 use Illuminate\Http\Request;
+use Carbon\Carbon;
 
 class TransaksiController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
     public function index()
     {
-        //
+        $transaksi = TransaksiPenyewaan::latest()->get();
+
+        return view('transaksi.index', compact('transaksi'));
     }
 
-    /**
-     * Show the form for creating a new resource.
-     */
     public function create()
     {
-        //
+        $peralatans = Peralatan::all();
+        $pakets = PaketPenyewaan::all();
+
+        return view('transaksi.create', compact('peralatans', 'pakets'));
     }
 
-    /**
-     * Store a newly created resource in storage.
-     */
     public function store(Request $request)
     {
-        //
+        $data = $request->validate([
+            'nama_pelanggan' => 'required|string|max:255',
+            'jenis_pilihan' => 'required|in:peralatan,paket',
+            'pilihan_id' => 'required|integer',
+            'tanggal_sewa' => 'required|date',
+            'tanggal_kembali' => 'required|date|after_or_equal:tanggal_sewa',
+        ]);
+
+        if ($data['jenis_pilihan'] == 'peralatan') {
+            $pilihan = Peralatan::findOrFail($data['pilihan_id']);
+            $nama = $pilihan->nama_peralatan;
+            $harga = $pilihan->harga_sewa;
+        } else {
+            $pilihan = PaketPenyewaan::findOrFail($data['pilihan_id']);
+            $nama = $pilihan->nama_paket;
+            $harga = $pilihan->harga;
+        }
+
+        $lamaSewa = max(1, Carbon::parse($data['tanggal_sewa'])
+            ->diffInDays($data['tanggal_kembali']));
+
+        TransaksiPenyewaan::create([
+            'nama_pelanggan' => $data['nama_pelanggan'],
+            'nama_paket' => $nama,
+            'tanggal_sewa' => $data['tanggal_sewa'],
+            'tanggal_kembali' => $data['tanggal_kembali'],
+            'harga_per_hari' => $harga,
+            'lama_sewa' => $lamaSewa,
+            'total_biaya' => $harga * $lamaSewa,
+            'status' => 'pending',
+        ]);
+
+        return redirect()->route('transaksi.index')
+            ->with('success', 'Transaksi berhasil ditambahkan!');
     }
 
-    /**
-     * Display the specified resource.
-     */
-    public function show(string $id)
+    public function edit($id)
     {
-        //
+        $transaksi = TransaksiPenyewaan::findOrFail($id);
+
+        return view('transaksi.edit', compact('transaksi'));
     }
 
-    /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit(string $id)
+    public function update(Request $request, $id)
     {
-        //
+        $request->validate([
+            'status' => 'required|in:pending,gagal,berhasil',
+        ]);
+
+        $transaksi = TransaksiPenyewaan::findOrFail($id);
+        $transaksi->update([
+            'status' => $request->status,
+        ]);
+
+        return redirect()->route('transaksi.index')
+            ->with('success', 'Status transaksi berhasil diperbarui!');
     }
 
-    /**
-     * Update the specified resource in storage.
-     */
-    public function update(Request $request, string $id)
+    public function destroy($id)
     {
-        //
-    }
+        $transaksi = TransaksiPenyewaan::findOrFail($id);
+        $transaksi->delete();
 
-    /**
-     * Remove the specified resource from storage.
-     */
-    public function destroy(string $id)
-    {
-        //
+        return redirect()->route('transaksi.index')
+            ->with('success', 'Transaksi berhasil dihapus!');
     }
 }
