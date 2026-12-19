@@ -12,18 +12,11 @@ class TransaksiController extends Controller
 {
     public function index()
     {
-        $transaksi = TransaksiPenyewaan::latest()->get();
+        $transaksi = TransaksiPenyewaan::latest()->paginate(10);
 
-        return view('transaksi.index', compact('transaksi'));
+        return view('admin.transaksi.index', compact('transaksi'));
     }
 
-    public function create()
-    {
-        $peralatans = Peralatan::all();
-        $pakets = PaketPenyewaan::all();
-
-        return view('transaksi.create', compact('peralatans', 'pakets'));
-    }
 
     public function store(Request $request)
     {
@@ -67,7 +60,7 @@ class TransaksiController extends Controller
     {
         $transaksi = TransaksiPenyewaan::findOrFail($id);
 
-        return view('transaksi.edit', compact('transaksi'));
+        return view('admin.transaksi.edit', compact('transaksi'));
     }
 
     public function update(Request $request, $id)

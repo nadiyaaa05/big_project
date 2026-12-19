@@ -102,7 +102,7 @@ class PaketPenyewaanController extends Controller
         $paket = PaketPenyewaan::findOrFail($id);
 
         $validatedData = $request->validate([
-            'nama_paket' => 'required|string|max:100|unique:paket_penyewaans,nama_paket,'.$id,
+            'nama_paket' => 'required|string|max:100|unique:paket_penyewaans,nama_paket,' . $id,
             'peralatan_id' => 'required|array|min:1',
             'peralatan_id.*' => 'required|exists:peralatans,id',
             'harga' => 'required|numeric|min:0',
@@ -126,10 +126,7 @@ class PaketPenyewaanController extends Controller
     {
         $pakets = PaketPenyewaan::latest()->paginate(9);
         $pakets->getCollection()->transform(function ($paket) {
-            $paket->daftarPeralatan = Peralatan::whereIn(
-                'id',
-                $paket->peralatan_id ?? []
-            )->get();
+            $paket->daftarPeralatan = Peralatan::whereIn('id', $paket->peralatan_id ?? [])->get();
 
             return $paket;
         });
@@ -141,13 +138,9 @@ class PaketPenyewaanController extends Controller
     {
         $paket = PaketPenyewaan::findOrFail($id);
 
-        $peralatanIds = $paket->peralatan_id;
+        $peralatanIds = $paket->peralatan_id ?? [];
 
-        if (is_string($peralatanIds)) {
-            $peralatanIds = json_decode($peralatanIds, true) ?? [];
-        }
-
-        $peralatan = Peralatan::whereIn('Id', $peralatanIds)->get();
+        $peralatan = Peralatan::with('kategori')->whereIn('id', $peralatanIds)->get();
 
         return view('customer.paket.detail', compact('paket', 'peralatan'));
     }
@@ -177,9 +170,7 @@ class PaketPenyewaanController extends Controller
 
         $paket = PaketPenyewaan::findOrFail($validated['paket_id']);
 
-        $tanggalSewa = Carbon::parse(
-            $validated['tanggal_mulai']
-        );
+        $tanggalSewa = Carbon::parse($validated['tanggal_mulai']);
 
         $lamaSewa = (int) $paket->lama_sewa;
 

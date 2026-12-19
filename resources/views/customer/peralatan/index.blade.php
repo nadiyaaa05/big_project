@@ -1,56 +1,14 @@
-<!DOCTYPE html>
-<html lang="id">
+<x-layouts.customer title="Katalog Peralatan - CampRent">
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Katalog Peralatan - CampRent</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-</head>
+    {{-- Navbar Customer --}}
+    <x-customer.navbar-landing />
 
-<body class="bg-[#0b0d10] min-h-screen text-white">
-
-    <!-- Navbar -->
-    <nav class="bg-[#15191e] border-b border-[#292e35] sticky top-0 z-50">
-        <div class="max-w-7xl mx-auto px-6 py-5 flex justify-between items-center">
-
-            <a href="{{ route('dashboard') }}" class="text-2xl font-bold">
-                <span class="text-white">CAMP</span><span class="text-green-500">RENT</span>
-            </a>
-
-            <div class="flex items-center gap-8 text-gray-400">
-
-                <a href="{{ route('customer.peralatan.index') }}" class="text-green-500 font-semibold">
-                    Katalog
-                </a>
-
-                <a href="{{ route('dashboard') }}" class="hover:text-green-500 transition">
-                    Dashboard
-                </a>
-
-                <a href="{{ route('logout') }}"
-                    onclick="event.preventDefault(); document.getElementById('logout-form').submit();"
-                    class="hover:text-red-400 transition">
-                    Keluar
-                </a>
-
-                <form id="logout-form" action="{{ route('logout') }}" method="POST" class="hidden">
-                    @csrf
-                </form>
-
-            </div>
-        </div>
-    </nav>
-
-
-    <!-- Konten Utama -->
     <main class="max-w-7xl mx-auto px-6 py-10">
 
-        <!-- Judul -->
-        <div class="flex justify-between items-center mb-12">
-
+        {{-- Judul --}}
+        <div class="flex flex-col md:flex-row md:justify-between md:items-center gap-5 mb-12">
             <div>
-                <h1 class="text-4xl font-bold">
+                <h1 class="text-4xl font-bold text-white">
                     Katalog <span class="text-green-500">Peralatan</span>
                 </h1>
 
@@ -58,21 +16,13 @@
                     Temukan perlengkapan camping terbaik untuk petualangan Anda.
                 </p>
             </div>
-
-            <div class="hidden md:block">
-                <span class="text-green-500 font-semibold">
-                    Jelajahi Peralatan →
-                </span>
-            </div>
-
         </div>
 
-
-        <!-- Pencarian -->
-        <div class="flex justify-between items-center mb-8">
+        {{-- Pencarian --}}
+        <div class="flex flex-col md:flex-row md:justify-between md:items-center gap-5 mb-8">
 
             <div>
-                <h2 class="text-xl font-bold flex items-center gap-2">
+                <h2 class="text-xl font-bold flex items-center gap-2 text-white">
                     <span class="text-yellow-400">🔥</span>
                     Pilihan Peralatan
                 </h2>
@@ -82,36 +32,34 @@
                 </p>
             </div>
 
-            <form action="{{ route('customer.peralatan.index') }}" method="GET" class="flex gap-2">
+            <form action="{{ route('customer.peralatan.index') }}" method="GET" class="flex flex-wrap gap-2">
 
                 <input type="text" name="search" value="{{ request('search') }}" placeholder="Cari peralatan..."
-                    class="bg-[#1b2027] border border-[#343a42] rounded-lg px-4 py-3 text-white outline-none focus:border-green-500 w-64">
+                    class="bg-[#1b2027] border border-[#343a42] rounded-lg px-4 py-3 text-white outline-none focus:border-green-500 w-full sm:w-64">
 
-                <button type="submit" class="bg-green-700 hover:bg-green-600 px-5 rounded-lg font-semibold">
+                <button type="submit"
+                    class="bg-green-700 hover:bg-green-600 px-5 py-3 rounded-lg font-semibold text-white transition">
                     Cari
                 </button>
 
                 @if (request('search'))
                     <a href="{{ route('customer.peralatan.index') }}"
-                        class="bg-gray-700 hover:bg-gray-600 px-4 py-3 rounded-lg">
+                        class="bg-gray-700 hover:bg-gray-600 px-4 py-3 rounded-lg text-white transition">
                         Reset
                     </a>
                 @endif
 
             </form>
-
         </div>
 
-
-        <!-- Grid Produk -->
+        {{-- Grid Produk --}}
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
 
             @forelse ($peralatans as $peralatan)
                 <div
-                    class="bg-[#171b20] border border-[#292e35] rounded-xl overflow-hidden
-                    hover:border-green-600 hover:-translate-y-1 transition duration-300">
+                    class="bg-[#171b20] border border-[#292e35] rounded-xl overflow-hidden hover:border-green-600 hover:-translate-y-1 transition duration-300">
 
-                    <!-- Gambar -->
+                    {{-- Gambar --}}
                     <div class="h-56 bg-white relative overflow-hidden">
 
                         @if ($peralatan->gambar)
@@ -125,33 +73,25 @@
                             </div>
                         @endif
 
-                        <!-- Label Sewa -->
                         <span
-                            class="absolute top-3 left-3 bg-green-600
-                            text-white text-xs font-bold px-3 py-1 rounded-md">
+                            class="absolute top-3 left-3 bg-green-600 text-white text-xs font-bold px-3 py-1 rounded-md">
                             SEWA
                         </span>
 
-                        <!-- Kategori -->
-                        <span
-                            class="absolute top-3 right-3 bg-gray-800/90
-                            text-white text-xs px-3 py-1 rounded-full">
+                        <span class="absolute top-3 right-3 bg-gray-800/90 text-white text-xs px-3 py-1 rounded-full">
                             {{ $peralatan->kategori->name ?? 'Umum' }}
                         </span>
 
                     </div>
 
-
-                    <!-- Informasi Produk -->
+                    {{-- Informasi Produk --}}
                     <div class="p-5">
 
                         <p class="text-xs text-gray-500">
                             {{ $peralatan->kode_peralatan }}
                         </p>
 
-                        <h3
-                            class="text-lg font-bold mt-2 min-h-[56px]
-                            hover:text-green-500 transition">
+                        <h3 class="text-lg font-bold mt-2 min-h-[56px] text-white hover:text-green-500 transition">
                             {{ $peralatan->nama_peralatan }}
                         </h3>
 
@@ -159,10 +99,8 @@
                             {{ $peralatan->keterangan ?? 'Peralatan camping untuk kebutuhan petualangan Anda.' }}
                         </p>
 
-
-                        <!-- Harga -->
+                        {{-- Harga --}}
                         <div class="mt-5">
-
                             <p class="text-xs text-gray-500">
                                 Harga sewa
                             </p>
@@ -174,14 +112,10 @@
                                     / hari
                                 </span>
                             </p>
-
                         </div>
 
-
-                        <!-- Stok dan Kondisi -->
-                        <div
-                            class="flex justify-between items-center mt-4
-                            pt-4 border-t border-[#30353c]">
+                        {{-- Stok dan Kondisi --}}
+                        <div class="flex justify-between items-center mt-4 pt-4 border-t border-[#30353c]">
 
                             <span class="text-sm text-gray-400">
                                 Stok: {{ $peralatan->stok }}
@@ -198,25 +132,36 @@
                         </div>
 
 
-                        <!-- Tombol Detail -->
-                        <a href="{{ route('customer.peralatan.show', $peralatan->id) }}"
-                            class="block text-center mt-5 bg-green-700
-                            hover:bg-green-600 text-white py-3 rounded-lg
-                            font-semibold transition">
+                        <div class="grid grid-cols-2 gap-3 mt-5">
 
-                            Lihat Detail
+                            {{-- Tombol Sewa --}}
+                            @auth
+                                <a href="{{ route('customer.peralatan.sewa', $peralatan->id) }}"
+                                    class="text-center bg-green-700 hover:bg-green-600 text-white py-3 rounded-lg font-semibold text-sm transition">
+                                    Sewa Sekarang
+                                </a>
+                            @else
+                                <a href="{{ route('login', ['redirect' => route('customer.peralatan.sewa', $peralatan->id)]) }}"
+                                    class="text-center bg-green-700 hover:bg-green-600 text-white py-3 rounded-lg font-semibold text-sm transition">
+                                    Sewa Sekarang
+                                </a>
+                            @endauth
 
-                        </a>
+                            {{-- Tombol Detail --}}
+                            <a href="{{ route('customer.peralatan.show', $peralatan->id) }}"
+                                class="text-center border border-green-600 text-green-500 hover:bg-green-600 hover:text-white py-3 rounded-lg font-semibold text-sm transition">
+                                Lihat Detail
+                            </a>
+
+                        </div>
+
 
                     </div>
-
                 </div>
 
             @empty
 
-                <div
-                    class="col-span-full text-center py-20
-                    bg-[#171b20] rounded-xl border border-[#292e35]">
+                <div class="col-span-full text-center py-20 bg-[#171b20] rounded-xl border border-[#292e35]">
 
                     <p class="text-5xl mb-4">🏕️</p>
 
@@ -233,24 +178,18 @@
 
         </div>
 
-
-        <!-- Pagination -->
+        {{-- Pagination --}}
         <div class="mt-10">
             {{ $peralatans->links() }}
         </div>
 
-
-        <!-- Footer -->
-        <div class="border-t border-[#292e35] mt-16 pt-6 pb-6 text-center">
-
+        {{-- Footer --}}
+        <footer class="border-t border-white/10 mt-16 pt-6 pb-6 text-center">
             <p class="text-gray-500 text-sm">
                 © {{ date('Y') }} CampRent. Temukan Petualanganmu.
             </p>
-
-        </div>
+        </footer>
 
     </main>
 
-</body>
-
-</html>
+</x-layouts.customer>

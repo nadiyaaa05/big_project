@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class PaketPenyewaan extends Model
 {
@@ -19,8 +20,5 @@ class PaketPenyewaan extends Model
         'peralatan_id' => 'array',
     ];
 
-    public function peralatan(): belongsTo
-    {
-        return $this->belongsTo(Peralatan::class, 'peralatan_id', 'id');
-    }
+    
 }

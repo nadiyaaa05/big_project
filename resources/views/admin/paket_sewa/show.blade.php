@@ -1,88 +1,69 @@
-<!DOCTYPE html>
-<html lang="id">
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Detail Paket Penyewaan - CampRent</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-</head>
+<x-layouts.admin title="Detail Paket Penyewaan">
 
-<body class="bg-[#171717] min-h-screen text-gray-100">
-
-    <x-admin.navbar :user="$user"></x-admin.navbar>
-
-    <main class="max-w-4xl mx-auto p-6 lg:p-8">
-
-        <!-- Header -->
-        <div class="flex justify-between items-center mb-6">
-
-            <div>
-                <h1 class="text-2xl font-bold text-white">
-                    Detail Paket Penyewaan
-                </h1>
-
-                <p class="text-gray-400 mt-1">
-                    Informasi lengkap paket penyewaan CampRent.
-                </p>
-            </div>
-
-            <a href="{{ route('paket.index') }}" class="bg-gray-600 hover:bg-gray-700 text-white px-4 py-2 rounded-lg">
-                ← Kembali
-            </a>
-
+    <x-slot name="header">
+        <div class="mb-6">
+            <h2 class="text-2xl font-bold text-white">
+                Detail Paket Penyewaan
+            </h2>
+            <p class="text-gray-500 mt-1">
+                Informasi lengkap paket penyewaan CampRent.
+            </p>
         </div>
+    </x-slot>
 
-        <!-- Detail -->
-        <div class="bg-[#262626] border border-gray-700 rounded-xl shadow-lg p-6">
+    <div class="max-w-4xl mx-auto">
 
-            <!-- Nama Paket -->
+        <div class="bg-[#242424] border border-white/10 rounded-xl shadow-lg p-6 lg:p-8">
+
+            {{-- Nama Paket --}}
             <div class="mb-6">
-
-                <label class="text-gray-400 text-sm">
+                <label class="text-gray-500 text-sm">
                     Nama Paket
                 </label>
 
                 <h2 class="text-xl font-bold text-white mt-1">
                     {{ $paket->nama_paket }}
                 </h2>
-
             </div>
 
-            <div class="border-t border-gray-700 my-5"></div>
+            <div class="border-t border-white/10 my-6"></div>
 
-            <!-- Peralatan -->
+            {{-- Daftar Peralatan --}}
             <div class="mb-6">
-
-                <label class="text-gray-400 text-sm">
+                <label class="text-gray-500 text-sm">
                     Daftar Peralatan
                 </label>
 
                 <div class="flex flex-wrap gap-2 mt-3">
 
-                    @foreach ($paket->peralatan_id ?? [] as $id)
+                    @forelse ($paket->peralatan_id ?? [] as $id)
                         @php
                             $peralatan = \App\Models\Peralatan::find($id);
                         @endphp
 
                         @if ($peralatan)
-                            <span class="inline-block bg-[#071B2B] text-white px-2 py-1 rounded mb-1 text-sm text-bold">
+                            <span class="inline-block bg-[#071B2B] text-blue-300 px-3 py-2 rounded-lg text-sm">
                                 {{ $peralatan->nama_peralatan }}
                             </span>
                         @endif
-                    @endforeach
+
+                    @empty
+                        <p class="text-gray-500 text-sm">
+                            Belum ada peralatan yang dipilih.
+                        </p>
+                    @endforelse
 
                 </div>
-
             </div>
 
-            <div class="border-t border-gray-700 my-5"></div>
+            <div class="border-t border-white/10 my-6"></div>
 
-            <!-- Harga dan Lama Sewa -->
+            {{-- Harga dan Lama Sewa --}}
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
 
                 <div>
-                    <label class="text-gray-400 text-sm">
+                    <label class="text-gray-500 text-sm">
                         Harga Paket
                     </label>
 
@@ -92,7 +73,7 @@
                 </div>
 
                 <div>
-                    <label class="text-gray-400 text-sm">
+                    <label class="text-gray-500 text-sm">
                         Lama Sewa
                     </label>
 
@@ -103,67 +84,63 @@
 
             </div>
 
-            <div class="border-t border-gray-700 my-5"></div>
+            <div class="border-t border-white/10 my-6"></div>
 
-            <!-- Keterangan -->
+            {{-- Keterangan --}}
             <div class="mb-6">
-
-                <label class="text-gray-400 text-sm">
+                <label class="text-gray-500 text-sm">
                     Keterangan
                 </label>
 
-                <p class="text-white mt-2">
-                    {{ $paket->keterangan ?? 'Tidak ada keterangan.' }}
+                <p class="text-gray-300 mt-2 leading-relaxed">
+                    {{ $paket->keterangan ?: 'Tidak ada keterangan.' }}
                 </p>
-
             </div>
 
-            <div class="border-t border-gray-700 my-5"></div>
+            <div class="border-t border-white/10 my-6"></div>
 
-            <!-- Waktu -->
+            {{-- Waktu --}}
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
 
                 <div>
-                    <label class="text-gray-400 text-sm">
+                    <label class="text-gray-500 text-sm">
                         Dibuat Pada
                     </label>
 
                     <p class="text-white mt-1">
-                        {{ $paket->created_at->format('d-m-Y H:i') }}
+                        {{ $paket->created_at?->format('d-m-Y H:i') ?? '-' }}
                     </p>
                 </div>
 
                 <div>
-                    <label class="text-gray-400 text-sm">
+                    <label class="text-gray-500 text-sm">
                         Terakhir Diperbarui
                     </label>
 
                     <p class="text-white mt-1">
-                        {{ $paket->updated_at->format('d-m-Y H:i') }}
+                        {{ $paket->updated_at?->format('d-m-Y H:i') ?? '-' }}
                     </p>
                 </div>
 
             </div>
 
-            <!-- Tombol -->
-            <div class="flex gap-3 mt-8">
-
-                <a href="{{ route('paket.edit', $paket->id) }}"
-                    class="bg-yellow-500 hover:bg-yellow-600 text-white px-5 py-2 rounded-lg">
-                    Edit Paket
-                </a>
+            {{-- Tombol --}}
+            <div class="mt-8 pt-5 border-t border-white/10 flex flex-col-reverse sm:flex-row justify-end gap-3">
 
                 <a href="{{ route('paket.index') }}"
-                    class="bg-gray-600 hover:bg-gray-700 text-white px-5 py-2 rounded-lg">
+                   class="px-5 py-3 rounded-lg border border-white/10 text-gray-300 hover:bg-white/5 transition text-center">
                     Kembali
+                </a>
+
+                <a href="{{ route('paket.edit', $paket->id) }}"
+                   class="bg-yellow-600 hover:bg-yellow-700 text-white px-5 py-3 rounded-lg font-semibold transition text-center">
+                    Edit Paket
                 </a>
 
             </div>
 
         </div>
 
-    </main>
+    </div>
 
-</body>
-
-</html>
+</x-layouts.admin>

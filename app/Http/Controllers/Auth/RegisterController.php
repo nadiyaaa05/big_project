@@ -51,7 +51,7 @@ class RegisterController extends Controller
         Auth::login($user);
         $request->session()->regenerate();
 
-        return redirect()->route('dashboard')->with(
+        return redirect()->route('customer.dashboard')->with(
             'success',
             'Regitrasi berhasil!!! SELAMAT DATANG DI DAJIDTRCK.'
         );

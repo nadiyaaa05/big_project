@@ -14,7 +14,7 @@
     <nav class="bg-[#15191e] border-b border-[#292e35]">
         <div class="max-w-7xl mx-auto px-6 py-5 flex justify-between items-center">
 
-            <a href="{{ route('dashboard') }}" class="text-2xl font-bold">
+            <a href="{{ route('landing') }}" class="text-2xl font-bold">
                 CAMP<span class="text-green-500">RENT</span>
             </a>
 
@@ -23,7 +23,7 @@
                     Katalog
                 </a>
 
-                <a href="{{ route('dashboard') }}" class="hover:text-green-500">
+                <a href="{{ route('landing') }}" class="hover:text-green-500">
                     Dashboard
                 </a>
             </div>

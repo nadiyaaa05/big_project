@@ -1,80 +1,157 @@
+
 <?php
 
+use Illuminate\Support\Facades\Route;
+
+// Authentication Controllers
 use App\Http\Controllers\Auth\ForgotPasswordController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\RegisterController;
+
+// Customer Controllers
+use App\Http\Controllers\Customer\CustomerController;
+
+// Admin / Shared Controllers
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\KategoriController;
 use App\Http\Controllers\PaketPenyewaanController;
 use App\Http\Controllers\PeralatanController;
 use App\Http\Controllers\ProfilController;
 use App\Http\Controllers\TransaksiController;
-use Illuminate\Support\Facades\Route;
 
-Route::get('/', function () {
-    return view('welcome');
-});
+/*
+|--------------------------------------------------------------------------
+| Public Routes (Tanpa Login)
+|--------------------------------------------------------------------------
+*/
+
+// Landing Page
+Route::get('/', [CustomerController::class, 'index'])
+    ->name('landing');
+
+// Katalog Paket Penyewaan
+Route::get('/paket-penyewaan', [PaketPenyewaanController::class, 'katalogCustomer'])
+    ->name('paket.index');
+
+// Detail Paket Penyewaan
+Route::get('/paket-penyewaan/{id}/detail', [PaketPenyewaanController::class, 'detailCustomer'])
+    ->name('paket.show');
+
+// Katalog Peralatan
+Route::get('/katalog-peralatan', [PeralatanController::class, 'katalog'])
+    ->name('customer.peralatan.index');
+
+// Detail Peralatan
+Route::get('/katalog-peralatan/{peralatan}', [PeralatanController::class, 'detailCustomer'])
+    ->name('customer.peralatan.show');
+
+
+/*
+|--------------------------------------------------------------------------
+| Authentication Routes
+|--------------------------------------------------------------------------
+*/
 
 Route::middleware('guest')->group(function () {
-    Route::get('/register', [RegisterController::class, 'create'])->name('register.index');
-    Route::post('/register', [RegisterController::class, 'store'])->name('register.store');
-    Route::get('/login', [LoginController::class, 'create'])->name('login');
-    Route::post('/login', [LoginController::class, 'store'])->name('login.store');
+
+    // Register
+    Route::get('/register', [RegisterController::class, 'create'])
+        ->name('register.index');
+
+    Route::post('/register', [RegisterController::class, 'store'])
+        ->name('register.store');
+
+    // Login
+    Route::get('/login', [LoginController::class, 'create'])
+        ->name('login');
+
+    Route::post('/login', [LoginController::class, 'store'])
+        ->name('login.store');
 
     // Forgot Password
-    Route::get('/forgot-password', [ForgotPasswordController::class, 'index'])->name('password.request');
+    Route::get('/forgot-password', [ForgotPasswordController::class, 'index'])
+        ->name('password.request');
 
-    Route::post('/forgot-password', [ForgotPasswordController::class, 'update'])->name('password.update');
-
-    // Reset Password
-    // Route::get('/reset-password/{token}', [ForgotPasswordController::class, 'showResetForm'])
-    //     ->middleware('guest')
-    //     ->name('password.reset');
-
-    // Route::post('/reset-password', [ForgotPasswordController::class, 'reset'])
-    //     ->middleware('guest')
-    //     ->name('password.update');
+    Route::post('/forgot-password', [ForgotPasswordController::class, 'update'])
+        ->name('password.update');
 });
 
+
+/*
+|--------------------------------------------------------------------------
+| Authenticated Routes (Wajib Login)
+|--------------------------------------------------------------------------
+*/
+
 Route::middleware('auth')->group(function () {
-    Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
 
-    // route profil customer
-    Route::get('/profil', [ProfilController::class, 'edit'])->name('profile.edit');
-    Route::put('/profil', [ProfilController::class, 'update'])->name('profile.update');
+    // Logout
+    Route::post('/logout', [LoginController::class, 'destroy'])
+        ->name('logout');
 
-    Route::post('logout', [LoginController::class, 'destroy'])->name('logout');
+    /*
+    |--------------------------------------------------------------------------
+    | Customer Routes
+    |--------------------------------------------------------------------------
+    */
 
-    // Katalog Peralatan
-    Route::get('/katalog-peralatan', [PeralatanController::class, 'katalog'])
-        ->name('customer.peralatan.index');
+    Route::prefix('customer')
+        ->name('customer.')
+        ->group(function () {
 
-    Route::get('/katalog-peralatan/{peralatan}', [PeralatanController::class, 'detailCustomer'])
-        ->name('customer.peralatan.show');
+            // Dashboard Customer
+            Route::get('/dashboard', [DashboardController::class, 'index'])
+                ->name('dashboard');
 
-    // Katalog Paket Penyewaan
-    Route::get('/paket-penyewaan', [PaketPenyewaanController::class, 'katalogCustomer'])
-        ->name('customer.paket.index');
+            // Profil Customer
+            Route::get('/profil', [ProfilController::class, 'edit'])
+                ->name('profile.edit');
 
-    // Detail Paket Penyewaan
-    Route::get('/paket-penyewaan/{id}/detail', [PaketPenyewaanController::class, 'detailCustomer'])
-        ->name('customer.paket.show');
-    // Sewa paket
-    Route::get('/paket-penyewaan/{id}/sewa', [PaketPenyewaanController::class, 'sewa'])->name('customer.paket.sewa');
-    // Menyimpan transaksi penyewaan
-    Route::post('/paket-penyewaan/sewa', [PaketPenyewaanController::class, 'storeSewa'])->name('customer.paket.sewa.store');
+            Route::put('/profil', [ProfilController::class, 'update'])
+                ->name('profile.update');
 
-    // Riwayat Penyewaan
-    Route::get('/riwayat-penyewaan', [PaketPenyewaanController::class, 'riwayat'])
-        ->name('customer.riwayat.index');
+            // Form Sewa Paket
+            Route::get('/paket-penyewaan/{id}/sewa', [PaketPenyewaanController::class, 'sewa'])
+                ->name('peralatan.sewa');
 
-    // Route::get('/transaksi-penyewaan');
+            // Simpan Transaksi Paket
+            Route::post('/paket-penyewaan/sewa', [PaketPenyewaanController::class, 'storeSewa'])
+                ->name('paket.sewa.store');
 
-    Route::resource('admin/kategori', KategoriController::class);
+            // Riwayat Penyewaan
+            Route::get('/riwayat-penyewaan', [PaketPenyewaanController::class, 'riwayat'])
+                ->name('riwayat.index');
 
-    Route::resource('/peralatan', PeralatanController::class);
+            // Tambahkan route penyewaan peralatan di sini
+            // jika fitur penyewaan peralatan sudah dibuat.
+        });
 
-    Route::resource('paket', PaketPenyewaanController::class);
 
-    Route::resource('transaksi-penyewaan', TransaksiController::class);
+    /*
+    |--------------------------------------------------------------------------
+    | Admin Routes
+    |--------------------------------------------------------------------------
+    */
+
+    Route::prefix('admin')
+        ->name('admin.')
+        // Tambahkan middleware role admin jika sudah tersedia.
+        ->group(function () {
+
+            // Dashboard Admin
+            Route::get('/dashboard', [DashboardController::class, 'index'])
+                ->name('dashboard');
+
+            // CRUD Kategori
+            Route::resource('kategori', KategoriController::class);
+
+            // CRUD Peralatan
+            Route::resource('peralatan', PeralatanController::class);
+
+            // CRUD Paket Penyewaan
+            Route::resource('paket', PaketPenyewaanController::class);
+
+            // Kelola Transaksi Penyewaan
+            Route::resource('transaksi-penyewaan', TransaksiController::class);
+        });
 });

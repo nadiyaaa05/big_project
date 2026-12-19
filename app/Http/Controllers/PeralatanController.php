@@ -18,7 +18,7 @@ class PeralatanController extends Controller
             $query->where('kode_peralatan', 'like', "%{$search}%")->orWhere('nama_peralatan', 'like', "%{$search}%");
         })->latest()->paginate(10);
 
-        return view('peralatan.index', compact('peralatans', 'categories'));
+        return view('admin.peralatan.index', compact('peralatans', 'categories'));
     }
 
     /**
@@ -28,7 +28,7 @@ class PeralatanController extends Controller
     {
         $categories = Kategori::all();
 
-        return view('peralatan.create', compact('categories'));
+        return view('admin.peralatan.create', compact('categories'));
     }
 
     /**
@@ -65,7 +65,7 @@ class PeralatanController extends Controller
      */
     public function show(Peralatan $peralatan)
     {
-        return view('peralatan.show', compact('peralatan'));
+        return view('admin.peralatan.show', compact('peralatan'));
     }
 
     /**
@@ -75,7 +75,7 @@ class PeralatanController extends Controller
     {
         $categories = Kategori::all();
 
-        return view('peralatan.edit', compact('peralatan', 'categories'));
+        return view('admin.peralatan.edit', compact('peralatan', 'categories'));
     }
 
     /**
