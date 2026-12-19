@@ -9,6 +9,7 @@ class TransaksiPenyewaan extends Model
     protected $table = 'transaksi_penyewaans';
 
     protected $fillable = [
+        'user_id',
         'nama_pelanggan',
         'nama_paket',
         'tanggal_sewa',
@@ -18,4 +19,9 @@ class TransaksiPenyewaan extends Model
         'total_biaya',
         'status',
     ];
+
+    public function user()
+    {
+        return $this->belongsTo(User::class);
+    }
 }

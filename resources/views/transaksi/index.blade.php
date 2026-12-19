@@ -1,6 +1,6 @@
-
 <!DOCTYPE html>
 <html lang="id">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -23,8 +23,7 @@
                 </p>
             </div>
 
-            <a href="{{ route('transaksi-penyewaan.create') }}"
-               class="bg-green-800 text-white px-5 py-3 rounded-lg">
+            <a href="{{ route('transaksi-penyewaan.create') }}" class="bg-green-800 text-white px-5 py-3 rounded-lg">
                 + Tambah Transaksi
             </a>
         </div>
@@ -113,19 +112,17 @@
                                 <div class="flex gap-2">
 
                                     <a href="{{ route('transaksi-penyewaan.edit', $item->id) }}"
-                                       class="bg-yellow-500 text-white px-3 py-2 rounded">
+                                        class="bg-yellow-500 text-white px-3 py-2 rounded">
                                         Edit
                                     </a>
 
-                                    <form action="{{ route('transaksi-penyewaan.destroy', $item->id) }}"
-                                          method="POST"
-                                          onsubmit="return confirm('Yakin ingin menghapus transaksi ini?')">
+                                    <form action="{{ route('transaksi-penyewaan.destroy', $item->id) }}" method="POST"
+                                        onsubmit="return confirm('Yakin ingin menghapus transaksi ini?')">
 
                                         @csrf
                                         @method('DELETE')
 
-                                        <button type="submit"
-                                                class="bg-red-500 text-white px-3 py-2 rounded">
+                                        <button type="submit" class="bg-red-500 text-white px-3 py-2 rounded">
                                             Hapus
                                         </button>
 
@@ -138,8 +135,7 @@
 
                     @empty
                         <tr>
-                            <td colspan="10"
-                                class="p-6 text-center text-gray-500">
+                            <td colspan="10" class="p-6 text-center text-gray-500">
                                 Data transaksi penyewaan belum tersedia.
                             </td>
                         </tr>
@@ -153,8 +149,7 @@
 
         <!-- Kembali ke Dashboard -->
         <div class="mt-5">
-            <a href="{{ route('dashboard') }}"
-               class="text-green-800 font-medium">
+            <a href="{{ route('dashboard') }}" class="text-green-800 font-medium">
                 ← Kembali ke Dashboard
             </a>
         </div>
@@ -162,4 +157,5 @@
     </div>
 
 </body>
+
 </html>

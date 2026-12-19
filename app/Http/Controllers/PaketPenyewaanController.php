@@ -4,7 +4,9 @@ namespace App\Http\Controllers;
 
 use App\Models\PaketPenyewaan;
 use App\Models\Peralatan;
+use App\Models\TransaksiPenyewaan;
 use Illuminate\Http\Request;
+use Illuminate\Support\Carbon;
 
 class PaketPenyewaanController extends Controller
 {
@@ -62,12 +64,18 @@ class PaketPenyewaanController extends Controller
     {
         $user = auth()->user();
 
-        $paket = PaketPenyewaan('peralatans')::findOrFail($id);
+        // $paket = PaketPenyewaan('peralatans')::findOrFail($id);
 
         // Mengambil data peralatan berdasarkan ID JSON
-        $paket = PaketPenyewaan::with('peralatans')->findOrFail($id);
+        $paket = PaketPenyewaan::findOrFail($id);
 
-        $peralatans = $paket->peralatans;
+        $peralatanIds = $paket->peralatan_id;
+
+        if (is_string($peralatanIds)) {
+            $peralatanIds = json_decode($peralatanIds, true) ?? [];
+        }
+
+        $peralatans = Peralatan::whereIn('id', $peralatanIds)->get();
 
         return view('admin.paket_sewa.show', compact('paket', 'peralatans', 'user'));
     }
@@ -104,14 +112,101 @@ class PaketPenyewaanController extends Controller
 
         $paket->update([
             'nama_paket' => $validatedData['nama_paket'],
+            'peralatan_id' => $validatedData['peralatan_id'],
             'harga' => $validatedData['harga'],
             'lama_sewa' => $validatedData['lama_sewa'],
             'keterangan' => $validatedData['keterangan'] ?? null,
         ]);
 
-        $paket->peralatans()->sync($validatedData['peralatan_id']);
-
         return redirect()->route('paket.index')->with('success', 'Paket penyewaan berhasil diperbarui.');
+    }
+
+    // customer melihat katalog dan detail
+    public function katalogCustomer()
+    {
+        $pakets = PaketPenyewaan::latest()->paginate(9);
+        $pakets->getCollection()->transform(function ($paket) {
+            $paket->daftarPeralatan = Peralatan::whereIn(
+                'id',
+                $paket->peralatan_id ?? []
+            )->get();
+
+            return $paket;
+        });
+
+        return view('customer.paket.index', compact('pakets'));
+    }
+
+    public function detailCustomer($id)
+    {
+        $paket = PaketPenyewaan::findOrFail($id);
+
+        $peralatanIds = $paket->peralatan_id;
+
+        if (is_string($peralatanIds)) {
+            $peralatanIds = json_decode($peralatanIds, true) ?? [];
+        }
+
+        $peralatan = Peralatan::whereIn('Id', $peralatanIds)->get();
+
+        return view('customer.paket.detail', compact('paket', 'peralatan'));
+    }
+
+    public function sewa($id)
+    {
+        $paket = PaketPenyewaan::findOrFail($id);
+
+        $peralatanIds = $paket->peralatan_id;
+
+        if (is_string($peralatanIds)) {
+            $peralatanIds = json_encode($peralatanIds, true) ?? [];
+        }
+
+        $peralatans = Peralatan::whereIn('id', $peralatanIds)->get();
+
+        return view('customer.paket.sewa', compact('paket', 'peralatans'));
+    }
+
+    public function storeSewa(Request $request)
+    {
+        $validated = $request->validate([
+            'paket_id' => ['required', 'exists:paket_penyewaans,id'],
+            'tanggal_mulai' => ['required', 'date', 'after_or_equal:today'],
+            'keterangan' => ['nullable', 'string', 'max:1000'],
+        ]);
+
+        $paket = PaketPenyewaan::findOrFail($validated['paket_id']);
+
+        $tanggalSewa = Carbon::parse(
+            $validated['tanggal_mulai']
+        );
+
+        $lamaSewa = (int) $paket->lama_sewa;
+
+        $tanggalKembali = $tanggalSewa->copy()->addDays($lamaSewa);
+
+        $harga = $paket->harga;
+
+        TransaksiPenyewaan::create([
+            'user_id' => auth()->id(),
+            'nama_pelanggan' => auth()->user()->name,
+            'nama_paket' => $paket->nama_paket,
+            'tanggal_sewa' => $tanggalSewa,
+            'tanggal_kembali' => $tanggalKembali,
+            'harga_per_hari' => $harga,
+            'lama_sewa' => $lamaSewa,
+            'total_biaya' => $harga,
+            'status' => 'Menunggu',
+        ]);
+
+        return redirect()->route('transaksi-penyewaan.index')->with('success', 'Berhasil menyewa paket');
+    }
+
+    public function riwayat()
+    {
+        $transaksis = TransaksiPenyewaan::where('user_id', auth()->id())->latest()->paginate(10);
+
+        return view('customer.penyewaan.riwayat', compact('transaksis'));
     }
 
     /**

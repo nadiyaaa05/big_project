@@ -31,6 +31,6 @@ class Peralatan extends Model
 
     public function kategori(): BelongsTo
     {
-        return $this->belongsTo(kategori::class);
+        return $this->belongsTo(kategori::class, 'kategori_id', 'id');
     }
 }

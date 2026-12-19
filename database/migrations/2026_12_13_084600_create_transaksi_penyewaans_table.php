@@ -1,4 +1,3 @@
-
 <?php
 
 use Illuminate\Database\Migrations\Migration;
@@ -11,6 +10,7 @@ return new class extends Migration
     {
         Schema::create('transaksi_penyewaans', function (Blueprint $table) {
             $table->id();
+            $table->foreignId('user_id')->constrained('users')->cascadeOnDelete();
             $table->string('nama_pelanggan');
             $table->string('nama_paket');
             $table->date('tanggal_sewa');

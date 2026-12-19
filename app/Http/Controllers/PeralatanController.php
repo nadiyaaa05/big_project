@@ -2,7 +2,7 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\kategori;
+use App\Models\Kategori;
 use App\Models\Peralatan;
 use Illuminate\Http\Request;
 
@@ -13,7 +13,7 @@ class PeralatanController extends Controller
      */
     public function index(Request $request)
     {
-        $categories = kategori::all();
+        $categories = Kategori::all();
         $peralatans = Peralatan::when($request->search, function ($query, $search) {
             $query->where('kode_peralatan', 'like', "%{$search}%")->orWhere('nama_peralatan', 'like', "%{$search}%");
         })->latest()->paginate(10);
@@ -26,7 +26,7 @@ class PeralatanController extends Controller
      */
     public function create()
     {
-        $categories = kategori::all();
+        $categories = Kategori::all();
 
         return view('peralatan.create', compact('categories'));
     }
@@ -73,7 +73,7 @@ class PeralatanController extends Controller
      */
     public function edit(Peralatan $peralatan)
     {
-        $categories = kategori::all();
+        $categories = Kategori::all();
 
         return view('peralatan.edit', compact('peralatan', 'categories'));
     }
@@ -103,6 +103,30 @@ class PeralatanController extends Controller
         $peralatan->update($data);
 
         return redirect()->route('peralatan.index')->with('success', 'Data peralatan berhasil diperbarui!');
+    }
+
+    public function katalog(Request $request)
+    {
+        $peralatans = Peralatan::with('kategori')
+            ->where('stok', '>', 0)
+            ->when($request->search, function ($query, $search) {
+                $query->where(function ($q) use ($search) {
+                    $q->where('kode_peralatan', 'like', "%{$search}%")
+                        ->orWhere('nama_peralatan', 'like', "%{$search}%");
+                });
+            })
+            ->latest()
+            ->paginate(12)
+            ->withQueryString();
+
+        return view('customer.peralatan.index', compact('peralatans'));
+    }
+
+    public function detailCustomer(Peralatan $peralatan)
+    {
+        $peralatan->load('kategori');
+
+        return view('customer.peralatan.show', compact('peralatan'));
     }
 
     /**

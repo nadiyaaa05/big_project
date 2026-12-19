@@ -11,10 +11,16 @@ class PaketPenyewaan extends Model
         'peralatan_id',
         'harga',
         'lama_sewa',
+        'keterangan',
 
     ];
 
     protected $casts = [
         'peralatan_id' => 'array',
     ];
+
+    public function peralatan(): belongsTo
+    {
+        return $this->belongsTo(Peralatan::class, 'peralatan_id', 'id');
+    }
 }

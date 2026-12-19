@@ -90,7 +90,7 @@
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
 
             <!-- Katalog Peralatan -->
-            <div
+            <a href="{{ route('customer.peralatan.index') }}"
                 class="group bg-[#222222] rounded-xl p-6
                 border border-[#393939] shadow-sm
                 hover:border-red-500 hover:-translate-y-2
@@ -111,10 +111,10 @@
                     Temukan berbagai perlengkapan outdoor
                     yang tersedia untuk disewa.
                 </p>
-            </div>
+            </a>
 
             <!-- Paket Penyewaan -->
-            <div
+            <a href="{{ route('customer.paket.index') }}"
                 class="group bg-[#222222] rounded-xl p-6
                 border border-[#393939] shadow-sm
                 hover:border-red-500 hover:-translate-y-2
@@ -135,10 +135,10 @@
                     Pilih paket perlengkapan outdoor
                     sesuai kebutuhanmu.
                 </p>
-            </div>
+            </a>
 
             <!-- Riwayat Penyewaan -->
-            <div
+            <a href="{{ route('customer.riwayat.index') }}"
                 class="group bg-[#222222] rounded-xl p-6
                 border border-[#393939] shadow-sm
                 hover:border-red-500 hover:-translate-y-2
@@ -159,7 +159,7 @@
                     Lihat riwayat dan status transaksi
                     penyewaanmu.
                 </p>
-            </div>
+            </a>
         </div>
 
         <!-- Informasi -->

@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="id">
 
@@ -28,8 +27,7 @@
                 </p>
             </div>
 
-            <a href="{{ route('paket.index') }}"
-                class="bg-gray-600 hover:bg-gray-700 text-white px-4 py-2 rounded-lg">
+            <a href="{{ route('paket.index') }}" class="bg-gray-600 hover:bg-gray-700 text-white px-4 py-2 rounded-lg">
                 ← Kembali
             </a>
 
@@ -62,19 +60,17 @@
 
                 <div class="flex flex-wrap gap-2 mt-3">
 
-                    @forelse ($peralatans as $peralatan)
+                    @foreach ($paket->peralatan_id ?? [] as $id)
+                        @php
+                            $peralatan = \App\Models\Peralatan::find($id);
+                        @endphp
 
-                        <span class="bg-[#071B2B] text-blue-300 px-4 py-2 rounded-lg text-sm">
-                            {{ $peralatan->nama_peralatan }}
-                        </span>
-
-                    @empty
-
-                        <p class="text-gray-500">
-                            Belum ada peralatan yang dipilih.
-                        </p>
-
-                    @endforelse
+                        @if ($peralatan)
+                            <span class="inline-block bg-[#071B2B] text-white px-2 py-1 rounded mb-1 text-sm text-bold">
+                                {{ $peralatan->nama_peralatan }}
+                            </span>
+                        @endif
+                    @endforeach
 
                 </div>
 
@@ -169,4 +165,5 @@
     </main>
 
 </body>
+
 </html>

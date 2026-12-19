@@ -2,11 +2,11 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\TransaksiPenyewaan;
-use App\Models\Peralatan;
 use App\Models\PaketPenyewaan;
-use Illuminate\Http\Request;
+use App\Models\Peralatan;
+use App\Models\TransaksiPenyewaan;
 use Carbon\Carbon;
+use Illuminate\Http\Request;
 
 class TransaksiController extends Controller
 {
@@ -59,7 +59,7 @@ class TransaksiController extends Controller
             'status' => 'pending',
         ]);
 
-        return redirect()->route('transaksi.index')
+        return redirect()->route('transaksi-penyewaan.index')
             ->with('success', 'Transaksi berhasil ditambahkan!');
     }
 
@@ -81,7 +81,7 @@ class TransaksiController extends Controller
             'status' => $request->status,
         ]);
 
-        return redirect()->route('transaksi.index')
+        return redirect()->route('transaksi-penyewaan.index')
             ->with('success', 'Status transaksi berhasil diperbarui!');
     }
 
@@ -90,7 +90,7 @@ class TransaksiController extends Controller
         $transaksi = TransaksiPenyewaan::findOrFail($id);
         $transaksi->delete();
 
-        return redirect()->route('transaksi.index')
+        return redirect()->route('transaksi-penyewaan.index')
             ->with('success', 'Transaksi berhasil dihapus!');
     }
 }
