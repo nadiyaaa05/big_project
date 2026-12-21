@@ -7,6 +7,7 @@ use App\Models\Peralatan;
 use App\Models\TransaksiPeralatan;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 
 class TransaksiPeralatanController extends Controller
@@ -56,9 +57,9 @@ class TransaksiPeralatanController extends Controller
             $totalBiaya
         ) {
             TransaksiPeralatan::create([
-                'user_id' => auth()->id(),
+                'user_id' => Auth::id(),
                 'peralatan_id' => $peralatan->id,
-                'nama_pelanggan' => auth()->user()->name,
+                'nama_pelanggan' => Auth::user()->name,
                 'tanggal_sewa' => $tanggalSewa->toDateString(),
                 'tanggal_kembali' => $tanggalKembali->toDateString(),
                 'lama_sewa' => $lamaSewa,

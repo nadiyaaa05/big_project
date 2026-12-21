@@ -16,22 +16,13 @@ class TransaksiPenyewaanController extends Controller
 {
     public function index()
     {
-        $transaksiPakets = TransaksiPenyewaan::with('user')->latest()->get();
+        $transaksiPakets = TransaksiPenyewaan::where('status', '!=', 'Selesai')->latest()->get();
 
-        $transaksiPeralatans = TransaksiPeralatan::with(['user', 'peralatan'])
-            ->latest()
-            ->get();
+        $transaksiPeralatans = TransaksiPeralatan::with('peralatan')->where('status', '!=', 'Selesai')->latest()->get();
 
         $transaksi = $transaksiPakets->concat($transaksiPeralatans)->sortByDesc('created_at')->values();
 
         return view('admin.transaksi.index', compact('transaksi'));
-    }
-
-    public function edit($id)
-    {
-        $transaksi = TransaksiPenyewaan::findOrFail($id);
-
-        return view('admin.transaksi.edit', compact('transaksi'));
     }
 
     public function update(Request $request, $jenis, $id)
@@ -87,11 +78,4 @@ class TransaksiPenyewaanController extends Controller
         }
     }
 
-    public function destroy($id)
-    {
-        $transaksi = TransaksiPenyewaan::findOrFail($id);
-        $transaksi->delete();
-
-        return redirect()->route('admin.transaksi.index')->with('success', 'Transaksi berhasil dihapus!');
-    }
 }

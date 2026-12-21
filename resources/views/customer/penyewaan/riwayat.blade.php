@@ -115,7 +115,7 @@
                                 </td>
 
                                 <td class="whitespace-nowrap px-6 py-5 font-bold text-emerald-400">
-                                    Rp {{ number_format($item->total_biaya, 0, ',', '.') }}
+                                    Rp {{ number_format($item->total, 0, ',', '.') }}
                                 </td>
 
                                 <td class="px-6 py-5">
