@@ -24,7 +24,7 @@
                 </p>
             </div>
 
-            <form action="{{ route('peralatan.update', $peralatan->id) }}"
+            <form action="{{ route('admin.peralatan.update', $peralatan->id) }}"
                   method="POST"
                   enctype="multipart/form-data">
 
@@ -35,7 +35,7 @@
 
                 <div class="mt-8 pt-5 border-t border-white/10 flex flex-col-reverse sm:flex-row justify-end gap-3">
 
-                    <a href="{{ route('peralatan.index') }}"
+                    <a href="{{ route('admin.peralatan.index') }}"
                        class="px-5 py-3 rounded-lg border border-white/10 text-gray-300 hover:bg-white/5 transition text-center">
                         Kembali
                     </a>

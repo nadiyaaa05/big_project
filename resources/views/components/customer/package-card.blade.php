@@ -41,7 +41,7 @@
                 </div>
             </div>
 
-            <a href="{{ route('paket.show', $paket->id) }}"
+            <a href="{{ route('customer.paket.show', $paket->id) }}"
                class="block text-center w-full bg-green-700 hover:bg-green-600 text-white py-3 rounded-lg font-semibold transition">
                 Lihat Detail Paket
             </a>

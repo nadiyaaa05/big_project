@@ -19,15 +19,6 @@ class Peralatan extends Model
         'keterangan',
     ];
 
-    // public function paketPenyewaan(): BelongsToMany
-    // {
-    //     return $this->belongsToMany(
-    //         paketPenyewaan::class,
-    //         'paket_peralatan',
-    //         'peralatan_id',
-    //         'paket_penyewaan_id',
-    //     )->withPivot('jumlah')->withtimestamps();
-    // }
 
     public function kategori(): BelongsTo
     {

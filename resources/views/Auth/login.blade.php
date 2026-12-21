@@ -114,7 +114,7 @@
         <p class="text-center text-sm text-stone-500 mt-6">
             Belum punya akun?
 
-            <a href="{{ route('register.index') }}" class="text-green-700 font-semibold hover:underline">
+            <a href="{{ route('register') }}" class="text-green-700 font-semibold hover:underline">
                 Daftar sekarang
             </a>
         </p>

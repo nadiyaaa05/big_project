@@ -33,10 +33,7 @@ class RegisterController extends Controller
             'email' => ['required', 'email', 'max:255', 'unique:users,email'],
             'phone' => ['required', 'string', 'max:20'],
             'address' => ['required', 'string'],
-            'password' => [
-                'required',
-                'confirmed',
-            ],
+            'password' => ['required', 'confirmed'],
         ]);
 
         $user = User::create([
@@ -51,10 +48,7 @@ class RegisterController extends Controller
         Auth::login($user);
         $request->session()->regenerate();
 
-        return redirect()->route('customer.dashboard')->with(
-            'success',
-            'Regitrasi berhasil!!! SELAMAT DATANG DI DAJIDTRCK.'
-        );
+        return redirect()->route('customer.dashboard')->with('success', 'Regitrasi berhasil!!! SELAMAT DATANG DI DAJIDTRCK.');
     }
 
     /**

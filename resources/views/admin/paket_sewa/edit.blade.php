@@ -24,7 +24,7 @@
                 </p>
             </div>
 
-            <form action="{{ route('paket.update', $paket->id) }}"
+            <form action="{{ route('admin.paket.update', $paket->id) }}"
                   method="POST">
 
                 @csrf
@@ -187,7 +187,7 @@
                 {{-- Tombol --}}
                 <div class="pt-5 border-t border-white/10 flex flex-col-reverse sm:flex-row justify-end gap-3">
 
-                    <a href="{{ route('paket.index') }}"
+                    <a href="{{ route('admin.paket.index') }}"
                        class="px-5 py-3 rounded-lg border border-white/10 text-gray-300 hover:bg-white/5 transition text-center">
                         Batal
                     </a>

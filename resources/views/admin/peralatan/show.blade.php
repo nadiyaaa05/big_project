@@ -90,12 +90,12 @@
 
             <div class="mt-8 pt-5 border-t border-white/10 flex justify-end gap-3">
 
-                <a href="{{ route('peralatan.index') }}"
+                <a href="{{ route('admin.peralatan.index') }}"
                    class="px-5 py-3 rounded-lg border border-white/10 text-gray-300 hover:bg-white/5 transition">
                     Kembali
                 </a>
 
-                <a href="{{ route('peralatan.edit', $peralatan->id) }}"
+                <a href="{{ route('admin.peralatan.edit', $peralatan->id) }}"
                    class="bg-red-600 hover:bg-red-700 text-white px-5 py-3 rounded-lg font-semibold transition">
                     Edit Peralatan
                 </a>

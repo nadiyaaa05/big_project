@@ -1,227 +1,147 @@
-<!DOCTYPE html>
-<html lang="id">
+<x-layouts.customer title="Riwayat Penyewaan - CampRent">
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Riwayat Penyewaan - CampRent</title>
-    @vite(['resources/css/app.css', 'resources/js/app.js'])
-</head>
+    <div class="mx-auto max-w-7xl space-y-10 px-4 py-8 sm:px-6 lg:px-8 lg:py-12">
 
-<body class="min-h-screen bg-[#0b0d10] text-white">
-
-    {{-- Navbar --}}
-    <nav class="border-b border-white/10 bg-[#111418]">
-        <div class="mx-auto flex max-w-7xl items-center justify-between px-6 py-5">
-            <a href="#" class="text-2xl font-bold text-emerald-400">
-                DJDTrck Rental.
-            </a>
-
-            <div class="flex items-center gap-6">
-                <a href="#" class="text-sm text-gray-300 transition hover:text-emerald-400">
-                    Dashboard
-                </a>
-
-                <a href="{{ route('paket.index') }}" class="text-sm text-gray-300 transition hover:text-emerald-400">
-                    Paket Penyewaan
-                </a>
-
-                <a href="{{ route('customer.riwayat.index') }}" class="text-sm font-semibold text-emerald-400">
-                    Riwayat Penyewaan
-                </a>
-            </div>
-        </div>
-    </nav>
-
-    {{-- Content --}}
-    <main class="mx-auto max-w-7xl px-6 py-12">
-
-        <div class="mb-10">
-            <p class="mb-2 text-sm font-semibold uppercase tracking-widest text-emerald-400">
+        {{-- Header --}}
+        <div class="mb-4 pt-4">
+            <p class="mb-4 text-xs font-bold uppercase tracking-[0.2em] text-emerald-400">
                 Aktivitas Penyewaan
             </p>
 
-            <h1 class="text-3xl font-bold md:text-4xl">
+            <h1 class="text-3xl font-bold tracking-tight text-white md:text-4xl">
                 Riwayat Penyewaan
             </h1>
 
-            <p class="mt-3 text-gray-400">
-                Pantau semua transaksi penyewaan peralatan outdoor kamu.
+            <p class="mt-4 text-sm leading-relaxed text-gray-400">
+                Pantau dan periksa status transaksi penyewaan paket maupun peralatan outdoor kamu.
             </p>
         </div>
 
+        <x-alert />
 
-        {{-- Notifikasi --}}
-        @if (session('success'))
+        {{-- Tabel Riwayat --}}
+        <div class="overflow-hidden rounded-2xl border border-white/10 bg-[#171a1f]">
+
+            {{-- Header Tabel --}}
             <div
-                class="mb-5 rounded-xl border border-emerald-500/20 bg-emerald-500/10 px-5 py-4 text-sm text-emerald-400">
-                {{ session('success') }}
-            </div>
-        @endif
+                class="flex flex-col justify-between gap-4 border-b border-white/10 px-6 py-6 sm:flex-row sm:items-center">
 
-        @if ($errors->any())
-            <div class="mb-5 rounded-xl border border-red-500/20 bg-red-500/10 px-5 py-4 text-sm text-red-400">
-                {{ $errors->first() }}
-            </div>
-        @endif
-
-        <div class="overflow-hidden rounded-2xl border border-white/10 bg-[#17191d]">
-
-            {{-- Header --}}
-            <div
-                class="flex flex-col justify-between gap-3 border-b border-white/10 px-6 py-5 sm:flex-row sm:items-center">
                 <div>
                     <h2 class="text-lg font-bold text-white">
-                        Daftar Transaksi Customer
+                        Daftar Transaksi
                     </h2>
-                    <p class="mt-1 text-sm text-gray-400">
-                        Seluruh data transaksi penyewaan paket dan peralatan.
+
+                    <p class="mt-2 text-sm text-gray-400">
+                        Informasi seluruh transaksi penyewaan kamu.
                     </p>
                 </div>
 
-                <div class="rounded-lg border border-white/10 bg-white/5 px-4 py-2 text-sm text-gray-300">
-                    Total: <span class="font-bold text-emerald-400">{{ $transaksi->count() }} Transaksi</span>
-                </div>
+                <span class="w-fit rounded-lg border border-white/10 bg-white/[0.04] px-4 py-2.5 text-sm text-gray-300">
+                    Total:
+                    <span class="ml-1 font-bold text-emerald-400">
+                        {{ $transaksis->count() }} Transaksi
+                    </span>
+                </span>
+
             </div>
 
-            {{-- Table --}}
+            {{-- Tabel --}}
             <div class="overflow-x-auto">
-                <table class="w-full min-w-[1150px] text-left text-sm">
+                <table class="w-full min-w-[1050px] text-left text-sm">
 
-                    <thead class="bg-white/[0.04] text-xs uppercase tracking-wider text-gray-400">
+                    <thead class="bg-white/[0.03] text-xs font-semibold uppercase tracking-wider text-gray-500">
                         <tr>
-                            <th class="px-5 py-4">No</th>
-                            <th class="px-5 py-4">Pelanggan</th>
-                            <th class="px-5 py-4">Jenis Penyewaan</th>
-                            <th class="px-5 py-4">Nama Penyewaan</th>
-                            <th class="px-5 py-4">Tanggal Sewa</th>
-                            <th class="px-5 py-4">Tanggal Kembali</th>
-                            <th class="px-5 py-4">Durasi</th>
-                            <th class="px-5 py-4">Jumlah</th>
-                            <th class="px-5 py-4">Total Biaya</th>
-                            <th class="px-5 py-4">Status</th>
-                            <th class="px-5 py-4 text-center">Aksi</th>
+                            <th class="px-6 py-5">No</th>
+                            <th class="px-6 py-5">Jenis</th>
+                            <th class="px-6 py-5">Nama Penyewaan</th>
+                            <th class="px-6 py-5">Tanggal Sewa</th>
+                            <th class="px-6 py-5">Tanggal Kembali</th>
+                            <th class="px-6 py-5">Durasi</th>
+                            <th class="px-6 py-5">Jumlah</th>
+                            <th class="px-6 py-5">Total Biaya</th>
+                            <th class="px-6 py-5">Status</th>
                         </tr>
                     </thead>
 
-                    <tbody class="divide-y divide-white/5">
+                    <tbody class="divide-y divide-white/[0.06]">
 
-                        @forelse ($transaksi as $item)
+                        @forelse ($transaksis as $item)
                             @php
                                 $isPaket = $item instanceof \App\Models\TransaksiPenyewaan;
-
-                                $jenis = $isPaket ? 'paket' : 'peralatan';
 
                                 $namaPenyewaan = $isPaket
                                     ? $item->nama_paket
                                     : $item->peralatan->nama_peralatan ?? 'Peralatan tidak tersedia';
-
-                                $statusClass = match (strtolower($item->status)) {
-                                    'menunggu' => 'bg-yellow-500/10 text-yellow-400 ring-yellow-500/20',
-                                    'berhasil' => 'bg-emerald-500/10 text-emerald-400 ring-emerald-500/20',
-                                    'ditolak' => 'bg-red-500/10 text-red-400 ring-red-500/20',
-                                    'selesai' => 'bg-blue-500/10 text-blue-400 ring-blue-500/20',
-                                    default => 'bg-gray-500/10 text-gray-400 ring-gray-500/20',
-                                };
                             @endphp
 
-                            <tr class="transition hover:bg-white/[0.025]">
+                            <tr class="transition duration-200 hover:bg-white/[0.025]">
 
-                                <td class="px-5 py-4 text-gray-500">
+                                <td class="px-6 py-5 text-gray-500">
                                     {{ $loop->iteration }}
                                 </td>
 
-                                <td class="px-5 py-4">
-                                    <span class="font-semibold text-white">
-                                        {{ $item->nama_pelanggan }}
-                                    </span>
-                                </td>
-
-                                <td class="px-5 py-4">
+                                <td class="px-6 py-5">
                                     @if ($isPaket)
                                         <span
-                                            class="inline-flex items-center rounded-lg bg-purple-500/10 px-3 py-1.5 text-xs font-semibold text-purple-400 ring-1 ring-purple-500/20">
+                                            class="inline-flex rounded-lg border border-purple-500/20 bg-purple-500/10 px-3 py-1.5 text-xs font-semibold text-purple-400">
                                             Paket
                                         </span>
                                     @else
                                         <span
-                                            class="inline-flex items-center rounded-lg bg-blue-500/10 px-3 py-1.5 text-xs font-semibold text-blue-400 ring-1 ring-blue-500/20">
+                                            class="inline-flex rounded-lg border border-blue-500/20 bg-blue-500/10 px-3 py-1.5 text-xs font-semibold text-blue-400">
                                             Peralatan
                                         </span>
                                     @endif
                                 </td>
 
-                                <td class="px-5 py-4 font-medium text-gray-200">
+                                <td class="px-6 py-5 font-semibold text-gray-200">
                                     {{ $namaPenyewaan }}
                                 </td>
 
-                                <td class="px-5 py-4 whitespace-nowrap text-gray-400">
+                                <td class="whitespace-nowrap px-6 py-5 text-gray-400">
                                     {{ \Carbon\Carbon::parse($item->tanggal_sewa)->format('d M Y') }}
                                 </td>
 
-                                <td class="px-5 py-4 whitespace-nowrap text-gray-400">
+                                <td class="whitespace-nowrap px-6 py-5 text-gray-400">
                                     {{ \Carbon\Carbon::parse($item->tanggal_kembali)->format('d M Y') }}
                                 </td>
 
-                                <td class="px-5 py-4 whitespace-nowrap text-gray-300">
+                                <td class="whitespace-nowrap px-6 py-5 text-gray-300">
                                     {{ $item->lama_sewa }} Hari
                                 </td>
 
-                                <td class="px-5 py-4 whitespace-nowrap text-gray-300">
+                                <td class="whitespace-nowrap px-6 py-5 text-gray-300">
                                     {{ $isPaket ? '-' : $item->jumlah . ' Unit' }}
                                 </td>
 
-                                <td class="px-5 py-4 whitespace-nowrap font-semibold text-emerald-400">
-                                    Rp {{ number_format($item->total, 0, ',', '.') }}
+                                <td class="whitespace-nowrap px-6 py-5 font-bold text-emerald-400">
+                                    Rp {{ number_format($item->total_biaya, 0, ',', '.') }}
                                 </td>
 
-                                <td class="px-5 py-4">
-                                    <span
-                                        class="inline-flex rounded-full px-3 py-1.5 text-xs font-semibold ring-1 {{ $statusClass }}">
-                                        {{ $item->status }}
-                                    </span>
-                                </td>
-
-                                {{-- Aksi Ubah Status --}}
-                                <td class="px-5 py-4">
-                                    <form action="{{ route('admin.transaksi-penyewaan.update', [$jenis, $item->id]) }}"
-                                        method="POST" class="flex min-w-[190px] items-center gap-2">
-                                        @csrf
-
-                                        <select name="status"
-                                            class="w-full rounded-lg border border-white/10 bg-[#22262c] px-3 py-2 text-xs text-white outline-none focus:border-emerald-500">
-                                            <option value="Menunggu" @selected($item->status == 'Menunggu')>
-                                                Menunggu
-                                            </option>
-                                            <option value="Berhasil" @selected($item->status == 'Berhasil')>
-                                                Berhasil
-                                            </option>
-                                            <option value="Ditolak" @selected($item->status == 'Ditolak')>
-                                                Ditolak
-                                            </option>
-                                            <option value="Selesai" @selected($item->status == 'Selesai')>
-                                                Selesai
-                                            </option>
-                                        </select>
-
-                                        <button type="submit"
-                                            class="rounded-lg bg-emerald-500 px-3 py-2 text-xs font-semibold text-white transition hover:bg-emerald-600">
-                                            Simpan
-                                        </button>
-                                    </form>
+                                <td class="px-6 py-5">
+                                    <x-status-badge :status="$item->status" />
                                 </td>
 
                             </tr>
 
                         @empty
+
                             <tr>
-                                <td colspan="11" class="px-6 py-16 text-center">
-                                    <p class="font-semibold text-gray-300">
+                                <td colspan="9" class="px-6 py-16 text-center">
+
+                                    <h3 class="font-semibold text-white">
                                         Belum Ada Transaksi
-                                    </p>
+                                    </h3>
+
                                     <p class="mt-2 text-sm text-gray-500">
-                                        Belum ada customer yang melakukan penyewaan.
+                                        Kamu belum melakukan penyewaan paket atau peralatan.
                                     </p>
+
+                                    <a href="{{ route('customer.paket.index') }}"
+                                        class="mt-5 inline-block rounded-xl bg-emerald-500 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-emerald-600">
+                                        Lihat Paket Penyewaan
+                                    </a>
+
                                 </td>
                             </tr>
                         @endforelse
@@ -230,25 +150,17 @@
                 </table>
             </div>
 
+            {{-- Footer --}}
+            @if ($transaksis->count() > 0)
+                <div class="border-t border-white/10 px-6 py-4">
+                    <p class="text-xs text-gray-500">
+                        Menampilkan {{ $transaksis->count() }} transaksi penyewaan.
+                    </p>
+                </div>
+            @endif
+
         </div>
 
+    </div>
 
-        </tbody>
-        </table>
-        </div>
-
-        </div>
-
-        {{-- Pagination --}}
-        {{-- @if ($transaksis->hasPages())
-            <div class="mt-6">
-                {{ $transaksis->links() }}
-            </div>
-        @endif --}}
-
-    </main>
-
-</body>
-
-</html>
-```
+</x-layouts.customer>

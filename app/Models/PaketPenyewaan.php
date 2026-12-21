@@ -20,5 +20,10 @@ class PaketPenyewaan extends Model
         'peralatan_id' => 'array',
     ];
 
+     public function getDaftarPeralatanAttribute()
+    {
+        return Peralatan::whereIn('id', $this->peralatan_id ?? [])
+            ->get();
+    }
     
 }

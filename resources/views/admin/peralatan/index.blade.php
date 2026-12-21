@@ -15,7 +15,7 @@
                 </p>
             </div>
 
-            <a href="{{ route('peralatan.create') }}"
+            <a href="{{ route('admin.peralatan.create') }}"
                 class="inline-flex items-center justify-center bg-red-600 hover:bg-red-700 text-white px-5 py-3 rounded-lg text-sm font-semibold transition">
                 + Tambah Peralatan
             </a>
@@ -40,7 +40,7 @@
     <div class="bg-[#242424] border border-white/10 rounded-xl p-5 lg:p-6">
 
         {{-- Pencarian --}}
-        <form action="{{ route('peralatan.index') }}" method="GET"
+        <form action="{{ route('admin.peralatan.index') }}" method="GET"
             class="flex flex-col sm:flex-row gap-3 mb-6">
 
             <input
@@ -55,7 +55,7 @@
                 Cari
             </button>
 
-            <a href="{{ route('peralatan.index') }}"
+            <a href="{{ route('admin.peralatan.index') }}"
                 class="bg-[#353535] hover:bg-[#454545] text-gray-300 px-5 py-3 rounded-lg text-center transition">
                 Reset
             </a>
@@ -141,20 +141,20 @@
                         <div class="flex gap-2 mt-5">
 
                             {{-- Detail --}}
-                            <a href="{{ route('peralatan.show', $peralatan->id) }}"
+                            <a href="{{ route('admin.peralatan.show', $peralatan->id) }}"
                                 class="flex-1 text-center bg-blue-600 hover:bg-blue-700 text-white px-2 py-2 rounded-lg text-sm font-medium transition">
                                 Detail
                             </a>
 
                             {{-- Edit --}}
-                            <a href="{{ route('peralatan.edit', $peralatan->id) }}"
+                            <a href="{{ route('admin.peralatan.edit', $peralatan->id) }}"
                                 class="flex-1 text-center bg-yellow-600 hover:bg-yellow-700 text-white px-2 py-2 rounded-lg text-sm font-medium transition">
                                 Edit
                             </a>
 
                             {{-- Hapus --}}
                             <form
-                                action="{{ route('peralatan.destroy', $peralatan->id) }}"
+                                action="{{ route('admin.peralatan.destroy', $peralatan->id) }}"
                                 method="POST"
                                 onsubmit="return confirm('Yakin ingin menghapus data ini?')">
 
@@ -206,7 +206,7 @@
     </div>
 
     {{-- Kembali ke Dashboard --}}
-    <a href="{{ route('dashboard') }}"
+    <a href="{{ route('admin.dashboard') }}"
         class="inline-flex items-center gap-2 mt-6 text-red-500 hover:text-red-400 hover:underline transition">
         ← Kembali ke Dashboard
     </a>

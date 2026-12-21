@@ -14,7 +14,7 @@
                 </p>
             </div>
 
-            <a href="{{ route('kategori.create') }}"
+            <a href="{{ route('admin.kategori.create') }}"
                 class="bg-red-600 hover:bg-red-700 text-white px-4 py-2.5 rounded-lg text-sm font-semibold transition duration-200">
                 + Tambah Kategori
             </a>
@@ -39,7 +39,7 @@
     <div class="bg-[#242424] rounded-xl shadow-sm border border-white/10 p-6">
 
         {{-- Pencarian --}}
-        <form action="{{ route('kategori.index') }}" method="GET"
+        <form action="{{ route('admin.kategori.index') }}" method="GET"
             class="flex flex-col sm:flex-row gap-3 mb-6">
 
             <input
@@ -54,7 +54,7 @@
                 Cari
             </button>
 
-            <a href="{{ route('kategori.index') }}"
+            <a href="{{ route('admin.kategori.index') }}"
                 class="bg-gray-600 hover:bg-gray-700 text-white px-5 py-2 rounded-lg text-center transition">
                 Reset
             </a>
@@ -97,14 +97,14 @@
                                 <div class="flex justify-center gap-2">
 
                                     {{-- Edit --}}
-                                    <a href="{{ route('kategori.edit', $category->id) }}"
+                                    <a href="{{ route('admin.kategori.edit', $category->id) }}"
                                         class="bg-yellow-500 hover:bg-yellow-600 text-white px-3 py-2 rounded-lg text-sm transition">
                                         Edit
                                     </a>
 
                                     {{-- Hapus --}}
                                     <form
-                                        action="{{ route('kategori.destroy', $category->id) }}"
+                                        action="{{ route('admin.kategori.destroy', $category->id) }}"
                                         method="POST"
                                         onsubmit="return confirm('Yakin ingin menghapus kategori ini?')">
 
@@ -147,7 +147,7 @@
     </div>
 
     {{-- Kembali ke Dashboard --}}
-    <a href="{{ route('dashboard') }}"
+    <a href="{{ route('admin.dashboard') }}"
         class="inline-block mt-6 text-red-500 hover:text-red-400 hover:underline transition">
         ← Kembali ke Dashboard
     </a>

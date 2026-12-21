@@ -135,12 +135,19 @@
                             {{-- Tombol Update Status --}}
                             <td class="px-5 py-4">
 
-                                <form action="{{ route('admin.transaksi-penyewaan.update', [$jenis, $item->id]) }}"
-                                    method="POST" class="flex items-center gap-2">
+                                <form
+                                    action="{{ route('admin.transaksi.update', [
+                                        'jenis' => $jenis,
+                                        'id' => $item->id,
+                                    ]) }}"
+                                    method="POST">
+
                                     @csrf
+                                    @method('PUT')
 
                                     <select name="status"
-                                        class="rounded-lg border border-white/10 bg-[#333333] px-3 py-2 text-xs text-white outline-none focus:border-emerald-500">
+                                        class="rounded-lg border border-white/10 bg-[#22262c] px-3 py-2 text-xs text-white">
+
                                         <option value="Menunggu" @selected($item->status == 'Menunggu')>
                                             Menunggu
                                         </option>
@@ -156,10 +163,11 @@
                                         <option value="Selesai" @selected($item->status == 'Selesai')>
                                             Selesai
                                         </option>
+
                                     </select>
 
                                     <button type="submit"
-                                        class="rounded-lg bg-emerald-500 px-3 py-2 text-xs font-semibold text-white transition hover:bg-emerald-600">
+                                        class="rounded-lg bg-emerald-500 px-3 py-2 text-xs font-semibold text-white hover:bg-emerald-600">
                                         Simpan
                                     </button>
 

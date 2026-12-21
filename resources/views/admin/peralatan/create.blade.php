@@ -29,7 +29,7 @@
                 </p>
             </div>
 
-            <form action="{{ route('peralatan.store') }}"
+            <form action="{{ route('admin.peralatan.store') }}"
                 method="POST"
                 enctype="multipart/form-data">
 
@@ -39,7 +39,7 @@
                 {{-- Tombol Aksi --}}
                 <div class="mt-8 pt-5 border-t border-white/10 flex flex-col-reverse sm:flex-row justify-end gap-3">
 
-                    <a href="{{ route('peralatan.index') }}"
+                    <a href="{{ route('admin.peralatan.index') }}"
                         class="text-center bg-[#353535] hover:bg-[#454545] text-gray-300 px-5 py-3 rounded-lg text-sm font-semibold transition">
                         Kembali
                     </a>

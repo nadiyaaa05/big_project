@@ -53,7 +53,7 @@
             </a>
 
             {{-- Paket Penyewaan --}}
-            <a href="{{ route('paket.index') }}"
+            <a href="{{ route('customer.paket.index') }}"
                 class="group bg-[#222222] rounded-xl p-6
                 border border-[#393939] shadow-sm
                 hover:border-green-500 hover:-translate-y-2

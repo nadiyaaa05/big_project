@@ -91,7 +91,7 @@
             </a>
 
             {{-- Paket Penyewaan --}}
-            <a href="{{ route('paket.index') }}"
+            <a href="{{ route('admin.paket.index') }}"
                 class="group bg-[#242424] border border-white/10 rounded-xl p-6
                 hover:border-red-500 hover:bg-[#292222] hover:-translate-y-1
                 transition duration-300">
@@ -121,7 +121,7 @@
             </a>
 
             {{-- Transaksi Penyewaan --}}
-            <a href="{{ route('admin.transaksi-penyewaan.index') }}"
+            <a href="{{ route('admin.transaksi.index') }}"
                 class="group bg-[#242424] border border-white/10 rounded-xl p-6
                 hover:border-red-500 hover:bg-[#292222] hover:-translate-y-1
                 transition duration-300">

@@ -12,7 +12,7 @@
                 </p>
             </div>
 
-            <a href="{{ route('paket.create') }}"
+            <a href="{{ route('admin.paket.create') }}"
                class="bg-red-600 hover:bg-red-700 text-white px-4 py-2.5 rounded-lg text-sm font-semibold transition text-center">
                 + Tambah Paket Sewa
             </a>
@@ -35,7 +35,7 @@
         @endif
 
         {{-- Pencarian --}}
-        <form action="{{ route('paket.index') }}" method="GET"
+        <form action="{{ route('admin.paket.index') }}" method="GET"
               class="flex flex-col sm:flex-row gap-3 mb-6">
 
             <input type="text"
@@ -50,7 +50,7 @@
                     Cari
                 </button>
 
-                <a href="{{ route('paket.index') }}"
+                <a href="{{ route('admin.paket.index') }}"
                    class="bg-gray-600 hover:bg-gray-700 text-white px-5 py-2.5 rounded-lg transition">
                     Reset
                 </a>
@@ -111,17 +111,17 @@
                             <td class="p-4 rounded-r-lg">
                                 <div class="flex justify-center gap-2">
 
-                                    <a href="{{ route('paket.edit', $paket->id) }}"
+                                    <a href="{{ route('admin.paket.edit', $paket->id) }}"
                                        class="bg-yellow-600 hover:bg-yellow-700 text-white px-3 py-2 rounded-lg text-xs transition">
                                         Edit
                                     </a>
 
-                                    <a href="{{ route('paket.show', $paket->id) }}"
+                                    <a href="{{ route('admin.paket.show', $paket->id) }}"
                                        class="bg-blue-600 hover:bg-blue-700 text-white px-3 py-2 rounded-lg text-xs transition">
                                         Detail
                                     </a>
 
-                                    <form action="{{ route('paket.destroy', $paket->id) }}"
+                                    <form action="{{ route('admin.paket.destroy', $paket->id) }}"
                                           method="POST"
                                           onsubmit="return confirm('Yakin ingin menghapus paket ini?')">
                                         @csrf
@@ -158,5 +158,10 @@
         @endif
 
     </div>
+
+    <a href="{{ route('admin.dashboard') }}"
+        class="inline-block mt-6 text-red-500 hover:text-red-400 hover:underline transition">
+        ← Kembali ke Dashboard
+    </a>
 
 </x-layouts.admin>

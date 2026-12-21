@@ -21,7 +21,7 @@
             <div class="flex gap-8 text-gray-400">
                 <a href="{{ route('customer.peralatan.index') }}" class="hover:text-green-500">Katalog</a>
 
-                <a href="{{ route('paket.index') }}" class="text-green-500">Paket Penyewaan</a>
+                <a href="{{ route('customer.paket.index') }}" class="text-green-500">Paket Penyewaan</a>
 
                 <a href="{{ route('landing') }}" class="hover:text-green-500">Dashboard</a>
             </div>
@@ -53,11 +53,11 @@
                         Informasi Penyewaan
                     </h2>
 
-                    <form action="{{ route('customer.paket.sewa.store') }}" method="POST" id="formSewa">
+                    <form action="{{ route('customer.paket.sewa.store', $paket->id) }}" method="POST" id="formSewa">
 
                         @csrf
 
-                        <input type="hidden" name="paket_id" value="{{ $paket->id }}">
+                        {{-- <input type="hidden" name="paket_id" value="{{ $paket->id }}"> --}}
 
                         <!-- Nama Paket -->
                         <div class="mb-6">
@@ -124,7 +124,7 @@
                         <!-- Tombol -->
                         <div class="flex flex-col sm:flex-row gap-4 mt-8">
 
-                            <a href="{{ route('paket.index') }}"
+                            <a href="{{ route('customer.paket.index') }}"
                                 class="flex-1 text-center border border-[#343a42]
                                 hover:bg-[#292e35] text-gray-300
                                 font-semibold py-3 rounded-lg transition">

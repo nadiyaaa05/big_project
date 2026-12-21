@@ -23,8 +23,8 @@
                     Beranda
                 </a>
 
-                <a href="{{ route('paket.index') }}"
-                    class="{{ request()->routeIs('paket.*') ? 'text-green-500 font-semibold' : 'text-gray-300 hover:text-green-400' }} text-sm transition">
+                <a href="{{ route('customer.paket.index') }}"
+                    class="{{ request()->routeIs('customer.paket.*') ? 'text-green-500 font-semibold' : 'text-gray-300 hover:text-green-400' }} text-sm transition">
                     Paket Penyewaan
                 </a>
 
@@ -56,7 +56,7 @@
                         Masuk
                     </a>
 
-                    <a href="{{ route('register.index') }}"
+                    <a href="{{ route('register') }}"
                         class="bg-green-700 hover:bg-green-600 text-white px-5 py-2.5 rounded-lg text-sm font-semibold transition">
                         Daftar Sekarang
                     </a>
@@ -78,7 +78,7 @@
                 Beranda
             </a>
 
-            <a href="{{ route('paket.index') }}"
+            <a href="#"
                 class="block {{ request()->routeIs('paket.*') ? 'text-green-500 font-semibold' : 'text-gray-300 hover:text-green-400' }} transition">
                 Paket Penyewaan
             </a>
@@ -102,7 +102,7 @@
                         Masuk
                     </a>
 
-                    <a href="{{ route('register.index') }}" class="block text-green-400 font-semibold">
+                    <a href="{{ route('register') }}" class="block text-green-400 font-semibold">
                         Daftar Sekarang
                     </a>
                 @endauth

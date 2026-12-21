@@ -1,7 +1,8 @@
 <?php
 
-namespace App\Http\Controllers;
+namespace App\Http\Controllers\Admin;
 
+use App\Http\Controllers\Controller;
 use App\Models\kategori;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -9,7 +10,9 @@ use Illuminate\Validation\Rule;
 
 class KategoriController extends Controller
 {
-    // menampilkan seluruh kategori
+    /**
+     * Display a listing of the resource.
+     */
     public function index(Request $request)
     {
         $user = auth()->user();
@@ -23,13 +26,17 @@ class KategoriController extends Controller
         return view('admin.kategori.index', compact('categories', 'user'));
     }
 
-    // Menampilkan form tambah kategori
+    /**
+     * Show the form for creating a new resource.
+     */
     public function create()
     {
         return view('admin.kategori.create');
     }
 
-    // Menyimpan kategori baru
+    /**
+     * Store a newly created resource in storage.
+     */
     public function store(Request $request)
     {
         $validate = $request->validate([
@@ -39,15 +46,28 @@ class KategoriController extends Controller
 
         kategori::create($validate);
 
-        return redirect()->route('kategori.index')->with('success', 'Kategori berhasil ditambahkan');
+        return redirect()->route('admin.kategori.index')->with('success', 'Kategori berhasil ditambahkan');
     }
 
+    /**
+     * Display the specified resource.
+     */
+    public function show(string $id)
+    {
+        //
+    }
+
+    /**
+     * Show the form for editing the specified resource.
+     */
     public function edit(kategori $kategori)
     {
         return view('admin.kategori.edit', compact('kategori'));
     }
 
-    // Memperbarui kategori
+    /**
+     * Update the specified resource in storage.
+     */
     public function update(Request $request, kategori $kategori)
     {
         $validate = $request->validate([
@@ -62,20 +82,22 @@ class KategoriController extends Controller
 
         $kategori->update($validate);
 
-        return redirect()->route('kategori.index')->with('success', 'Kategori berhasil diperbarui');
+        return redirect()->route('admin.kategori.index')->with('success', 'Kategori berhasil diperbarui');
     }
 
-    // Menghapus kategori
+    /**
+     * Remove the specified resource from storage.
+     */
     public function destroy(kategori $kategori)
     {
         $isUsed = DB::table('peralatans')->where('kategori_id', $kategori->id)->exists();
 
         if ($isUsed) {
-            return redirect()->route('kategori.index')->with('error', 'Kategori tidak dapat dihapus karena masih digunakan oleh data peralatan');
+            return redirect()->route('admin.kategori.index')->with('error', 'Kategori tidak dapat dihapus karena masih digunakan oleh data peralatan');
         }
 
         $kategori->delete();
 
-        return redirect()->route('kategori.index')->with('success', 'Kategori berhasil dihapus!!');
+        return redirect()->route('admin.kategori.index')->with('success', 'Kategori berhasil dihapus!!');
     }
 }

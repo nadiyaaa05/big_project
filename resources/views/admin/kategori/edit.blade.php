@@ -29,7 +29,7 @@
                 </p>
             </div>
 
-            <form action="{{ route('kategori.update', $kategori->id) }}" method="POST">
+            <form action="{{ route('admin.kategori.update', $kategori->id) }}" method="POST">
 
                 @csrf
                 @method('PUT')
@@ -84,7 +84,7 @@
                 {{-- Tombol Aksi --}}
                 <div class="flex flex-col-reverse sm:flex-row justify-end gap-3 pt-5 border-t border-white/10">
 
-                    <a href="{{ route('kategori.index') }}"
+                    <a href="{{ route('admin.kategori.index') }}"
                         class="text-center bg-[#353535] hover:bg-[#454545] text-gray-300 px-5 py-3 rounded-lg text-sm font-semibold transition">
                         Batal
                     </a>
