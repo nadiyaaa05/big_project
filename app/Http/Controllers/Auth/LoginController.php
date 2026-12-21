@@ -59,7 +59,7 @@ class LoginController extends Controller
 
             $request->session()->regenerate();
 
-            return redirect()->route('dashboard')
+            return redirect()->route('customer.dashboard')
                 ->with('success', 'Login berhasil!');
         }
 

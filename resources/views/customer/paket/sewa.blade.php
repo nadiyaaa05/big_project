@@ -14,16 +14,16 @@
     <nav class="bg-[#15191e] border-b border-[#292e35]">
         <div class="max-w-7xl mx-auto px-6 py-5 flex justify-between items-center">
 
-            <a href="{{ route('dashboard') }}" class="text-2xl font-bold">
+            <a href="{{ route('landing') }}" class="text-2xl font-bold">
                 DJDTrck<span class="text-green-500">RENTAL</span>
             </a>
 
             <div class="flex gap-8 text-gray-400">
                 <a href="{{ route('customer.peralatan.index') }}" class="hover:text-green-500">Katalog</a>
 
-                <a href="{{ route('customer.paket.index') }}" class="text-green-500">Paket Penyewaan</a>
+                <a href="{{ route('paket.index') }}" class="text-green-500">Paket Penyewaan</a>
 
-                <a href="{{ route('dashboard') }}" class="hover:text-green-500">Dashboard</a>
+                <a href="{{ route('landing') }}" class="hover:text-green-500">Dashboard</a>
             </div>
 
         </div>
@@ -124,7 +124,7 @@
                         <!-- Tombol -->
                         <div class="flex flex-col sm:flex-row gap-4 mt-8">
 
-                            <a href="{{ route('customer.paket.index') }}"
+                            <a href="{{ route('paket.index') }}"
                                 class="flex-1 text-center border border-[#343a42]
                                 hover:bg-[#292e35] text-gray-300
                                 font-semibold py-3 rounded-lg transition">

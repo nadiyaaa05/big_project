@@ -65,7 +65,6 @@
                         <div class="space-y-2">
 
                             @forelse ($paket->daftarPeralatan as $peralatan)
-
                                 <div class="flex justify-between items-center text-sm text-gray-400">
                                     <span>{{ $peralatan->nama_peralatan }}</span>
                                     <span class="text-green-500">✓</span>
@@ -76,14 +75,14 @@
                                 <p class="text-gray-500 text-sm">
                                     Belum ada peralatan.
                                 </p>
-
                             @endforelse
 
                         </div>
                     </div>
 
                     {{-- Tombol Sewa --}}
-                    <div class="text-center bg-green-600 group-hover:bg-green-700
+                    <div
+                        class="text-center bg-green-600 group-hover:bg-green-700
                         text-white font-semibold py-3 rounded-lg mt-6 transition">
                         Sewa Sekarang →
                     </div>
@@ -92,7 +91,8 @@
 
             @empty
 
-                <div class="col-span-full text-center py-16
+                <div
+                    class="col-span-full text-center py-16
                     bg-[#171b20] border border-[#292e35] rounded-xl">
 
                     <div class="text-4xl mb-4">🏕️</div>
@@ -117,8 +117,7 @@
         </div>
 
         {{-- Kembali ke Beranda --}}
-        <a href="{{ route('landing') }}"
-            class="inline-block mt-8 text-green-500 hover:text-green-400 transition">
+        <a href="{{ route('landing') }}" class="inline-block mt-8 text-green-500 hover:text-green-400 transition">
             ← Kembali ke Beranda
         </a>
 

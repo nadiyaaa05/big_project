@@ -1,23 +1,20 @@
 
 <?php
 
-use Illuminate\Support\Facades\Route;
-
-// Authentication Controllers
 use App\Http\Controllers\Auth\ForgotPasswordController;
+// Authentication Controllers
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\RegisterController;
-
-// Customer Controllers
 use App\Http\Controllers\Customer\CustomerController;
-
-// Admin / Shared Controllers
+// Customer Controllers
 use App\Http\Controllers\DashboardController;
+// Admin / Shared Controllers
 use App\Http\Controllers\KategoriController;
 use App\Http\Controllers\PaketPenyewaanController;
 use App\Http\Controllers\PeralatanController;
 use App\Http\Controllers\ProfilController;
 use App\Http\Controllers\TransaksiController;
+use Illuminate\Support\Facades\Route;
 
 /*
 |--------------------------------------------------------------------------
@@ -44,7 +41,6 @@ Route::get('/katalog-peralatan', [PeralatanController::class, 'katalog'])
 // Detail Peralatan
 Route::get('/katalog-peralatan/{peralatan}', [PeralatanController::class, 'detailCustomer'])
     ->name('customer.peralatan.show');
-
 
 /*
 |--------------------------------------------------------------------------
@@ -75,7 +71,6 @@ Route::middleware('guest')->group(function () {
     Route::post('/forgot-password', [ForgotPasswordController::class, 'update'])
         ->name('password.update');
 });
-
 
 /*
 |--------------------------------------------------------------------------
@@ -110,9 +105,15 @@ Route::middleware('auth')->group(function () {
             Route::put('/profil', [ProfilController::class, 'update'])
                 ->name('profile.update');
 
+            Route::get('/peralatan/{id}/sewa', [PeralatanController::class, 'sewa'])
+                ->name('peralatan.sewa');
+
+            Route::post('/peralatan/sewa', [PeralatanController::class, 'storeSewa'])
+                ->name('peralatan.sewa.store');
+
             // Form Sewa Paket
             Route::get('/paket-penyewaan/{id}/sewa', [PaketPenyewaanController::class, 'sewa'])
-                ->name('peralatan.sewa');
+                ->name('paket.sewa');
 
             // Simpan Transaksi Paket
             Route::post('/paket-penyewaan/sewa', [PaketPenyewaanController::class, 'storeSewa'])
@@ -125,7 +126,6 @@ Route::middleware('auth')->group(function () {
             // Tambahkan route penyewaan peralatan di sini
             // jika fitur penyewaan peralatan sudah dibuat.
         });
-
 
     /*
     |--------------------------------------------------------------------------

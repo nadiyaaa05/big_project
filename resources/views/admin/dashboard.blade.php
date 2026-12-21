@@ -1,12 +1,7 @@
-
 <x-layouts.admin title="Dashboard Admin">
 
     <x-slot name="header">
-        <x-admin.page-header
-            title="Dashboard Admin"
-            breadcrumb="Admin"
-            :user="auth()->user()"
-        />
+        <x-admin.page-header title="Dashboard Admin" breadcrumb="Admin" :user="auth()->user()" />
     </x-slot>
 
     {{-- Menu Pengelolaan --}}
@@ -33,13 +28,14 @@
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
 
             {{-- Kategori Peralatan --}}
-            <a href="{{ route('kategori.index') }}"
+            <a href="{{ route('admin.kategori.index') }}"
                 class="group bg-[#242424] border border-white/10 rounded-xl p-6
                 hover:border-red-500 hover:bg-[#292222] hover:-translate-y-1
                 hover:shadow-lg hover:shadow-red-950/20 transition duration-300">
 
                 <div class="flex items-center justify-between mb-5">
-                    <div class="w-12 h-12 rounded-xl bg-red-500/10
+                    <div
+                        class="w-12 h-12 rounded-xl bg-red-500/10
                         flex items-center justify-center text-2xl
                         group-hover:bg-red-600 transition">
                         📂
@@ -65,13 +61,14 @@
             </a>
 
             {{-- Data Peralatan --}}
-            <a href="{{ route('peralatan.index') }}"
+            <a href="{{ route('admin.peralatan.index') }}"
                 class="group bg-[#242424] border border-white/10 rounded-xl p-6
                 hover:border-red-500 hover:bg-[#292222] hover:-translate-y-1
                 transition duration-300">
 
                 <div class="flex items-center justify-between mb-5">
-                    <div class="w-12 h-12 rounded-xl bg-red-500/10
+                    <div
+                        class="w-12 h-12 rounded-xl bg-red-500/10
                         flex items-center justify-center text-2xl">
                         🎒
                     </div>
@@ -100,7 +97,8 @@
                 transition duration-300">
 
                 <div class="flex items-center justify-between mb-5">
-                    <div class="w-12 h-12 rounded-xl bg-red-500/10
+                    <div
+                        class="w-12 h-12 rounded-xl bg-red-500/10
                         flex items-center justify-center text-2xl">
                         🏕️
                     </div>
@@ -123,13 +121,14 @@
             </a>
 
             {{-- Transaksi Penyewaan --}}
-            <a href="{{ route('transaksi-penyewaan.index') }}"
+            <a href="{{ route('admin.transaksi-penyewaan.index') }}"
                 class="group bg-[#242424] border border-white/10 rounded-xl p-6
                 hover:border-red-500 hover:bg-[#292222] hover:-translate-y-1
                 transition duration-300">
 
                 <div class="flex items-center justify-between mb-5">
-                    <div class="w-12 h-12 rounded-xl bg-red-500/10
+                    <div
+                        class="w-12 h-12 rounded-xl bg-red-500/10
                         flex items-center justify-center text-2xl">
                         📝
                     </div>

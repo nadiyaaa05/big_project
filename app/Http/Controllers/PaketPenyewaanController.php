@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\PaketPenyewaan;
 use App\Models\Peralatan;
 use App\Models\TransaksiPenyewaan;
+use App\Models\TransaksiPeralatan;
 use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
 
@@ -102,7 +103,7 @@ class PaketPenyewaanController extends Controller
         $paket = PaketPenyewaan::findOrFail($id);
 
         $validatedData = $request->validate([
-            'nama_paket' => 'required|string|max:100|unique:paket_penyewaans,nama_paket,' . $id,
+            'nama_paket' => 'required|string|max:100|unique:paket_penyewaans,nama_paket,'.$id,
             'peralatan_id' => 'required|array|min:1',
             'peralatan_id.*' => 'required|exists:peralatans,id',
             'harga' => 'required|numeric|min:0',
@@ -195,9 +196,32 @@ class PaketPenyewaanController extends Controller
 
     public function riwayat()
     {
-        $transaksis = TransaksiPenyewaan::where('user_id', auth()->id())->latest()->paginate(10);
+        $userId = auth()->id();
 
-        return view('customer.penyewaan.riwayat', compact('transaksis'));
+        $transaksiPakets = TransaksiPenyewaan::where('user_id', $userId)
+            ->get();
+
+        $transaksiPeralatans = TransaksiPeralatan::with('peralatan')
+            ->where('user_id', $userId)
+            ->get();
+
+        $transaksis = $transaksiPakets
+            ->concat($transaksiPeralatans)
+            ->sortByDesc('created_at')
+            ->values();
+
+        $totalTransaksi = $transaksis->count();
+
+        $menunggu = $transaksis->where('status', 'Menunggu')->count();
+
+        $berhasil = $transaksis->where('status', 'Berhasil')->count();
+
+        return view('customer.penyewaan.riwayat', compact(
+            'transaksis',
+            'totalTransaksi',
+            'menunggu',
+            'berhasil'
+        ));
     }
 
     /**

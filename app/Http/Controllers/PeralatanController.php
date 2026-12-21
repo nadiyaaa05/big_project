@@ -4,7 +4,11 @@ namespace App\Http\Controllers;
 
 use App\Models\Kategori;
 use App\Models\Peralatan;
+use App\Models\TransaksiPeralatan;
 use Illuminate\Http\Request;
+use Illuminate\Support\Carbon;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Validation\ValidationException;
 
 class PeralatanController extends Controller
 {
@@ -120,6 +124,79 @@ class PeralatanController extends Controller
             ->withQueryString();
 
         return view('customer.peralatan.index', compact('peralatans'));
+    }
+
+    public function sewa($id)
+    {
+        $peralatan = Peralatan::findOrFail($id);
+
+        return view('customer.peralatan.sewa', compact('peralatan'));
+    }
+
+    public function storeSewa(Request $request)
+    {
+        $validated = $request->validate([
+            'peralatan_id' => 'required|exists:peralatans,id',
+            'tanggal_sewa' => 'required|date|after_or_equal:today',
+            'lama_sewa' => 'required|integer|min:1',
+            'jumlah' => 'required|integer|min:1',
+        ]);
+
+        $user = auth()->user();
+
+        $peralatanId = $validated['peralatan_id'];
+        $tanggalSewa = $validated['tanggal_sewa'];
+        $lamaSewa = (int) $validated['lama_sewa'];
+        $jumlah = $validated['jumlah'];
+        $totalBiaya = $hargaPerHari * $lamaSewa * $jumlah;
+
+        try {
+            DB::transaction(function () use (
+                $user,
+                $peralatanId,
+                $tanggalSewa,
+                $lamaSewa,
+                $jumlah
+            ) {
+                $peralatan = Peralatan::where('id', $peralatanId)
+                    ->lockForUpdate()
+                    ->firstOrFail();
+
+                $stok = $peralatan->stok;
+
+                if ($jumlah > $stok) {
+                    throw ValidationException::withMessages([
+                        'jumlah' => 'Jumlah penyewaan melebihi stok yang tersedia.',
+                    ]);
+                }
+
+                $tanggalKembali = Carbon::parse($tanggalSewa)
+                    ->addDays($lamaSewa);
+
+                $totalBiaya = $hargaPerHari * $lamaSewa * $jumlah;
+
+                $transaksi = [
+                    'user_id' => $user->id,
+                    'peralatan_id' => $peralatan->id,
+                    'nama_pelanggan' => $user->name,
+                    'tanggal_sewa' => $tanggalSewa,
+                    'tanggal_kembali' => $tanggalKembali,
+                    'lama_sewa' => $lamaSewa,
+                    'jumlah' => $jumlah,
+                    'harga_perhari' => $hargaPerHari,
+                    'total' => $totalBiaya,
+                    'status' => 'Menunggu',
+                ];
+
+                TransaksiPeralatan::create($transaksi);
+            });
+
+            return redirect()
+                ->route('customer.riwayat.index')
+                ->with('success', 'Penyewaan peralatan berhasil diajukan!');
+        } catch (ValidationException $e) {
+            throw $e;
+        }
     }
 
     public function detailCustomer(Peralatan $peralatan)

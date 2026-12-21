@@ -5,18 +5,31 @@ namespace App\Http\Controllers;
 use App\Models\PaketPenyewaan;
 use App\Models\Peralatan;
 use App\Models\TransaksiPenyewaan;
+use App\Models\TransaksiPeralatan;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Validation\ValidationException;
 
 class TransaksiController extends Controller
 {
     public function index()
     {
-        $transaksi = TransaksiPenyewaan::latest()->paginate(10);
+        $transaksiPakets = TransaksiPenyewaan::with('user')
+            ->latest()
+            ->get();
+
+        $transaksiPeralatans = TransaksiPeralatan::with(['user', 'peralatan'])
+            ->latest()
+            ->get();
+
+        $transaksi = $transaksiPakets
+            ->concat($transaksiPeralatans)
+            ->sortByDesc('created_at')
+            ->values();
 
         return view('admin.transaksi.index', compact('transaksi'));
     }
-
 
     public function store(Request $request)
     {
@@ -52,7 +65,7 @@ class TransaksiController extends Controller
             'status' => 'pending',
         ]);
 
-        return redirect()->route('transaksi-penyewaan.index')
+        return redirect()->route('admin.transaksi-penyewaan.index')
             ->with('success', 'Transaksi berhasil ditambahkan!');
     }
 
@@ -63,19 +76,70 @@ class TransaksiController extends Controller
         return view('admin.transaksi.edit', compact('transaksi'));
     }
 
-    public function update(Request $request, $id)
+    public function update(Request $request, $jenis, $id)
     {
-        $request->validate([
-            'status' => 'required|in:pending,gagal,berhasil',
+        $validated = $request->validate([
+            'status' => 'required|in:Menunggu,Berhasil,Ditolak,Selesai',
         ]);
 
-        $transaksi = TransaksiPenyewaan::findOrFail($id);
-        $transaksi->update([
-            'status' => $request->status,
-        ]);
+        try {
+            DB::transaction(function () use ($validated, $jenis, $id) {
 
-        return redirect()->route('transaksi-penyewaan.index')
-            ->with('success', 'Status transaksi berhasil diperbarui!');
+                // Mengambil transaksi berdasarkan jenis
+                if ($jenis === 'paket') {
+                    $transaksi = TransaksiPenyewaan::where('id', $id)
+                        ->lockForUpdate()
+                        ->firstOrFail();
+
+                } elseif ($jenis === 'peralatan') {
+                    $transaksi = TransaksiPeralatan::where('id', $id)
+                        ->lockForUpdate()
+                        ->firstOrFail();
+
+                } else {
+                    abort(404);
+                }
+
+                $statusLama = $transaksi->status;
+                $statusBaru = $validated['status'];
+
+                // Jika transaksi peralatan
+                if ($jenis === 'peralatan') {
+
+                    $peralatan = Peralatan::where('id', $transaksi->peralatan_id)
+                        ->lockForUpdate()
+                        ->firstOrFail();
+
+                    // Jika status berubah menjadi Berhasil
+                    if ($statusLama !== 'Berhasil' && $statusBaru === 'Berhasil') {
+
+                        if ($peralatan->stok < $transaksi->jumlah) {
+                            throw ValidationException::withMessages([
+                                'status' => 'Stok peralatan tidak mencukupi untuk menyetujui transaksi ini.',
+                            ]);
+                        }
+
+                        $peralatan->decrement('stok', $transaksi->jumlah);
+                    }
+
+                    // Jika transaksi sebelumnya Berhasil lalu status berubah
+                    elseif ($statusLama === 'Berhasil' && $statusBaru !== 'Berhasil') {
+
+                        $peralatan->increment('stok', $transaksi->jumlah);
+                    }
+                }
+
+                // Memperbarui status transaksi
+                $transaksi->update([
+                    'status' => $statusBaru,
+                ]);
+            });
+
+            return back()->with('success', 'Status transaksi berhasil diperbarui.');
+
+        } catch (ValidationException $e) {
+            throw $e;
+        }
     }
 
     public function destroy($id)
@@ -83,7 +147,7 @@ class TransaksiController extends Controller
         $transaksi = TransaksiPenyewaan::findOrFail($id);
         $transaksi->delete();
 
-        return redirect()->route('transaksi-penyewaan.index')
+        return redirect()->route('admin.transaksi-penyewaan.index')
             ->with('success', 'Transaksi berhasil dihapus!');
     }
 }
