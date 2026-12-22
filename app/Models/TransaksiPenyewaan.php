@@ -16,7 +16,7 @@ class TransaksiPenyewaan extends Model
         'tanggal_kembali',
         'harga_per_hari',
         'lama_sewa',
-        'total',
+        'total_biaya',
         'status',
     ];
 

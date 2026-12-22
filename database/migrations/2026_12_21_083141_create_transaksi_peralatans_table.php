@@ -21,7 +21,7 @@ return new class extends Migration
             $table->integer('lama_sewa');
             $table->integer('jumlah');
             $table->decimal('harga_perhari', 12, 2);
-            $table->decimal('total', 12, 2);
+            $table->decimal('total_biaya', 12, 2);
             $table->string('status')->default('Menunggu');
             $table->timestamps();
         });

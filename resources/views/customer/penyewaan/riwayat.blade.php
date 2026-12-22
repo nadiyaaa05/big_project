@@ -115,7 +115,7 @@
                                 </td>
 
                                 <td class="whitespace-nowrap px-6 py-5 font-bold text-emerald-400">
-                                    Rp {{ number_format($item->total, 0, ',', '.') }}
+                                    Rp {{ number_format($item->total_biaya, 0, ',', '.') }}
                                 </td>
 
                                 <td class="px-6 py-5">
@@ -158,9 +158,12 @@
                     </p>
                 </div>
             @endif
-
         </div>
-
+        <a href="{{ route('customer.dashboard') }}"
+            class="inline-block mt-8 text-green-500 hover:text-green-400 transition">
+            ← Kembali ke Dashboard
+        </a>
     </div>
+
 
 </x-layouts.customer>

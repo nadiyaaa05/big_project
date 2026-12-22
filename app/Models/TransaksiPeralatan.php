@@ -15,7 +15,7 @@ class TransaksiPeralatan extends Model
         'lama_sewa',
         'jumlah',
         'harga_perhari',
-        'total',
+        'total_biaya',
         'status',
     ];
 

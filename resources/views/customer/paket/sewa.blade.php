@@ -54,12 +54,7 @@
                     </h2>
 
                     <form action="{{ route('customer.paket.sewa.store', $paket->id) }}" method="POST" id="formSewa">
-
                         @csrf
-
-                        {{-- <input type="hidden" name="paket_id" value="{{ $paket->id }}"> --}}
-
-                        <!-- Nama Paket -->
                         <div class="mb-6">
                             <label class="block text-sm font-medium text-gray-300 mb-2">
                                 Paket yang Dipilih
@@ -70,7 +65,6 @@
                                 rounded-lg px-4 py-3 text-gray-400 cursor-not-allowed">
                         </div>
 
-                        <!-- Tanggal Sewa -->
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
 
                             <div>
@@ -78,7 +72,7 @@
                                     Tanggal Mulai Sewa
                                 </label>
 
-                                <input type="date" name="tanggal_mulai" id="tanggal_mulai" min="{{ date('Y-m-d') }}"
+                                <input type="date" name="tanggal_sewa" id="tanggal_mulai" min="{{ date('Y-m-d') }}"
                                     required
                                     class="w-full bg-[#0b0d10] border border-[#343a42]
                                     rounded-lg px-4 py-3 text-white
@@ -104,7 +98,7 @@
                                 Lama Penyewaan
                             </label>
 
-                            <input type="text" value="{{ $paket->lama_sewa }} Hari" readonly
+                            <input type="hidden" value="{{ $paket->lama_sewa }} Hari" readonly
                                 class="w-full bg-[#0b0d10] border border-[#343a42]
                                 rounded-lg px-4 py-3 text-gray-400">
                         </div>

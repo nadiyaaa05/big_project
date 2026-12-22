@@ -22,6 +22,7 @@ class TransaksiPaketController extends Controller
 
     public function store(Request $request, $id)
     {
+        // dd($request->all());
         $request->validate([
             'tanggal_sewa' => ['required', 'date', 'after_or_equal:today']
         ]);
@@ -29,14 +30,14 @@ class TransaksiPaketController extends Controller
         $paket = PaketPenyewaan::findOrFail($id);
 
         $tanggalSewa = Carbon::parse($request->tanggal_sewa);
-        $lamaSewa = (int) $request->lama_sewa;
+        $lamaSewa = (int) $paket->lama_sewa;
 
         $tanggalKembali = $tanggalSewa->copy()->addDays($lamaSewa);
 
         $totalBiaya = $paket->harga;
 
         TransaksiPenyewaan::create([
-            'user_id' => Auth::user(),
+            'user_id' => Auth::id(),
             'nama_pelanggan' => Auth::user()->name,
             'nama_paket' => $paket->nama_paket,
             'tanggal_sewa' => $tanggalSewa->toDateString(),

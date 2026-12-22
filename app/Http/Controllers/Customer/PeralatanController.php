@@ -8,9 +8,19 @@ use Illuminate\Http\Request;
 
 class PeralatanController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
-        $peralatans = Peralatan::with('kategori')->latest()->paginate(10);
+        $search = $request->search;
+
+        $peralatans = Peralatan::with('kategori')
+            ->when($search, function ($query) use ($search) {
+                $query->where('nama_peralatan', 'like', "%{$search}%")->orWhereHas('kategori', function ($q) use ($search) {
+                    $q->where('name', 'like', "%{$search}%");
+                });
+            })
+            ->latest()
+            ->paginate(10)
+            ->withQueryString();
 
         return view('customer.peralatan.index', compact('peralatans'));
     }

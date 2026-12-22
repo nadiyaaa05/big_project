@@ -65,7 +65,7 @@ class TransaksiPeralatanController extends Controller
                 'lama_sewa' => $lamaSewa,
                 'jumlah' => $jumlah,
                 'harga_perhari' => $hargaPerhari,
-                'total' => $totalBiaya,
+                'total_biaya' => $totalBiaya,
                 'status' => 'Menunggu',
             ]);
         });
