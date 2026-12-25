@@ -62,7 +62,8 @@ Route::middleware('auth')->prefix('customer')->name('customer.')->group(function
     Route::get('/riwayat-penyewaan', [RiwayatTransaksiController::class, 'index'])->name('riwayat.index');
 
     // profile
-    Route::get('/profile/edit', [ProfilController::class, 'edit'])->name('profile.edit');
+    Route::get('/profile', [ProfilController::class, 'edit'])->name('profile.edit');
+    Route::put('/profile', [ProfilController::class, 'update'])->name('profile.update');
 
 
 });

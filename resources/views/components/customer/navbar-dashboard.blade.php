@@ -3,7 +3,7 @@
 
     {{-- Logo --}}
     <a href="{{ route('customer.dashboard') }}" class="text-xl font-bold">
-        Camp<span class="text-green-500">Rent</span>
+        DJD<span class="text-green-500">Rental Outdoor</span>
     </a>
 
     <div class="flex items-center gap-4">

@@ -1,259 +1,232 @@
-<!DOCTYPE html>
-<html lang="id">
+<x-layouts.customer title="Sewa Paket - CampRent">
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sewa Paket - DJDTrck Rental</title>
-    @vite(['resources/css/app.css', 'resources/js/app.js'])
-</head>
+    
 
-<body class="bg-[#0b0d10] min-h-screen text-white">
+    <div class="mx-auto max-w-7xl px-6 py-10">
 
-    <!-- Navbar -->
-    <nav class="bg-[#15191e] border-b border-[#292e35]">
-        <div class="max-w-7xl mx-auto px-6 py-5 flex justify-between items-center">
-
-            <a href="{{ route('landing') }}" class="text-2xl font-bold">
-                DJDTrck<span class="text-green-500">RENTAL</span>
-            </a>
-
-            <div class="flex gap-8 text-gray-400">
-                <a href="{{ route('customer.peralatan.index') }}" class="hover:text-green-500">Katalog</a>
-
-                <a href="{{ route('customer.paket.index') }}" class="text-green-500">Paket Penyewaan</a>
-
-                <a href="{{ route('landing') }}" class="hover:text-green-500">Dashboard</a>
-            </div>
-
-        </div>
-    </nav>
-
-    <main class="max-w-7xl mx-auto px-6 py-10">
-
-        <!-- Judul -->
+        {{-- Judul --}}
         <div class="mb-8">
             <h1 class="text-3xl font-bold">
-                Formulir <span class="text-green-500">Penyewaan</span>
+                Formulir <span class="text-emerald-500">Penyewaan</span>
             </h1>
 
-            <p class="text-gray-400 mt-2">
+            <p class="mt-2 text-gray-400">
                 Lengkapi informasi penyewaan paket camping pilihanmu.
             </p>
         </div>
 
-        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        <div class="grid grid-cols-1 gap-8 lg:grid-cols-3">
 
-            <!-- Form Penyewaan -->
+            {{-- Form Penyewaan --}}
             <div class="lg:col-span-2">
+                <div class="rounded-xl border border-white/10 bg-[#171b20] p-6">
 
-                <div class="bg-[#171b20] border border-[#292e35] rounded-xl p-6">
-
-                    <h2 class="text-xl font-bold mb-6">
+                    <h2 class="mb-6 text-xl font-bold text-white">
                         Informasi Penyewaan
                     </h2>
 
-                    <form action="{{ route('customer.paket.sewa.store', $paket->id) }}" method="POST" id="formSewa">
+                    @if ($errors->any())
+                        <div class="mb-6 rounded-lg border border-red-500/20 bg-red-500/10 p-4 text-sm text-red-400">
+                            <ul class="list-inside list-disc space-y-1">
+                                @foreach ($errors->all() as $error)
+                                    <li>{{ $error }}</li>
+                                @endforeach
+                            </ul>
+                        </div>
+                    @endif
+
+                    <form action="{{ route('customer.paket.sewa.store', $paket->id) }}"
+                        method="POST" id="formSewa">
                         @csrf
+
+                        {{-- Paket yang Dipilih --}}
                         <div class="mb-6">
-                            <label class="block text-sm font-medium text-gray-300 mb-2">
+                            <label class="mb-2 block text-sm font-medium text-gray-300">
                                 Paket yang Dipilih
                             </label>
 
                             <input type="text" value="{{ $paket->nama_paket }}" readonly
-                                class="w-full bg-[#0b0d10] border border-[#343a42]
-                                rounded-lg px-4 py-3 text-gray-400 cursor-not-allowed">
+                                class="w-full cursor-not-allowed rounded-lg border border-white/10 bg-[#0b0d10] px-4 py-3 text-gray-400">
                         </div>
 
-                        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                        {{-- Tanggal Sewa --}}
+                        <div class="grid grid-cols-1 gap-5 md:grid-cols-2">
 
                             <div>
-                                <label class="block text-sm font-medium text-gray-300 mb-2">
+                                <label for="tanggal_mulai"
+                                    class="mb-2 block text-sm font-medium text-gray-300">
                                     Tanggal Mulai Sewa
                                 </label>
 
-                                <input type="date" name="tanggal_sewa" id="tanggal_mulai" min="{{ date('Y-m-d') }}"
-                                    required
-                                    class="w-full bg-[#0b0d10] border border-[#343a42]
-                                    rounded-lg px-4 py-3 text-white
-                                    focus:border-green-500 focus:outline-none">
+                                <input type="date" name="tanggal_sewa" id="tanggal_mulai"
+                                    value="{{ old('tanggal_sewa') }}"
+                                    min="{{ date('Y-m-d') }}" required
+                                    class="w-full rounded-lg border border-white/10 bg-[#0b0d10] px-4 py-3 text-white focus:border-emerald-500 focus:outline-none">
                             </div>
 
                             <div>
-                                <label class="block text-sm font-medium text-gray-300 mb-2">
+                                <label for="tanggal_kembali"
+                                    class="mb-2 block text-sm font-medium text-gray-300">
                                     Tanggal Pengembalian
                                 </label>
 
-                                <input type="date" name="tanggal_kembali" id="tanggal_kembali" readonly required
-                                    class="w-full bg-[#0b0d10] border border-[#343a42]
-                                    rounded-lg px-4 py-3 text-gray-400
-                                    cursor-not-allowed">
+                                <input type="date" name="tanggal_kembali" id="tanggal_kembali"
+                                    value="{{ old('tanggal_kembali') }}" readonly required
+                                    class="w-full cursor-not-allowed rounded-lg border border-white/10 bg-[#0b0d10] px-4 py-3 text-gray-400">
                             </div>
 
                         </div>
 
-                        <!-- Durasi -->
+                        {{-- Durasi --}}
                         <div class="mt-6">
-                            <label class="block text-sm font-medium text-gray-300 mb-2">
+                            <label class="mb-2 block text-sm font-medium text-gray-300">
                                 Lama Penyewaan
                             </label>
 
-                            <input type="hidden" value="{{ $paket->lama_sewa }} Hari" readonly
-                                class="w-full bg-[#0b0d10] border border-[#343a42]
-                                rounded-lg px-4 py-3 text-gray-400">
+                            <input type="text" value="{{ $paket->lama_sewa }} Hari" readonly
+                                class="w-full cursor-not-allowed rounded-lg border border-white/10 bg-[#0b0d10] px-4 py-3 text-gray-400">
                         </div>
 
-                        <!-- Keterangan -->
+                        {{-- Keterangan --}}
                         <div class="mt-6">
-                            <label class="block text-sm font-medium text-gray-300 mb-2">
+                            <label for="keterangan"
+                                class="mb-2 block text-sm font-medium text-gray-300">
                                 Keterangan (Opsional)
                             </label>
 
-                            <textarea name="keterangan" rows="4" placeholder="Tambahkan keterangan penyewaan..."
-                                class="w-full bg-[#0b0d10] border border-[#343a42]
-                                rounded-lg px-4 py-3 text-white
-                                focus:border-green-500 focus:outline-none"></textarea>
+                            <textarea name="keterangan" id="keterangan" rows="4"
+                                placeholder="Tambahkan keterangan penyewaan..."
+                                class="w-full rounded-lg border border-white/10 bg-[#0b0d10] px-4 py-3 text-white focus:border-emerald-500 focus:outline-none">{{ old('keterangan') }}</textarea>
                         </div>
 
-                        <!-- Tombol -->
-                        <div class="flex flex-col sm:flex-row gap-4 mt-8">
+                        {{-- Tombol --}}
+                        <div class="mt-8 flex flex-col gap-4 sm:flex-row">
 
                             <a href="{{ route('customer.paket.index') }}"
-                                class="flex-1 text-center border border-[#343a42]
-                                hover:bg-[#292e35] text-gray-300
-                                font-semibold py-3 rounded-lg transition">
+                                class="flex-1 rounded-lg border border-white/10 py-3 text-center font-semibold text-gray-300 transition hover:bg-white/5">
                                 Kembali
                             </a>
 
                             <button type="submit"
-                                class="flex-1 bg-green-600 hover:bg-green-700
-                                text-white font-semibold py-3 rounded-lg transition">
+                                class="flex-1 rounded-lg bg-emerald-600 py-3 font-semibold text-white transition hover:bg-emerald-700">
                                 Konfirmasi Penyewaan →
                             </button>
 
                         </div>
 
                     </form>
-
                 </div>
-
             </div>
 
-            <!-- Ringkasan Paket -->
+            {{-- Ringkasan Paket --}}
             <div>
+                <div class="rounded-xl border border-white/10 bg-[#171b20] p-6">
 
-                <div class="bg-[#171b20] border border-[#292e35] rounded-xl p-6">
-
-                    <h2 class="text-xl font-bold mb-6">
+                    <h2 class="mb-6 text-xl font-bold text-white">
                         Ringkasan Paket
                     </h2>
 
-                    <span class="bg-green-700 text-white text-xs px-3 py-1 rounded">
+                    <span class="rounded bg-emerald-700 px-3 py-1 text-xs text-white">
                         PAKET PENYEWAAN
                     </span>
 
-                    <h3 class="text-2xl font-bold mt-5">
+                    <h3 class="mt-5 text-2xl font-bold text-white">
                         {{ $paket->nama_paket }}
                     </h3>
 
                     <div class="mt-5">
-                        <p class="text-gray-500 text-sm">
+                        <p class="text-sm text-gray-500">
                             Harga Paket
                         </p>
 
-                        <p class="text-3xl font-bold text-green-500 mt-1">
+                        <p class="mt-1 text-3xl font-bold text-emerald-500">
                             Rp {{ number_format($paket->harga, 0, ',', '.') }}
                         </p>
 
-                        <p class="text-gray-400 text-sm">
+                        <p class="text-sm text-gray-400">
                             / {{ $paket->lama_sewa }} hari
                         </p>
                     </div>
 
-                    <div class="border-t border-[#343a42] mt-6 pt-5">
+                    {{-- Daftar Peralatan --}}
+                    <div class="mt-6 border-t border-white/10 pt-5">
 
-                        <h3 class="font-semibold mb-4">
+                        <h3 class="mb-4 font-semibold text-white">
                             Peralatan dalam Paket
                         </h3>
 
                         <div class="space-y-3">
-
                             @forelse ($peralatans as $peralatan)
-                                <div class="flex justify-between items-center text-sm">
-
+                                <div class="flex items-center justify-between text-sm">
                                     <span class="text-gray-400">
                                         {{ $peralatan->nama_peralatan }}
                                     </span>
 
-                                    <span class="text-green-500">
-                                        ✓
-                                    </span>
-
+                                    <span class="text-emerald-500">✓</span>
                                 </div>
-
                             @empty
-
-                                <p class="text-gray-500 text-sm">
+                                <p class="text-sm text-gray-500">
                                     Belum ada peralatan.
                                 </p>
                             @endforelse
-
                         </div>
 
                     </div>
 
-                    <div class="border-t border-[#343a42] mt-6 pt-5">
+                    {{-- Total Pembayaran --}}
+                    <div class="mt-6 border-t border-white/10 pt-5">
 
-                        <div class="flex justify-between items-center">
+                        <div class="flex items-center justify-between">
                             <span class="text-gray-400">
                                 Total Pembayaran
                             </span>
 
-                            <span class="text-xl font-bold text-green-500">
+                            <span class="text-xl font-bold text-emerald-500">
                                 Rp {{ number_format($paket->harga, 0, ',', '.') }}
                             </span>
                         </div>
 
-                        <p class="text-xs text-gray-500 mt-2">
+                        <p class="mt-2 text-xs text-gray-500">
                             Harga sudah termasuk seluruh peralatan dalam paket.
                         </p>
 
                     </div>
 
                 </div>
-
             </div>
 
         </div>
+    </div>
 
-    </main>
-
-    <!-- JavaScript Tanggal Pengembalian -->
+    {{-- JavaScript Tanggal Pengembalian --}}
     <script>
-        const tanggalMulai = document.getElementById('tanggal_mulai');
-        const tanggalKembali = document.getElementById('tanggal_kembali');
+        document.addEventListener('DOMContentLoaded', function () {
+            const tanggalMulai = document.getElementById('tanggal_mulai');
+            const tanggalKembali = document.getElementById('tanggal_kembali');
 
-        const lamaSewa = {{ (int) $paket->lama_sewa }};
+            const lamaSewa = {{ (int) $paket->lama_sewa }};
 
-        tanggalMulai.addEventListener('change', function() {
+            function hitungTanggalKembali() {
+                if (!tanggalMulai.value) {
+                    tanggalKembali.value = '';
+                    return;
+                }
 
-            if (!this.value) {
-                tanggalKembali.value = '';
-                return;
+                const tanggal = new Date(tanggalMulai.value + 'T00:00:00');
+                tanggal.setDate(tanggal.getDate() + lamaSewa);
+
+                const tahun = tanggal.getFullYear();
+                const bulan = String(tanggal.getMonth() + 1).padStart(2, '0');
+                const hari = String(tanggal.getDate()).padStart(2, '0');
+
+                tanggalKembali.value = `${tahun}-${bulan}-${hari}`;
             }
 
-            const tanggal = new Date(this.value + 'T00:00:00');
+            tanggalMulai.addEventListener('change', hitungTanggalKembali);
 
-            tanggal.setDate(tanggal.getDate() + lamaSewa);
-
-            const tahun = tanggal.getFullYear();
-            const bulan = String(tanggal.getMonth() + 1).padStart(2, '0');
-            const hari = String(tanggal.getDate()).padStart(2, '0');
-
-            tanggalKembali.value = `${tahun}-${bulan}-${hari}`;
+            // Menghitung kembali jika form memiliki old input.
+            hitungTanggalKembali();
         });
     </script>
 
-</body>
-
-</html>
+</x-layouts.customer>

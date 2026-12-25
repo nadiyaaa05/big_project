@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Profil Saya - DJDtrck Rental</title>
+    <title>Profil Saya - DJD Rental Outdoor</title>
 
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
@@ -17,10 +17,10 @@
         px-6 py-4 flex justify-between items-center">
 
         <h1 class="text-xl font-bold">
-            DJDtrck <span class="text-red-500">Rental</span>
+            DJD <span class="text-red-500">Rental Outdoor</span>
         </h1>
 
-        <a href="{{ route('dashboard') }}" class="text-sm text-gray-300 hover:text-red-500 transition">
+        <a href="{{ route('customer.dashboard') }}" class="text-sm text-gray-300 hover:text-red-500 transition">
             ← Kembali ke Dashboard
         </a>
 
@@ -73,7 +73,7 @@
 
 
             <!-- Form Profil -->
-            <form action="{{ route('profile.update') }}" method="POST">
+            <form action="{{ route('customer.profile.update') }}" method="POST">
 
                 @csrf
                 @method('PUT')
@@ -174,7 +174,7 @@
 
                     </button>
 
-                    <a href="{{ route('dashboard') }}"
+                    <a href="{{ route('customer.dashboard') }}"
                         class="bg-[#393939] hover:bg-[#4a4a4a]
                         px-6 py-3 rounded-lg font-semibold
                         transition duration-300">

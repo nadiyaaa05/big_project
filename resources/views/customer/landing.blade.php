@@ -59,7 +59,7 @@
         </div>
     </section>
 
-    {{-- Tentang CampRent --}}
+    
     <section id="tentang" class="bg-[#171717] py-20">
         <div class="max-w-7xl mx-auto px-6 text-center">
 
@@ -68,7 +68,7 @@
             </span>
 
             <h2 class="text-3xl font-bold text-white mt-3">
-                Petualangan Lebih Mudah Bersama CampRent
+                Petualangan Lebih Mudah Bersama DJD Rental Outdoor
             </h2>
 
             <p class="text-gray-400 max-w-3xl mx-auto mt-5 leading-relaxed">

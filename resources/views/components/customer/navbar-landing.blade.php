@@ -8,9 +8,9 @@
                     🏕️
                 </div>
                 <div>
-                    <h1 class="text-xl font-bold text-white">CampRent</h1>
+                    <h1 class="text-xl font-bold text-white">DJD</h1>
                     <p class="text-[10px] tracking-widest text-green-500">
-                        OUTDOOR RENTAL
+                        RENTAL OUTDOOR
                     </p>
                 </div>
             </a>

@@ -1,139 +1,140 @@
-<!DOCTYPE html>
-<html lang="id">
+<x-layouts.customer title="Detail Paket - DJD Rental Outdoor">
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Detail Paket - CampRent</title>
-    @vite(['resources/css/app.css', 'resources/js/app.js'])
-</head>
+    <x-customer.navbar-landing />
 
-<body class="bg-[#0b0d10] min-h-screen text-white">
+    <main class="mx-auto max-w-7xl px-6 py-10">
 
-    <!-- Navbar -->
-    <nav class="bg-[#15191e] border-b border-[#292e35]">
-        <div class="max-w-7xl mx-auto px-6 py-5 flex justify-between items-center">
-
-            <a href="{{ route('landing') }}" class="text-2xl font-bold">
-                CAMP<span class="text-green-500">RENT</span>
-            </a>
-
-            <div class="flex gap-8 text-gray-400">
-                <a href="{{ route('customer.peralatan.index') }}" class="hover:text-green-500">Katalog</a>
-
-                <a href="{{ route('customer.paket.index') }}" class="hover:text-green-500">Paket Penyewaan</a>
-
-                <a href="{{ route('customer.dashboard') }}" class="hover:text-green-500">Dashboard</a>
-            </div>
-
-        </div>
-    </nav>
-
-    <main class="max-w-5xl mx-auto px-6 py-12">
-
-        <a href="{{ route('customer.paket.index') }}" class="text-green-500 hover:text-green-400">
-            ← Kembali ke Paket
+        {{-- Tombol Kembali --}}
+        <a href="{{ route('customer.paket.index') }}"
+            class="inline-flex items-center gap-2 text-emerald-500 hover:text-emerald-400 text-sm font-medium transition">
+            ← Kembali ke Paket Penyewaan
         </a>
 
-        <div class="bg-[#171b20] border border-[#292e35]
-            rounded-2xl p-8 mt-8">
+        {{-- Detail Paket --}}
+        <div class="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-2 lg:gap-10">
 
-            <span class="bg-green-700 text-white text-xs px-3 py-1 rounded">
-                PAKET PENYEWAAN
-            </span>
+            {{-- Informasi Paket --}}
+            <div class="rounded-2xl border border-white/10 bg-[#1b2027] p-6 md:p-7">
 
-            <h1 class="text-3xl font-bold mt-5">
-                {{ $paket->nama_paket }}
-            </h1>
+                <div class="mb-5 inline-block rounded-full bg-emerald-900/40 px-4 py-2 text-xs font-bold text-emerald-400">
+                    PAKET PENYEWAAN
+                </div>
 
-            <!-- Harga -->
-            <div class="border-t border-[#343a42] mt-6 pt-6">
+                <h1 class="mb-5 text-3xl font-bold text-white md:text-4xl">
+                    {{ $paket->nama_paket }}
+                </h1>
 
-                <p class="text-gray-400 text-sm">Harga Paket</p>
+                <p class="leading-relaxed text-gray-400">
+                    {{ $paket->deskripsi ?? 'Paket perlengkapan camping yang disiapkan untuk mendukung petualangan outdoor Anda.' }}
+                </p>
 
-                <h2 class="text-3xl font-bold text-green-500 mt-2">
-                    Rp {{ number_format($paket->harga, 0, ',', '.') }}
+                {{-- Harga --}}
+                <div class="mt-8 rounded-xl border border-white/10 bg-[#171b20] p-5">
+                    <p class="mb-2 text-sm text-gray-400">
+                        Harga Paket
+                    </p>
 
-                    <span class="text-sm text-gray-400">
-                        / {{ $paket->lama_sewa }} hari
-                    </span>
-                </h2>
+                    <h2 class="text-3xl font-bold text-emerald-500">
+                        Rp {{ number_format($paket->harga, 0, ',', '.') }}
+                    </h2>
+
+                    <p class="mt-2 text-sm text-gray-500">
+                        Durasi penyewaan: {{ $paket->lama_sewa }} hari
+                    </p>
+                </div>
+
+                {{-- Tombol Sewa --}}
+                <div class="mt-8">
+                    @auth
+                        <a href="{{ route('customer.paket.sewa', $paket->id) }}"
+                            class="block rounded-xl bg-emerald-700 py-3.5 text-center font-semibold text-white transition hover:bg-emerald-600">
+                            Sewa Paket Sekarang →
+                        </a>
+                    @else
+                        <a href="{{ route('login', ['redirect' => route('customer.paket.sewa', $paket->id)]) }}"
+                            class="block rounded-xl bg-emerald-700 py-3.5 text-center font-semibold text-white transition hover:bg-emerald-600">
+                            Login untuk Menyewa →
+                        </a>
+
+                        <p class="mt-3 text-center text-xs text-gray-500">
+                            Silakan login terlebih dahulu untuk melakukan penyewaan.
+                        </p>
+                    @endauth
+                </div>
 
             </div>
 
-            <!-- Peralatan -->
-            <div class="mt-8">
+            {{-- Daftar Peralatan --}}
+            <div class="rounded-2xl border border-white/10 bg-[#1b2027] p-6 md:p-7">
 
-                <h2 class="text-xl font-bold mb-4">
-                    Daftar Peralatan
+                <h2 class="mb-2 text-xl font-bold text-white">
+                    Peralatan dalam Paket
                 </h2>
 
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <p class="mb-6 text-sm text-gray-400">
+                    Berikut perlengkapan yang termasuk dalam paket penyewaan ini.
+                </p>
 
-                    @forelse ($peralatans as $peralatan)
-                        <div
-                            class="bg-[#0f1318] border border-[#292e35]
-                            rounded-xl p-4 flex gap-4 items-center">
+                @if ($peralatans->count() > 0)
 
-                            <div
-                                class="w-20 h-20 bg-white rounded-lg
-                                overflow-hidden flex-shrink-0 flex items-center justify-center">
+                    <div class="space-y-4">
 
-                                @if ($peralatan->gambar)
-                                    <img src="{{ asset('storage/' . $peralatan->gambar) }}"
-                                        class="w-full h-full object-contain p-2" alt="{{ $peralatan->nama_peralatan }}">
-                                @else
-                                    <span class="text-gray-400 text-xs">
-                                        No Image
-                                    </span>
-                                @endif
+                        @foreach ($peralatans as $item)
+                            <div class="flex items-center gap-4 rounded-xl border border-white/10 bg-[#171b20] p-4">
+
+                                {{-- Gambar Peralatan --}}
+                                <div class="h-20 w-20 flex-shrink-0 overflow-hidden rounded-lg bg-white">
+
+                                    @if ($item->gambar)
+                                        <img src="{{ asset('storage/' . $item->gambar) }}"
+                                            alt="{{ $item->nama_peralatan }}"
+                                            class="h-full w-full object-contain p-2">
+                                    @else
+                                        <div class="flex h-full w-full items-center justify-center text-2xl">
+                                            🏕️
+                                        </div>
+                                    @endif
+
+                                </div>
+
+                                {{-- Informasi Peralatan --}}
+                                <div class="min-w-0 flex-1">
+
+                                    <h3 class="font-semibold text-white">
+                                        {{ $item->nama_peralatan }}
+                                    </h3>
+
+                                    <p class="mt-1 text-sm text-gray-500">
+                                        {{ $item->kategori->name ?? 'Umum' }}
+                                    </p>
+
+                                    <p class="mt-1 text-xs text-gray-400">
+                                        Kondisi: {{ $item->kondisi }}
+                                    </p>
+
+                                </div>
 
                             </div>
+                        @endforeach
 
-                            <div>
-                                <h3 class="font-semibold">
-                                    {{ $peralatan->nama_peralatan }}
-                                </h3>
+                    </div>
 
-                                <p class="text-gray-500 text-sm">
-                                    {{ $peralatan->kode_peralatan }}
-                                </p>
+                @else
 
-                                <p class="text-green-500 text-sm mt-1">
-                                    Kondisi: {{ $peralatan->kondisi }}
-                                </p>
-                            </div>
-
-                        </div>
-
-                    @empty
+                    <div class="rounded-xl border border-white/10 bg-[#171b20] py-12 text-center">
+                        <p class="mb-3 text-4xl">🏕️</p>
 
                         <p class="text-gray-400">
                             Belum ada peralatan dalam paket ini.
                         </p>
-                    @endforelse
+                    </div>
 
-                </div>
+                @endif
 
             </div>
-
-            <!-- Keterangan -->
-            @if ($paket->keterangan)
-                <div class="border-t border-[#343a42] mt-8 pt-6">
-
-                    <h2 class="font-bold">Deskripsi Paket</h2>
-
-                    <p class="text-gray-400 mt-2 leading-relaxed">
-                        {{ $paket->keterangan }}
-                    </p>
-
-                </div>
-            @endif
 
         </div>
 
     </main>
 
-</body>
-
-</html>
+</x-layouts.customer>
