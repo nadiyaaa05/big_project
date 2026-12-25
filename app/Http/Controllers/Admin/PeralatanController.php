@@ -70,7 +70,7 @@ class PeralatanController extends Controller
     /**
      * Show the form for editing the specified resource.
      */
-       public function edit(Peralatan $peralatan)
+    public function edit(Peralatan $peralatan)
     {
         $categories = kategori::all();
 
