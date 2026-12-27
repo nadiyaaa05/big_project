@@ -59,6 +59,7 @@
                             <th class="px-6 py-5">Durasi</th>
                             <th class="px-6 py-5">Jumlah</th>
                             <th class="px-6 py-5">Total Biaya</th>
+                            <th class="px-6 py-5">Metode Pembayaran</th>
                             <th class="px-6 py-5">Status</th>
                         </tr>
                     </thead>
@@ -118,6 +119,10 @@
                                     Rp {{ number_format($item->total_biaya, 0, ',', '.') }}
                                 </td>
 
+                                <td class="whitespace-nowrap px-6 py-5 text-gray-300">
+                                    {{ $item->metode_pembayaran }}
+                                </td>
+
                                 <td class="px-6 py-5">
                                     <x-status-badge :status="$item->status" />
                                 </td>
@@ -127,7 +132,7 @@
                         @empty
 
                             <tr>
-                                <td colspan="9" class="px-6 py-16 text-center">
+                                <td colspan="10" class="px-6 py-16 text-center">
 
                                     <h3 class="font-semibold text-white">
                                         Belum Ada Transaksi

@@ -16,6 +16,7 @@ class TransaksiPeralatan extends Model
         'jumlah',
         'harga_perhari',
         'total_biaya',
+        'metode_pembayaran',
         'status',
     ];
 

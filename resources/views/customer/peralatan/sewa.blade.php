@@ -36,8 +36,7 @@
                 <p>{{ $peralatan->stok }} unit</p>
             </div>
 
-            <form action="{{ route('customer.peralatan.sewa.store', $peralatan->id) }}"
-                method="POST" class="mt-6">
+            <form action="{{ route('customer.peralatan.sewa.store', $peralatan->id) }}" method="POST" class="mt-6">
 
                 @csrf
 
@@ -46,14 +45,9 @@
                         Tanggal Mulai Sewa
                     </label>
 
-                    <input
-                        type="date"
-                        name="tanggal_sewa"
-                        min="{{ date('Y-m-d') }}"
+                    <input type="date" name="tanggal_sewa" min="{{ date('Y-m-d') }}"
                         value="{{ old('tanggal_sewa') }}"
-                        class="w-full rounded-lg p-3 bg-[#292e35] text-white border border-gray-700"
-                        required
-                    >
+                        class="w-full rounded-lg p-3 bg-[#292e35] text-white border border-gray-700" required>
 
                     @error('tanggal_sewa')
                         <p class="text-red-500 text-sm mt-2">{{ $message }}</p>
@@ -65,14 +59,8 @@
                         Lama Sewa (Hari)
                     </label>
 
-                    <input
-                        type="number"
-                        name="lama_sewa"
-                        min="1"
-                        value="{{ old('lama_sewa', 1) }}"
-                        class="w-full rounded-lg p-3 bg-[#292e35] text-white border border-gray-700"
-                        required
-                    >
+                    <input type="number" name="lama_sewa" min="1" value="{{ old('lama_sewa', 1) }}"
+                        class="w-full rounded-lg p-3 bg-[#292e35] text-white border border-gray-700" required>
 
                     @error('lama_sewa')
                         <p class="text-red-500 text-sm mt-2">{{ $message }}</p>
@@ -84,23 +72,47 @@
                         Jumlah Peralatan
                     </label>
 
-                    <input
-                        type="number"
-                        name="jumlah"
-                        min="1"
-                        max="{{ $peralatan->stok }}"
+                    <input type="number" name="jumlah" min="1" max="{{ $peralatan->stok }}"
                         value="{{ old('jumlah', 1) }}"
-                        class="w-full rounded-lg p-3 bg-[#292e35] text-white border border-gray-700"
-                        required
-                    >
+                        class="w-full rounded-lg p-3 bg-[#292e35] text-white border border-gray-700" required>
 
                     @error('jumlah')
                         <p class="text-red-500 text-sm mt-2">{{ $message }}</p>
                     @enderror
                 </div>
 
-                <button
-                    type="submit"
+                {{-- Metode Pembayaran --}}
+                <div class="mb-5">
+                    <label class="block mb-2 text-sm font-medium">
+                        Metode Pembayaran
+                    </label>
+
+                    <select name="metode_pembayaran"
+                        class="w-full rounded-lg p-3 bg-[#292e35] text-white border border-gray-700
+        focus:border-green-500 focus:outline-none"
+                        required>
+                        <option value="">Pilih Metode Pembayaran</option>
+
+                        <option value="Transfer Bank"
+                            {{ old('metode_pembayaran') == 'Transfer Bank' ? 'selected' : '' }}>
+                            Transfer Bank
+                        </option>
+
+                        <option value="E-Wallet" {{ old('metode_pembayaran') == 'E-Wallet' ? 'selected' : '' }}>
+                            E-Wallet
+                        </option>
+
+                        <option value="Cash" {{ old('metode_pembayaran') == 'Cash' ? 'selected' : '' }}>
+                            Cash
+                        </option>
+                    </select>
+
+                    @error('metode_pembayaran')
+                        <p class="text-red-500 text-sm mt-2">{{ $message }}</p>
+                    @enderror
+                </div>
+
+                <button type="submit"
                     class="w-full bg-green-600 hover:bg-green-700 text-white font-semibold py-3 rounded-lg transition">
                     Ajukan Penyewaan
                 </button>

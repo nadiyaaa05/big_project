@@ -1,4 +1,3 @@
-
 <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
 
     {{-- Kode Peralatan --}}
@@ -7,12 +6,8 @@
             Kode Peralatan <span class="text-red-500">*</span>
         </label>
 
-        <input
-            type="text"
-            name="kode_peralatan"
-            value="{{ old('kode_peralatan', $peralatan->kode_peralatan ?? '') }}"
-            placeholder="Contoh: PRL001"
-            required
+        <input type="text" name="kode_peralatan" value="{{ old('kode_peralatan', $peralatan->kode_peralatan ?? '') }}"
+            placeholder="Contoh: PRL001" required
             class="w-full bg-[#171717] border border-white/10 text-white rounded-lg p-3 outline-none focus:ring-2 focus:ring-red-600 placeholder-gray-600">
 
         @error('kode_peralatan')
@@ -26,11 +21,8 @@
             Nama Peralatan <span class="text-red-500">*</span>
         </label>
 
-        <input
-            type="text"
-            name="nama_peralatan"
-            value="{{ old('nama_peralatan', $peralatan->nama_peralatan ?? '') }}"
-            placeholder="Contoh: Tenda Camping"
+        <input type="text" name="nama_peralatan"
+            value="{{ old('nama_peralatan', $peralatan->nama_peralatan ?? '') }}" placeholder="Contoh: Tenda Camping"
             required
             class="w-full bg-[#171717] border border-white/10 text-white rounded-lg p-3 outline-none focus:ring-2 focus:ring-red-600 placeholder-gray-600">
 
@@ -45,16 +37,13 @@
             Kategori <span class="text-red-500">*</span>
         </label>
 
-        <select
-            name="kategori_id"
-            required
+        <select name="kategori_id" required
             class="w-full bg-[#171717] border border-white/10 text-white rounded-lg p-3 outline-none focus:ring-2 focus:ring-red-600">
 
             <option value="" class="bg-[#242424]">Pilih Kategori</option>
 
             @foreach ($categories as $category)
-                <option
-                    value="{{ $category->id }}"
+                <option value="{{ $category->id }}"
                     {{ old('kategori_id', $peralatan->kategori_id ?? '') == $category->id ? 'selected' : '' }}
                     class="bg-[#242424]">
 
@@ -76,13 +65,8 @@
             Harga Sewa per Hari (Rp) <span class="text-red-500">*</span>
         </label>
 
-        <input
-            type="number"
-            name="harga_sewa"
-            value="{{ old('harga_sewa', $peralatan->harga_sewa ?? '') }}"
-            placeholder="Contoh: 50000"
-            min="0"
-            required
+        <input type="number" name="harga_sewa" value="{{ old('harga_sewa', $peralatan->harga_sewa ?? '') }}"
+            placeholder="Contoh: 50000" min="0" required
             class="w-full bg-[#171717] border border-white/10 text-white rounded-lg p-3 outline-none focus:ring-2 focus:ring-red-600 placeholder-gray-600">
 
         @error('harga_sewa')
@@ -96,13 +80,8 @@
             Stok <span class="text-red-500">*</span>
         </label>
 
-        <input
-            type="number"
-            name="stok"
-            value="{{ old('stok', $peralatan->stok ?? '') }}"
-            placeholder="Masukkan jumlah stok"
-            min="0"
-            required
+        <input type="number" name="stok" value="{{ old('stok', $peralatan->stok ?? '') }}"
+            placeholder="Masukkan jumlah stok" min="0" required
             class="w-full bg-[#171717] border border-white/10 text-white rounded-lg p-3 outline-none focus:ring-2 focus:ring-red-600 placeholder-gray-600">
 
         @error('stok')
@@ -116,18 +95,14 @@
             Kondisi <span class="text-red-500">*</span>
         </label>
 
-        <select
-            name="kondisi"
-            required
+        <select name="kondisi" required
             class="w-full bg-[#171717] border border-white/10 text-white rounded-lg p-3 outline-none focus:ring-2 focus:ring-red-600">
 
             <option value="" class="bg-[#242424]">Pilih Kondisi</option>
 
             @foreach (['Baik', 'Rusak', 'Perlu Perbaikan'] as $kondisi)
-                <option
-                    value="{{ $kondisi }}"
-                    {{ old('kondisi', $peralatan->kondisi ?? '') == $kondisi ? 'selected' : '' }}
-                    class="bg-[#242424]">
+                <option value="{{ $kondisi }}"
+                    {{ old('kondisi', $peralatan->kondisi ?? '') == $kondisi ? 'selected' : '' }} class="bg-[#242424]">
 
                     {{ $kondisi }}
 
@@ -148,12 +123,7 @@
             Gambar Peralatan
         </label>
 
-        <input
-            type="file"
-            name="gambar"
-            id="gambar"
-            accept="image/*"
-            onchange="previewGambar(event)"
+        <input type="file" name="gambar" id="gambar" accept="image/*" onchange="previewGambar(event)"
             class="w-full bg-[#171717] border border-white/10 text-gray-400 rounded-lg p-3 outline-none focus:ring-2 focus:ring-red-600 file:bg-red-600 file:text-white file:border-0 file:rounded-md file:px-4 file:py-2 file:mr-3 file:cursor-pointer">
 
         @error('gambar')
@@ -163,8 +133,7 @@
         {{-- Preview Gambar --}}
         <div class="mt-4">
 
-            <img
-                id="preview"
+            <img id="preview"
                 src="{{ isset($peralatan) && $peralatan->gambar ? asset('storage/' . $peralatan->gambar) : '' }}"
                 class="{{ isset($peralatan) && $peralatan->gambar ? '' : 'hidden' }} w-48 h-48 object-cover rounded-lg border border-white/10">
 
@@ -179,10 +148,7 @@
             Keterangan
         </label>
 
-        <textarea
-            name="keterangan"
-            rows="4"
-            placeholder="Masukkan keterangan tambahan mengenai peralatan..."
+        <textarea name="keterangan" rows="4" placeholder="Masukkan keterangan tambahan mengenai peralatan..."
             class="w-full bg-[#171717] border border-white/10 text-white rounded-lg p-3 outline-none focus:ring-2 focus:ring-red-600 placeholder-gray-600 resize-none">{{ old('keterangan', $peralatan->keterangan ?? '') }}</textarea>
 
         @error('keterangan')

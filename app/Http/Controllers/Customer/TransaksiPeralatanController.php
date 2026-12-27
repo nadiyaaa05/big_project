@@ -21,16 +21,18 @@ class TransaksiPeralatanController extends Controller
 
     public function store(Request $request, $id)
     {
+
+        // dd($request->metode_pembayaran);
         $request->validate([
             'tanggal_sewa' => ['required', 'date', 'after_or_equal:today'],
             'lama_sewa' => ['required', 'integer', 'min:1'],
             'jumlah' => ['required', 'integer', 'min:1'],
+            'metode_pembayaran' => ['required', 'in:Transfer Bank,E-Wallet,Cash'],
         ]);
 
         $peralatan = Peralatan::findOrFail($id);
 
-
-    if ($request->jumlah > $peralatan->stok) {
+        if ($request->jumlah > $peralatan->stok) {
             return back()
                 ->withInput()
                 ->withErrors([
@@ -48,6 +50,7 @@ class TransaksiPeralatanController extends Controller
         $totalBiaya = $hargaPerhari * $lamaSewa * $jumlah;
 
         DB::transaction(function () use (
+            $request,
             $peralatan,
             $tanggalSewa,
             $tanggalKembali,
@@ -66,6 +69,7 @@ class TransaksiPeralatanController extends Controller
                 'jumlah' => $jumlah,
                 'harga_perhari' => $hargaPerhari,
                 'total_biaya' => $totalBiaya,
+                'metode_pembayaran' => $request->metode_pembayaran,
                 'status' => 'Menunggu',
             ]);
         });

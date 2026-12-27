@@ -17,8 +17,8 @@ class DatabaseSeeder extends Seeder
     public function run(): void
     {
         $this->call([
-            // KategoriSeeder::class,
-            // PeralatanSeeder::class,
+            CategorySeeder::class,
+            PeralatanSeeder::class,
         ]);
         // User::factory(10)->create();
 

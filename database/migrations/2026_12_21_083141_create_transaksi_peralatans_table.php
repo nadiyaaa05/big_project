@@ -22,6 +22,7 @@ return new class extends Migration
             $table->integer('jumlah');
             $table->decimal('harga_perhari', 12, 2);
             $table->decimal('total_biaya', 12, 2);
+            $table->enum('metode_pembayaran', ['Transfer Bank', 'E-Wallet', 'Cash']);
             $table->string('status')->default('Menunggu');
             $table->timestamps();
         });
