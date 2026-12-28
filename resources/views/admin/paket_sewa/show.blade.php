@@ -36,17 +36,11 @@
 
                 <div class="flex flex-wrap gap-2 mt-3">
 
-                    @forelse ($paket->peralatan_id ?? [] as $id)
-                        @php
-                            $peralatan = \App\Models\Peralatan::find($id);
-                        @endphp
-
-                        @if ($peralatan)
+                    @forelse ($peralatans as $peralatan)
                             <span
                                 class="px-3 py-1 rounded-full text-xs bg-pink-500/10 text-pink-400 border border-pink-500/20">
                                 {{ $peralatan->nama_peralatan }}
                             </span>
-                        @endif
 
                     @empty
                         <p class="text-gray-500 text-sm">

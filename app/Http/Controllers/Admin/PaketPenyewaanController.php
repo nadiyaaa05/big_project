@@ -65,13 +65,7 @@ class PaketPenyewaanController extends Controller
         $user = Auth::user();
         $paket = PaketPenyewaan::findOrFail($id);
 
-        $peralatanIds = $paket->peralatan_id;
-
-        if (is_string($peralatanIds)) {
-            $peralatanIds = json_decode($peralatanIds, true) ?? [];
-        }
-
-        $peralatans = Peralatan::whereIn('id', $peralatanIds)->get();
+        $peralatans = Peralatan::whereIn('id', $paket->peralatan_id ?? [])->get();
 
         return view('admin.paket_sewa.show', compact('paket', 'peralatans', 'user'));
     }

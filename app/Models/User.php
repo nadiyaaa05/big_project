@@ -28,7 +28,7 @@ class User extends Authenticatable
         return [
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
-        ];
-        $this->notify(new ResetPassword($token, $url));
-    }
+            ];
+            $this->notify(new ResetPassword($token, $url));
+            }
 }

@@ -1,7 +1,4 @@
 <x-layouts.customer title="Sewa Paket - DJD TrckRental">
-
-
-
     <div class="mx-auto max-w-7xl px-6 py-10">
 
         {{-- Judul --}}

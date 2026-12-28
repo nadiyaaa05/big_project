@@ -6,8 +6,6 @@ use Illuminate\Database\Eloquent\Model;
 
 class TransaksiPenyewaan extends Model
 {
-    // protected $table = 'transaksi_penyewaans';
-
     protected $fillable = [
         'user_id',
         'nama_pelanggan',
