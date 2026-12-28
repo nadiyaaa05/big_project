@@ -1,4 +1,3 @@
-
 <x-layouts.admin title="Detail Paket Penyewaan">
 
     <x-slot name="header">
@@ -7,7 +6,7 @@
                 Detail Paket Penyewaan
             </h2>
             <p class="text-gray-500 mt-1">
-                Informasi lengkap paket penyewaan CampRent.
+                Informasi lengkap paket penyewaan <span class="font-semibold">DJD TrckRental</span>
             </p>
         </div>
     </x-slot>
@@ -43,7 +42,8 @@
                         @endphp
 
                         @if ($peralatan)
-                            <span class="inline-block bg-[#071B2B] text-blue-300 px-3 py-2 rounded-lg text-sm">
+                            <span
+                                class="px-3 py-1 rounded-full text-xs bg-pink-500/10 text-pink-400 border border-pink-500/20">
                                 {{ $peralatan->nama_peralatan }}
                             </span>
                         @endif
@@ -67,7 +67,7 @@
                         Harga Paket
                     </label>
 
-                    <p class="text-xl font-bold text-green-400 mt-1">
+                    <p class="text-xl font-bold text-pink-400 mt-1">
                         Rp {{ number_format($paket->harga, 0, ',', '.') }}
                     </p>
                 </div>
@@ -78,7 +78,7 @@
                     </label>
 
                     <p class="text-xl font-bold text-white mt-1">
-                        {{ $paket->lama_sewa }} Hari
+                        {{ $paket->lama_sewa }}
                     </p>
                 </div>
 
@@ -128,12 +128,12 @@
             <div class="mt-8 pt-5 border-t border-white/10 flex flex-col-reverse sm:flex-row justify-end gap-3">
 
                 <a href="{{ route('admin.paket.index') }}"
-                   class="px-5 py-3 rounded-lg border border-white/10 text-gray-300 hover:bg-white/5 transition text-center">
+                    class="px-5 py-3 rounded-lg border border-white/10 text-gray-300 hover:bg-white/5 transition text-center">
                     Kembali
                 </a>
 
                 <a href="{{ route('admin.paket.edit', $paket->id) }}"
-                   class="bg-yellow-600 hover:bg-yellow-700 text-white px-5 py-3 rounded-lg font-semibold transition text-center">
+                    class="bg-pink-600 hover:bg-pink-900 text-white px-5 py-3 rounded-lg font-semibold transition text-center">
                     Edit Paket
                 </a>
 

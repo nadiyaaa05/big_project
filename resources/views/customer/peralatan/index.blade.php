@@ -1,4 +1,4 @@
-<x-layouts.customer title="Katalog Peralatan - CampRent">
+<x-layouts.customer title="Katalog Peralatan">
 
     {{-- Navbar Customer --}}
     <x-customer.navbar-landing />
@@ -9,7 +9,7 @@
         <div class="flex flex-col md:flex-row md:justify-between md:items-center gap-5 mb-12">
             <div>
                 <h1 class="text-4xl font-bold text-white">
-                    Katalog <span class="text-green-500">Peralatan</span>
+                    Katalog <span class="text-pink-500">Peralatan</span>
                 </h1>
 
                 <p class="text-gray-400 mt-3">
@@ -35,10 +35,10 @@
             <form action="{{ route('customer.peralatan.index') }}" method="GET" class="flex flex-wrap gap-2">
 
                 <input type="text" name="search" value="{{ request('search') }}" placeholder="Cari peralatan..."
-                    class="bg-[#1b2027] border border-[#343a42] rounded-lg px-4 py-3 text-white outline-none focus:border-green-500 w-full sm:w-64">
+                    class="bg-[#1b2027] border border-[#343a42] rounded-lg px-4 py-3 text-white outline-none focus:border-pink-500 w-full sm:w-64">
 
                 <button type="submit"
-                    class="bg-green-700 hover:bg-green-600 px-5 py-3 rounded-lg font-semibold text-white transition">
+                    class="bg-pink-700 hover:bg-pink-600 px-5 py-3 rounded-lg font-semibold text-white transition">
                     Cari
                 </button>
 
@@ -57,7 +57,7 @@
 
             @forelse ($peralatans as $peralatan)
                 <div
-                    class="bg-[#171b20] border border-[#292e35] rounded-xl overflow-hidden hover:border-green-600 hover:-translate-y-1 transition duration-300">
+                    class="bg-[#171b20] border border-[#292e35] rounded-xl overflow-hidden hover:border-pink-600 hover:-translate-y-1 transition duration-300">
 
                     {{-- Gambar --}}
                     <div class="h-56 bg-white relative overflow-hidden">
@@ -74,7 +74,7 @@
                         @endif
 
                         <span
-                            class="absolute top-3 left-3 bg-green-600 text-white text-xs font-bold px-3 py-1 rounded-md">
+                            class="absolute top-3 left-3 bg-pink-600 text-white text-xs font-bold px-3 py-1 rounded-md">
                             SEWA
                         </span>
 
@@ -91,7 +91,7 @@
                             {{ $peralatan->kode_peralatan }}
                         </p>
 
-                        <h3 class="text-lg font-bold mt-2 min-h-[56px] text-white hover:text-green-500 transition">
+                        <h3 class="text-lg font-bold mt-2 min-h-[56px] text-white hover:text-pink-500 transition">
                             {{ $peralatan->nama_peralatan }}
                         </h3>
 
@@ -105,7 +105,7 @@
                                 Harga sewa
                             </p>
 
-                            <p class="text-xl font-bold text-green-500 mt-1">
+                            <p class="text-xl font-bold text-pink-500 mt-1">
                                 Rp {{ number_format($peralatan->harga_sewa, 0, ',', '.') }}
 
                                 <span class="text-sm text-gray-400 font-normal">
@@ -124,7 +124,7 @@
                             <span
                                 class="text-xs px-3 py-1 rounded-full
                                 {{ strtolower($peralatan->kondisi) == 'baik'
-                                    ? 'bg-green-900/50 text-green-400'
+                                    ? 'bg-pink-900/50 text-pink-400'
                                     : 'bg-yellow-900/50 text-yellow-400' }}">
                                 {{ $peralatan->kondisi }}
                             </span>
@@ -137,19 +137,19 @@
                             {{-- Tombol Sewa --}}
                             @auth
                                 <a href="{{ route('customer.peralatan.sewa', $peralatan->id) }}"
-                                    class="text-center bg-green-700 hover:bg-green-600 text-white py-3 rounded-lg font-semibold text-sm transition">
+                                    class="text-center bg-pink-700 hover:bg-pink-600 text-white py-3 rounded-lg font-semibold text-sm transition">
                                     Sewa Sekarang
                                 </a>
                             @else
                                 <a href="{{ route('login', ['redirect' => route('customer.peralatan.sewa', $peralatan->id)]) }}"
-                                    class="text-center bg-green-700 hover:bg-green-600 text-white py-3 rounded-lg font-semibold text-sm transition">
+                                    class="text-center bg-pink-700 hover:bg-pink-600 text-white py-3 rounded-lg font-semibold text-sm transition">
                                     Sewa Sekarang
                                 </a>
                             @endauth
 
                             {{-- Tombol Detail --}}
                             <a href="{{ route('customer.peralatan.show', $peralatan->id) }}"
-                                class="text-center border border-green-600 text-green-500 hover:bg-green-600 hover:text-white py-3 rounded-lg font-semibold text-sm transition">
+                                class="text-center border border-pink-600 text-pink-500 hover:bg-pink-600 hover:text-white py-3 rounded-lg font-semibold text-sm transition">
                                 Lihat Detail
                             </a>
 
@@ -183,10 +183,16 @@
             {{ $peralatans->links() }}
         </div>
 
+        {{-- Kembali ke Beranda --}}
+        <a href="{{ route('landing') }}"
+            class="inline-block mt-6 text-white-10 hover:text-pink-400 hover:underline transition">
+            ← Kembali ke Beranda
+        </a>
+
         {{-- Footer --}}
         <footer class="border-t border-white/10 mt-16 pt-6 pb-6 text-center">
             <p class="text-gray-500 text-sm">
-                © {{ date('Y') }} CampRent. Temukan Petualanganmu.
+                © {{ date('Y') }} DJD TrckRental. Temukan Petualanganmu!!
             </p>
         </footer>
 

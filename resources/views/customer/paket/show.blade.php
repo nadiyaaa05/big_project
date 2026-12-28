@@ -1,4 +1,4 @@
-<x-layouts.customer title="Detail Paket - DJD Rental Outdoor">
+<x-layouts.customer title="Detail Paket - DJD TrckRental">
 
     <x-customer.navbar-landing />
 
@@ -6,7 +6,7 @@
 
         {{-- Tombol Kembali --}}
         <a href="{{ route('customer.paket.index') }}"
-            class="inline-flex items-center gap-2 text-emerald-500 hover:text-emerald-400 text-sm font-medium transition">
+            class="inline-flex items-center gap-2 text-pink-500 hover:text-pink-400 text-sm font-medium transition">
             ← Kembali ke Paket Penyewaan
         </a>
 
@@ -16,7 +16,7 @@
             {{-- Informasi Paket --}}
             <div class="rounded-2xl border border-white/10 bg-[#1b2027] p-6 md:p-7">
 
-                <div class="mb-5 inline-block rounded-full bg-emerald-900/40 px-4 py-2 text-xs font-bold text-emerald-400">
+                <div class="mb-5 inline-block rounded-full bg-pink-900/40 px-4 py-2 text-xs font-bold text-pink-400">
                     PAKET PENYEWAAN
                 </div>
 
@@ -34,12 +34,12 @@
                         Harga Paket
                     </p>
 
-                    <h2 class="text-3xl font-bold text-emerald-500">
+                    <h2 class="text-3xl font-bold text-pink-500">
                         Rp {{ number_format($paket->harga, 0, ',', '.') }}
                     </h2>
 
                     <p class="mt-2 text-sm text-gray-500">
-                        Durasi penyewaan: {{ $paket->lama_sewa }} hari
+                        Durasi penyewaan: {{ $paket->lama_sewa }}
                     </p>
                 </div>
 
@@ -47,12 +47,12 @@
                 <div class="mt-8">
                     @auth
                         <a href="{{ route('customer.paket.sewa', $paket->id) }}"
-                            class="block rounded-xl bg-emerald-700 py-3.5 text-center font-semibold text-white transition hover:bg-emerald-600">
+                            class="block rounded-xl bg-pink-700 py-3.5 text-center font-semibold text-white transition hover:bg-pink-600">
                             Sewa Paket Sekarang →
                         </a>
                     @else
                         <a href="{{ route('login', ['redirect' => route('customer.paket.sewa', $paket->id)]) }}"
-                            class="block rounded-xl bg-emerald-700 py-3.5 text-center font-semibold text-white transition hover:bg-emerald-600">
+                            class="block rounded-xl bg-pink-700 py-3.5 text-center font-semibold text-white transition hover:bg-pink-600">
                             Login untuk Menyewa →
                         </a>
 
@@ -87,8 +87,7 @@
 
                                     @if ($item->gambar)
                                         <img src="{{ asset('storage/' . $item->gambar) }}"
-                                            alt="{{ $item->nama_peralatan }}"
-                                            class="h-full w-full object-contain p-2">
+                                            alt="{{ $item->nama_peralatan }}" class="h-full w-full object-contain p-2">
                                     @else
                                         <div class="flex h-full w-full items-center justify-center text-2xl">
                                             🏕️
@@ -118,9 +117,7 @@
                         @endforeach
 
                     </div>
-
                 @else
-
                     <div class="rounded-xl border border-white/10 bg-[#171b20] py-12 text-center">
                         <p class="mb-3 text-4xl">🏕️</p>
 

@@ -19,6 +19,7 @@ class DatabaseSeeder extends Seeder
         $this->call([
             CategorySeeder::class,
             PeralatanSeeder::class,
+            PaketPenyewaanSeeder::class,
         ]);
         // User::factory(10)->create();
 

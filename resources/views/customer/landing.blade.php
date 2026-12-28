@@ -1,4 +1,3 @@
-
 <x-layouts.customer>
     {{-- Navbar --}}
     <x-customer.navbar-landing />
@@ -12,7 +11,7 @@
 
             <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
                 <div>
-                    <span class="text-green-500 text-sm font-semibold tracking-wider uppercase">
+                    <span class="text-pink-500 text-sm font-semibold tracking-wider uppercase">
                         Pilihan Kami
                     </span>
 
@@ -39,9 +38,7 @@
                 <div class="mt-8">
                     {{ $pakets->links() }}
                 </div>
-
             @else
-
                 <div class="bg-[#242424] border border-white/10 rounded-xl p-12 text-center">
                     <div class="text-5xl mb-4">🏕️</div>
 
@@ -59,23 +56,23 @@
         </div>
     </section>
 
-    
+
     <section id="tentang" class="bg-[#171717] py-20">
         <div class="max-w-7xl mx-auto px-6 text-center">
 
-            <span class="text-green-500 text-sm font-semibold uppercase tracking-wider">
+            <span class="text-pink-500 text-sm font-semibold uppercase tracking-wider">
                 Tentang Kami
             </span>
 
             <h2 class="text-3xl font-bold text-white mt-3">
-                Petualangan Lebih Mudah Bersama DJD Rental Outdoor
+                Petualangan Lebih Mudah Bersama DJD TrckRental
             </h2>
 
             <p class="text-gray-400 max-w-3xl mx-auto mt-5 leading-relaxed">
-                CampRent merupakan sistem informasi penyewaan peralatan outdoor
+                DJD TrcakRental merupakan sistem informasi penyewaan peralatan outdoor
                 berbasis web yang membantu customer menemukan dan menyewa
                 perlengkapan kegiatan outdoor melalui pilihan paket penyewaan.
-                Dengan CampRent, proses penyewaan menjadi lebih praktis dan terorganisir.
+                Dengan DJD TrckRental, proses penyewaan menjadi lebih praktis dan terorganisir.
             </p>
 
         </div>

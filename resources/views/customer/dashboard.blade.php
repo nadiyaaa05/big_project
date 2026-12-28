@@ -1,4 +1,4 @@
-<x-layouts.customer title="Dashboard Customer - CampRent">
+<x-layouts.customer title="Dashboard Customer">
 
     {{-- Navbar Dashboard --}}
     <x-customer.navbar-dashboard />
@@ -10,15 +10,15 @@
             text-white p-8 rounded-2xl mb-8">
 
             <h2 class="text-2xl font-bold">
-                Halo, {{ auth()->user()->name }}! 👋
+                Halo, {{ auth()->user()->name }}!
             </h2>
 
-            <p class="mt-2 text-gray-400">
-                Selamat datang di CampRent.
+            <p class="mt-2 text-gray-400 font-semibold">
+                Selamat datang di DJD TcrkRental.
                 Temukan perlengkapan outdoor terbaik untuk petualanganmu.
             </p>
 
-            <p class="mt-4 text-sm text-green-500">
+            <p class="mt-4 text-sm text-pink-500">
                 Siap untuk petualangan berikutnya?
             </p>
         </section>
@@ -34,15 +34,15 @@
             <a href="{{ route('customer.peralatan.index') }}"
                 class="group bg-[#222222] rounded-xl p-6
                 border border-[#393939] shadow-sm
-                hover:border-green-500 hover:-translate-y-2
-                hover:shadow-xl hover:shadow-green-500/10
+                hover:border-pink-500 hover:-translate-y-2
+                hover:shadow-xl hover:shadow-pink-500/10
                 transition-all duration-300">
 
                 <div class="text-4xl mb-4 group-hover:scale-110 transition">
                     🎒
                 </div>
 
-                <h4 class="font-bold text-lg text-white group-hover:text-green-500 transition">
+                <h4 class="font-bold text-lg text-white group-hover:text-pink-500 transition">
                     Katalog Peralatan
                 </h4>
 
@@ -56,15 +56,15 @@
             <a href="{{ route('customer.paket.index') }}"
                 class="group bg-[#222222] rounded-xl p-6
                 border border-[#393939] shadow-sm
-                hover:border-green-500 hover:-translate-y-2
-                hover:shadow-xl hover:shadow-green-500/10
+                hover:border-pink-500 hover:-translate-y-2
+                hover:shadow-xl hover:shadow-pink-500/10
                 transition-all duration-300">
 
                 <div class="text-4xl mb-4 group-hover:scale-110 transition">
                     🏕️
                 </div>
 
-                <h4 class="font-bold text-lg text-white group-hover:text-green-500 transition">
+                <h4 class="font-bold text-lg text-white group-hover:text-pink-500 transition">
                     Paket Penyewaan
                 </h4>
 
@@ -78,15 +78,15 @@
             <a href="{{ route('customer.riwayat.index') }}"
                 class="group bg-[#222222] rounded-xl p-6
                 border border-[#393939] shadow-sm
-                hover:border-green-500 hover:-translate-y-2
-                hover:shadow-xl hover:shadow-green-500/10
+                hover:border-pink-500 hover:-translate-y-2
+                hover:shadow-xl hover:shadow-pink-500/10
                 transition-all duration-300">
 
                 <div class="text-4xl mb-4 group-hover:scale-110 transition">
                     📋
                 </div>
 
-                <h4 class="font-bold text-lg text-white group-hover:text-green-500 transition">
+                <h4 class="font-bold text-lg text-white group-hover:text-pink-500 transition">
                     Riwayat Penyewaan
                 </h4>
 
@@ -97,33 +97,14 @@
 
         </div>
 
-        {{-- Informasi --}}
-        <section class="bg-[#222222] rounded-xl shadow-sm
-            border border-[#393939] p-6 mt-8
-            hover:border-green-500/50 transition">
-
-            <h3 class="font-bold text-lg text-white mb-2">
-                Informasi
-            </h3>
-
-            <p class="text-sm text-gray-400">
-                Pastikan kamu memeriksa ketersediaan peralatan
-                dan tanggal penyewaan sebelum melakukan pemesanan.
-            </p>
-        </section>
-
         {{-- Footer --}}
-        <footer class="border-t border-[#292929] mt-10 pt-6 pb-3
-            flex flex-col sm:flex-row justify-between gap-3">
+        <footer
+            class="border-t border-[#292929] mt-10 pt-6 pb-3
+            flex flex-col sm:flex-row justify-center gap-3">
 
             <p class="text-xs text-gray-500">
-                © {{ date('Y') }} CampRent.
+                © {{ date('Y') }} DJD TrckRental. Temukan Petualanganmu!!
             </p>
-
-            <p class="text-xs text-gray-500">
-                Built with Laravel & Tailwind CSS.
-            </p>
-
         </footer>
 
     </main>

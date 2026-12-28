@@ -16,7 +16,7 @@ class PeralatanController extends Controller
             ->when($search, function ($query) use ($search) {
                 $query->where('nama_peralatan', 'like', "%{$search}%")->orWhereHas('kategori', function ($q) use ($search) {
                     $q->where('name', 'like', "%{$search}%");
-                });
+                })->orWhere('kode_peralatan', 'like', "%{$search}%");
             })
             ->latest()
             ->paginate(10)

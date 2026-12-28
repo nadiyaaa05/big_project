@@ -17,7 +17,7 @@
         <!-- Header -->
         <div class="text-center mb-8">
 
-            <div class="w-20 h-20 rounded-full bg-red-600 flex items-center justify-center mx-auto mb-5">
+            <div class="w-20 h-20 rounded-full bg-pink-800 flex items-center justify-center mx-auto mb-5">
 
                 <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none"
                     stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
@@ -66,7 +66,7 @@
                     required
                     class="w-full bg-[#151515] border border-[#444444]
                     rounded-lg px-4 py-3 text-white
-                    focus:outline-none focus:border-red-500">
+                    focus:outline-none focus:border-pink-800">
 
                 @error('email')
                     <p>{{ $message }}</p>
@@ -84,7 +84,7 @@
                 <input type="password" name="password" placeholder="Masukkan password baru" required
                     class="w-full bg-[#151515] border border-[#444444]
                     rounded-lg px-4 py-3 text-white
-                    focus:outline-none focus:border-red-500">
+                    focus:outline-none focus:border-pink-800">
 
                 <p class="text-xs text-gray-500 mt-2">
                     Minimal 8 karakter.
@@ -106,34 +106,26 @@
                 <input type="password" name="password_confirmation" placeholder="Masukkan ulang password baru" required
                     class="w-full bg-[#151515] border border-[#444444]
                     rounded-lg px-4 py-3 text-white
-                    focus:outline-none focus:border-red-500">
+                    focus:outline-none focus:border-pink-800">
 
             </div>
 
             <!-- Button -->
             <button type="submit"
-                class="w-full bg-red-600 hover:bg-red-700 text-white
+                class="w-full bg-pink-600 hover:bg-pink-800 text-white
                 font-semibold py-3 rounded-lg transition duration-300">
-
                 Simpan Password Baru
-
             </button>
 
         </form>
 
         <!-- Back to Login -->
         <p class="text-center text-sm text-gray-400 mt-6">
-
-            <a href="{{ route('login') }}" class="text-red-500 font-semibold hover:underline">
-
+            <a href="{{ route('login') }}" class="text-pink-500 font-semibold hover:underline">
                 Kembali ke Login
-
             </a>
-
         </p>
-
     </div>
-
 </body>
 
 </html>

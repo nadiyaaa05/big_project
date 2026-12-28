@@ -1,4 +1,3 @@
-
 <x-layouts.admin title="Edit Kategori">
 
     {{-- Page Header --}}
@@ -39,16 +38,10 @@
 
                     <label for="name" class="block text-sm font-medium text-gray-300 mb-2">
                         Nama Kategori
-                        <span class="text-red-500">*</span>
                     </label>
 
-                    <input
-                        type="text"
-                        id="name"
-                        name="name"
-                        value="{{ old('name', $kategori->name) }}"
-                        placeholder="Contoh: Peralatan Camping"
-                        required
+                    <input type="text" id="name" name="name" value="{{ old('name', $kategori->name) }}"
+                        placeholder="Contoh: Peralatan Camping" required
                         class="w-full bg-[#171717] border border-white/10 text-white rounded-lg px-4 py-3 outline-none focus:ring-2 focus:ring-red-600 focus:border-red-600 placeholder-gray-600 transition">
 
                     @error('name')
@@ -66,11 +59,7 @@
                         Deskripsi
                     </label>
 
-                    <textarea
-                        id="description"
-                        name="description"
-                        rows="4"
-                        placeholder="Masukkan deskripsi kategori..."
+                    <textarea id="description" name="description" rows="4" placeholder="Masukkan deskripsi kategori..."
                         class="w-full bg-[#171717] border border-white/10 text-white rounded-lg px-4 py-3 outline-none focus:ring-2 focus:ring-red-600 focus:border-red-600 placeholder-gray-600 transition resize-none">{{ old('description', $kategori->description) }}</textarea>
 
                     @error('description')
@@ -85,13 +74,12 @@
                 <div class="flex flex-col-reverse sm:flex-row justify-end gap-3 pt-5 border-t border-white/10">
 
                     <a href="{{ route('admin.kategori.index') }}"
-                        class="text-center bg-[#353535] hover:bg-[#454545] text-gray-300 px-5 py-3 rounded-lg text-sm font-semibold transition">
+                        class="text-center bg-[#353535] hover:bg-stone-700 text-gray-300 px-5 py-3 rounded-lg text-sm font-semibold transition">
                         Batal
                     </a>
 
-                    <button
-                        type="submit"
-                        class="bg-red-600 hover:bg-red-700 text-white px-5 py-3 rounded-lg text-sm font-semibold transition cursor-pointer">
+                    <button type="submit"
+                        class="bg-pink-600 hover:bg-pink-900 text-white px-5 py-3 rounded-lg text-sm font-semibold transition cursor-pointer">
                         Update Kategori
                     </button>
 

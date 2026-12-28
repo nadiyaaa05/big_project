@@ -2,10 +2,10 @@
 
     <x-slot name="header">
         <div class="mb-6">
-            <h2 class="text-2xl font-bold text-white">
+            <h2 class="text-2xl font-bold text-pink-300">
                 Data Transaksi Penyewaan
             </h2>
-            <p class="text-gray-500 mt-1">
+            <p class="text-gray-400 mt-1">
                 Kelola transaksi penyewaan peralatan outdoor dari customer.
             </p>
         </div>
@@ -13,7 +13,7 @@
 
     {{-- Pesan Berhasil --}}
     @if (session('success'))
-        <div class="bg-green-500/10 border border-green-500/20 text-green-400 p-4 rounded-lg mb-5">
+        <div class="bg-pink-500/10 border border-pink-500/20 text-pink-400 p-4 rounded-lg mb-5">
             {{ session('success') }}
         </div>
     @endif
@@ -26,14 +26,13 @@
     @endif
 
     {{-- Tabel Transaksi --}}
-
     <div class="bg-[#242424] border border-white/10 rounded-xl shadow-sm overflow-hidden">
 
         <div class="p-6 border-b border-white/10">
             <h3 class="text-lg font-bold text-white">
                 Daftar Transaksi Customer
             </h3>
-            <p class="text-sm text-gray-500 mt-1">
+            <p class="text-sm text-gray-400 mt-1">
                 Kelola transaksi penyewaan paket dan peralatan.
             </p>
         </div>
@@ -71,16 +70,16 @@
 
                             $statusClass = match (strtolower($item->status)) {
                                 'menunggu' => 'bg-yellow-500/10 text-yellow-400 border-yellow-500/20',
-                                'berhasil' => 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20',
+                                'berhasil' => 'bg-pink-500/10 text-pink-400 border-pink-500/20',
                                 'ditolak' => 'bg-red-500/10 text-red-400 border-red-500/20',
                                 'selesai' => 'bg-blue-500/10 text-blue-400 border-blue-500/20',
                                 default => 'bg-gray-500/10 text-gray-400 border-gray-500/20',
                             };
                         @endphp
 
-                        <tr class="hover:bg-white/[0.03] transition">
+                        <tr class="bg-[#242424] hover:bg-[#2b2b2b] transition">
 
-                            <td class="px-5 py-4 text-gray-500">
+                            <td class="px-5 py-4 text-gray-400">
                                 {{ $loop->iteration }}
                             </td>
 
@@ -91,12 +90,12 @@
                             <td class="px-5 py-4">
                                 @if ($isPaket)
                                     <span
-                                        class="px-3 py-1 rounded-full text-xs bg-purple-500/10 text-purple-400 border border-purple-500/20">
+                                        class="px-3 py-1 rounded-full text-xs bg-pink-500/10 text-pink-400 border border-pink-500/20">
                                         Paket
                                     </span>
                                 @else
                                     <span
-                                        class="px-3 py-1 rounded-full text-xs bg-blue-500/10 text-blue-400 border border-blue-500/20">
+                                        class="px-3 py-1 rounded-full text-xs bg-pink-500/10 text-pink-400 border border-pink-500/20">
                                         Peralatan
                                     </span>
                                 @endif
@@ -122,7 +121,7 @@
                                 {{ $isPaket ? '-' : $item->jumlah . ' Unit' }}
                             </td>
 
-                            <td class="px-5 py-4 text-emerald-400 font-semibold whitespace-nowrap">
+                            <td class="px-5 py-4 text-pink-400 font-semibold whitespace-nowrap">
                                 Rp {{ number_format($item->total_biaya, 0, ',', '.') }}
                             </td>
 
@@ -151,7 +150,7 @@
                                     @method('PUT')
 
                                     <select name="status"
-                                        class="rounded-lg border border-white/10 bg-[#22262c] px-3 py-2 text-xs text-white">
+                                        class="rounded-lg border border-white/10 bg-[#333333] px-3 py-2 text-xs text-white outline-none focus:ring-2 focus:ring-pink-500">
 
                                         <option value="Menunggu" @selected($item->status == 'Menunggu')>
                                             Menunggu
@@ -172,7 +171,7 @@
                                     </select>
 
                                     <button type="submit"
-                                        class="rounded-lg bg-emerald-500 px-3 py-2 text-xs font-semibold text-white hover:bg-emerald-600">
+                                        class="rounded-lg bg-pink-600 px-3 py-2 text-xs font-semibold text-white hover:bg-pink-700 transition">
                                         Simpan
                                     </button>
 
@@ -185,7 +184,7 @@
                     @empty
 
                         <tr>
-                            <td colspan="12" class="py-10 text-center text-gray-500">
+                            <td colspan="12" class="py-10 text-center text-gray-400">
                                 Belum ada transaksi penyewaan.
                             </td>
                         </tr>
@@ -197,9 +196,8 @@
     </div>
 
     <a href="{{ route('admin.dashboard') }}"
-        class="inline-flex items-center gap-2 mt-6 text-red-500 hover:text-red-400 hover:underline transition">
+        class="inline-flex items-center gap-2 mt-6 text-white-10 hover:text-pink-400 hover:underline transition">
         ← Kembali ke Dashboard
     </a>
-
 
 </x-layouts.admin>

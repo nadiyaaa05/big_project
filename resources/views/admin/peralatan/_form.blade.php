@@ -3,7 +3,7 @@
     {{-- Kode Peralatan --}}
     <div>
         <label class="block mb-2 text-sm font-medium text-gray-300">
-            Kode Peralatan <span class="text-red-500">*</span>
+            Kode Peralatan
         </label>
 
         <input type="text" name="kode_peralatan" value="{{ old('kode_peralatan', $peralatan->kode_peralatan ?? '') }}"
@@ -18,12 +18,11 @@
     {{-- Nama Peralatan --}}
     <div>
         <label class="block mb-2 text-sm font-medium text-gray-300">
-            Nama Peralatan <span class="text-red-500">*</span>
+            Nama Peralatan
         </label>
 
-        <input type="text" name="nama_peralatan"
-            value="{{ old('nama_peralatan', $peralatan->nama_peralatan ?? '') }}" placeholder="Contoh: Tenda Camping"
-            required
+        <input type="text" name="nama_peralatan" value="{{ old('nama_peralatan', $peralatan->nama_peralatan ?? '') }}"
+            placeholder="Contoh: Tenda Camping" required
             class="w-full bg-[#171717] border border-white/10 text-white rounded-lg p-3 outline-none focus:ring-2 focus:ring-red-600 placeholder-gray-600">
 
         @error('nama_peralatan')
@@ -34,7 +33,7 @@
     {{-- Kategori --}}
     <div>
         <label class="block mb-2 text-sm font-medium text-gray-300">
-            Kategori <span class="text-red-500">*</span>
+            Kategori
         </label>
 
         <select name="kategori_id" required
@@ -62,7 +61,7 @@
     {{-- Harga Sewa --}}
     <div>
         <label class="block mb-2 text-sm font-medium text-gray-300">
-            Harga Sewa per Hari (Rp) <span class="text-red-500">*</span>
+            Harga Sewa per Hari (Rp)
         </label>
 
         <input type="number" name="harga_sewa" value="{{ old('harga_sewa', $peralatan->harga_sewa ?? '') }}"
@@ -77,7 +76,7 @@
     {{-- Stok --}}
     <div>
         <label class="block mb-2 text-sm font-medium text-gray-300">
-            Stok <span class="text-red-500">*</span>
+            Stok
         </label>
 
         <input type="number" name="stok" value="{{ old('stok', $peralatan->stok ?? '') }}"
@@ -92,7 +91,7 @@
     {{-- Kondisi --}}
     <div>
         <label class="block mb-2 text-sm font-medium text-gray-300">
-            Kondisi <span class="text-red-500">*</span>
+            Kondisi
         </label>
 
         <select name="kondisi" required
@@ -124,7 +123,7 @@
         </label>
 
         <input type="file" name="gambar" id="gambar" accept="image/*" onchange="previewGambar(event)"
-            class="w-full bg-[#171717] border border-white/10 text-gray-400 rounded-lg p-3 outline-none focus:ring-2 focus:ring-red-600 file:bg-red-600 file:text-white file:border-0 file:rounded-md file:px-4 file:py-2 file:mr-3 file:cursor-pointer">
+            class="w-full bg-[#171717] border border-white/10 text-gray-400 rounded-lg p-3 outline-none focus:ring-2 focus:ring-red-600 file:bg-pink-600 file:text-white file:border-0 file:rounded-md file:px-4 file:py-2 file:mr-3 file:cursor-pointer">
 
         @error('gambar')
             <p class="text-red-400 text-sm mt-2">{{ $message }}</p>

@@ -1,4 +1,3 @@
-
 <x-layouts.admin title="Detail Peralatan">
 
     <x-slot name="header">
@@ -7,7 +6,7 @@
                 Detail Peralatan
             </h2>
             <p class="text-gray-500 mt-1">
-                Informasi lengkap mengenai peralatan CampRent.
+                Informasi lengkap mengenai peralatan DJD TrckRental.
             </p>
         </div>
     </x-slot>
@@ -24,11 +23,10 @@
                 </p>
             </div>
 
-            @if($peralatan->gambar)
+            @if ($peralatan->gambar)
                 <div class="mb-6">
-                    <img src="{{ asset('storage/' . $peralatan->gambar) }}"
-                         alt="{{ $peralatan->nama_peralatan }}"
-                         class="w-full h-64 object-cover rounded-lg border border-white/10">
+                    <img src="{{ asset('storage/' . $peralatan->gambar) }}" alt="{{ $peralatan->nama_peralatan }}"
+                        class="w-full h-64 object-cover rounded-lg border border-white/10">
                 </div>
             @endif
 
@@ -71,9 +69,10 @@
 
                 <div>
                     <p class="text-sm text-gray-500 mb-1">Kondisi</p>
-                    <span class="inline-block px-3 py-1 rounded-full text-xs font-semibold
+                    <span
+                        class="inline-block px-3 py-1 rounded-full text-xs font-semibold
                         {{ strtolower($peralatan->kondisi) == 'baik'
-                            ? 'bg-green-500/10 text-green-400'
+                            ? 'bg-pink-500/10 text-pink-400'
                             : 'bg-yellow-500/10 text-yellow-400' }}">
                         {{ $peralatan->kondisi }}
                     </span>
@@ -91,12 +90,12 @@
             <div class="mt-8 pt-5 border-t border-white/10 flex justify-end gap-3">
 
                 <a href="{{ route('admin.peralatan.index') }}"
-                   class="px-5 py-3 rounded-lg border border-white/10 text-gray-300 hover:bg-white/5 transition">
+                    class="px-5 py-3 rounded-lg border border-white/10 text-gray-300 hover:bg-white/5 transition">
                     Kembali
                 </a>
 
                 <a href="{{ route('admin.peralatan.edit', $peralatan->id) }}"
-                   class="bg-red-600 hover:bg-red-700 text-white px-5 py-3 rounded-lg font-semibold transition">
+                    class="bg-pink-600 hover:bg-pink-700 text-white px-5 py-3 rounded-lg font-semibold transition">
                     Edit Peralatan
                 </a>
 

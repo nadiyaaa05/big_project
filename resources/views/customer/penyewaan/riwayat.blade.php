@@ -1,20 +1,20 @@
-<x-layouts.customer title="Riwayat Penyewaan - CampRent">
+<x-layouts.customer title="Riwayat Penyewaan">
 
     <div class="mx-auto max-w-7xl space-y-10 px-4 py-8 sm:px-6 lg:px-8 lg:py-12">
 
         {{-- Header --}}
         <div class="mb-4 pt-4">
-            <p class="mb-4 text-xs font-bold uppercase tracking-[0.2em] text-emerald-400">
+            <span class="text-pink-500 text-sm font-semibold tracking-wider uppercase">
                 Aktivitas Penyewaan
-            </p>
+                </p>
 
-            <h1 class="text-3xl font-bold tracking-tight text-white md:text-4xl">
-                Riwayat Penyewaan
-            </h1>
+                <h1 class="text-3xl font-bold tracking-tight text-white md:text-4xl">
+                    Riwayat <span class="text-pink-500">Penyewaan</span>
+                </h1>
 
-            <p class="mt-4 text-sm leading-relaxed text-gray-400">
-                Pantau dan periksa status transaksi penyewaan paket maupun peralatan outdoor kamu.
-            </p>
+                <p class="mt-4 text-sm leading-relaxed text-gray-400">
+                    Pantau dan periksa status transaksi penyewaan paket maupun peralatan outdoor kamu.
+                </p>
         </div>
 
         <x-alert />
@@ -36,9 +36,10 @@
                     </p>
                 </div>
 
-                <span class="w-fit rounded-lg border border-white/10 bg-white/[0.04] px-4 py-2.5 text-sm text-gray-300">
+                <span
+                    class="w-fit rounded-lg border border-white/10 bg-white/[0.04] px-4 py-2.5 text-sm text-gray-300 hover:bg-pink-500/10 hover:border-pink-500/40 hover:shadow-lg hover:shadow-pink-900/20 transition duration-300 cursor-pointer">
                     Total:
-                    <span class="ml-1 font-bold text-emerald-400">
+                    <span class="ml-1 font-bold text-pink-400">
                         {{ $transaksis->count() }} Transaksi
                     </span>
                 </span>
@@ -115,7 +116,7 @@
                                     {{ $isPaket ? '-' : $item->jumlah . ' Unit' }}
                                 </td>
 
-                                <td class="whitespace-nowrap px-6 py-5 font-bold text-emerald-400">
+                                <td class="whitespace-nowrap px-6 py-5 font-bold text-pink-400">
                                     Rp {{ number_format($item->total_biaya, 0, ',', '.') }}
                                 </td>
 
@@ -143,7 +144,7 @@
                                     </p>
 
                                     <a href="{{ route('customer.paket.index') }}"
-                                        class="mt-5 inline-block rounded-xl bg-emerald-500 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-emerald-600">
+                                        class="mt-5 inline-block rounded-xl bg-pink-500 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-pink-600">
                                         Lihat Paket Penyewaan
                                     </a>
 
@@ -165,7 +166,7 @@
             @endif
         </div>
         <a href="{{ route('customer.dashboard') }}"
-            class="inline-block mt-8 text-green-500 hover:text-green-400 transition">
+            class="inline-block mt-6 text-white-10 hover:text-pink-400 hover:underline transition">
             ← Kembali ke Dashboard
         </a>
     </div>

@@ -7,12 +7,12 @@
 
         {{-- Judul --}}
         <div class="mb-8">
-            <span class="text-green-500 text-sm font-semibold tracking-wider uppercase">
-                Pilihan Petualangan
+            <span class="text-pink-500 text-sm font-semibold tracking-wider uppercase">
+                Pilih Alat PetualanganMu
             </span>
 
             <h1 class="text-3xl font-bold mt-2">
-                Paket <span class="text-green-500">Penyewaan</span>
+                Paket <span class="text-pink-500">Penyewaan</span>
             </h1>
 
             <p class="text-gray-400 mt-2">
@@ -27,18 +27,18 @@
 
                 <a href="{{ route('customer.paket.sewa', $paket->id) }}"
                     class="group flex flex-col h-full bg-[#171b20] border border-[#292e35]
-                    rounded-xl p-6 hover:border-green-600
+                    rounded-xl p-6 hover:border-pink-600
                     hover:-translate-y-1 transition duration-300">
 
                     {{-- Label --}}
                     <div>
-                        <span class="bg-green-700 text-white text-xs px-3 py-1 rounded">
+                        <span class="bg-pink-700 text-white text-xs px-3 py-1 rounded">
                             PAKET PENYEWAAN
                         </span>
                     </div>
 
                     {{-- Nama Paket --}}
-                    <h2 class="text-xl font-bold mt-5 group-hover:text-green-500 transition">
+                    <h2 class="text-xl font-bold mt-5 group-hover:text-pink-500 transition">
                         {{ $paket->nama_paket }}
                     </h2>
 
@@ -46,12 +46,12 @@
                     <div class="mt-5">
                         <p class="text-gray-500 text-sm">Harga Paket</p>
 
-                        <p class="text-2xl font-bold text-green-500 mt-1">
+                        <p class="text-2xl font-bold text-pink-500 mt-1">
                             Rp {{ number_format($paket->harga, 0, ',', '.') }}
                         </p>
 
                         <p class="text-gray-400 text-sm">
-                            / {{ $paket->lama_sewa }} hari
+                            / {{ $paket->lama_sewa }}
                         </p>
                     </div>
 
@@ -67,7 +67,7 @@
                             @forelse ($paket->daftarPeralatan as $peralatan)
                                 <div class="flex justify-between items-center text-sm text-gray-400">
                                     <span>{{ $peralatan->nama_peralatan }}</span>
-                                    <span class="text-green-500">✓</span>
+                                    <span class="text-pink-500">✓</span>
                                 </div>
 
                             @empty
@@ -82,7 +82,7 @@
 
                     {{-- Tombol Sewa --}}
                     <div
-                        class="text-center bg-green-600 group-hover:bg-green-700
+                        class="text-center bg-pink-600 group-hover:bg-pink-700
                         text-white font-semibold py-3 rounded-lg mt-6 transition">
                         Sewa Sekarang →
                     </div>
@@ -117,7 +117,8 @@
         </div>
 
         {{-- Kembali ke Beranda --}}
-        <a href="{{ route('landing') }}" class="inline-block mt-8 text-green-500 hover:text-green-400 transition">
+        <a href="{{ route('landing') }}"
+            class="inline-block mt-6 text-white-10 hover:text-pink-400 hover:underline transition">
             ← Kembali ke Beranda
         </a>
 

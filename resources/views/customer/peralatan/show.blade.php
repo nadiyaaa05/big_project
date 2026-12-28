@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Detail Peralatan - CampRent</title>
+    <title>Detail Peralatan</title>
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 
@@ -15,15 +15,15 @@
         <div class="max-w-7xl mx-auto px-6 py-5 flex justify-between items-center">
 
             <a href="{{ route('landing') }}" class="text-2xl font-bold">
-                CAMP<span class="text-green-500">RENT</span>
+                DJD<span class="text-pink-500">TrckRental</span>
             </a>
 
             <div class="flex gap-8 text-gray-400">
-                <a href="{{ route('customer.peralatan.index') }}" class="hover:text-green-500">
+                <a href="{{ route('customer.peralatan.index') }}" class="hover:text-pink-500">
                     Katalog
                 </a>
 
-                <a href="{{ route('landing') }}" class="hover:text-green-500">
+                <a href="{{ route('landing') }}" class="hover:text-pink-500">
                     Dashboard
                 </a>
             </div>
@@ -34,7 +34,8 @@
     <!-- Konten -->
     <main class="max-w-5xl mx-auto px-6 py-12">
 
-        <a href="{{ route('customer.peralatan.index') }}" class="text-green-500 hover:text-green-400">
+        <a href="{{ route('customer.peralatan.index') }}"
+            class="inline-block mt-6 text-white-10 hover:text-pink-400 hover:underline transition">
             ← Kembali ke Katalog
         </a>
 
@@ -59,7 +60,7 @@
             <!-- Informasi -->
             <div>
 
-                <span class="bg-green-700 text-white text-xs px-3 py-1 rounded">
+                <span class="bg-pink-700 text-white text-xs px-3 py-1 rounded">
                     TERSEDIA
                 </span>
 
@@ -81,7 +82,7 @@
                         Harga Sewa
                     </p>
 
-                    <h2 class="text-3xl font-bold text-green-500 mt-2">
+                    <h2 class="text-3xl font-bold text-pink-500 mt-2">
                         Rp {{ number_format($peralatan->harga_sewa, 0, ',', '.') }}
                         <span class="text-sm text-gray-400">/ hari</span>
                     </h2>
@@ -122,7 +123,7 @@
                 ← Katalog Peralatan
             </a> --}}
 
-            {{-- <a href="{{ route('dashboard') }}" class="bg-green-700 hover:bg-green-600 px-5 py-3 rounded-lg">
+            {{-- <a href="{{ route('dashboard') }}" class="bg-pink-700 hover:bg-pink-600 px-5 py-3 rounded-lg">
                 Dashboard Customer
             </a> --}}
 

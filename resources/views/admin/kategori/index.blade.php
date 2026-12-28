@@ -1,21 +1,21 @@
-
 <x-layouts.admin title="Kategori Peralatan">
 
     {{-- Page Header --}}
     <x-slot name="header">
         <div class="flex justify-between items-center mb-6">
             <div>
-                <h2 class="text-2xl font-bold text-white">
+                <h2 class="text-2xl font-bold text-pink-300">
                     Kategori Peralatan
                 </h2>
 
-                <p class="text-gray-500 mt-1">
+                <p class="text-gray-400 mt-1">
                     Kelola kategori peralatan outdoor.
                 </p>
             </div>
 
             <a href="{{ route('admin.kategori.create') }}"
-                class="bg-red-600 hover:bg-red-700 text-white px-4 py-2.5 rounded-lg text-sm font-semibold transition duration-200">
+                class="inline-flex items-center justify-center bg-white/10
+                hover:bg-pink-700 text-white px-5 py-3 rounded-lg text-sm font-semibold transition">
                 + Tambah Kategori
             </a>
         </div>
@@ -23,7 +23,7 @@
 
     {{-- Notifikasi Sukses --}}
     @if (session('success'))
-        <div class="bg-green-500/10 border border-green-500/20 text-green-400 p-4 rounded-lg mb-5">
+        <div class="bg-pink-500/10 border border-pink-500/20 text-pink-400 p-4 rounded-lg mb-5">
             {{ session('success') }}
         </div>
     @endif
@@ -36,26 +36,20 @@
     @endif
 
     {{-- Konten Utama --}}
-    <div class="bg-[#242424] rounded-xl shadow-sm border border-white/10 p-6">
+    <div class="bg-[#1c1c1c] rounded-xl shadow-sm border border-white/10 p-6">
 
         {{-- Pencarian --}}
-        <form action="{{ route('admin.kategori.index') }}" method="GET"
-            class="flex flex-col sm:flex-row gap-3 mb-6">
+        <form action="{{ route('admin.kategori.index') }}" method="GET" class="flex flex-col sm:flex-row gap-3 mb-6">
 
-            <input
-                type="text"
-                name="search"
-                value="{{ request('search') }}"
-                placeholder="Cari kategori..."
-                class="flex-1 bg-[#171717] border border-white/10 text-white rounded-lg px-4 py-2 outline-none focus:ring-2 focus:ring-red-600 placeholder-gray-500">
+            <input type="text" name="search" value="{{ request('search') }}" placeholder="Cari kategori..."
+                class="flex-1 bg-[#171717] border border-white/10 text-white rounded-lg px-4 py-2 outline-none focus:ring-2 focus:ring-pink-600 placeholder-gray-500">
 
-            <button type="submit"
-                class="bg-red-700 hover:bg-red-800 text-white px-5 py-2 rounded-lg transition">
+            <button type="submit" class="bg-pink-600 hover:bg-pink-700 text-white px-5 py-2 rounded-lg transition">
                 Cari
             </button>
 
             <a href="{{ route('admin.kategori.index') }}"
-                class="bg-gray-600 hover:bg-gray-700 text-white px-5 py-2 rounded-lg text-center transition">
+                class="bg-[#333333] hover:bg-[#404040] text-gray-200 px-5 py-2 rounded-lg text-center transition">
                 Reset
             </a>
 
@@ -78,8 +72,7 @@
                 <tbody>
 
                     @forelse($categories as $category)
-
-                        <tr class="bg-[#2b2b2b] hover:bg-[#353535] transition">
+                        <tr class="bg-[#242424] hover:bg-[#202820] transition">
 
                             <td class="p-4 text-gray-400">
                                 {{ $categories->firstItem() + $loop->index }}
@@ -98,21 +91,19 @@
 
                                     {{-- Edit --}}
                                     <a href="{{ route('admin.kategori.edit', $category->id) }}"
-                                        class="bg-yellow-500 hover:bg-yellow-600 text-white px-3 py-2 rounded-lg text-sm transition">
+                                        class="bg-white/10 hover:bg-pink-700 text-white px-4 py-2 rounded-lg text-sm font-medium transition">
                                         Edit
                                     </a>
 
                                     {{-- Hapus --}}
-                                    <form
-                                        action="{{ route('admin.kategori.destroy', $category->id) }}"
-                                        method="POST"
+                                    <form action="{{ route('admin.kategori.destroy', $category->id) }}" method="POST"
                                         onsubmit="return confirm('Yakin ingin menghapus kategori ini?')">
 
                                         @csrf
                                         @method('DELETE')
 
                                         <button type="submit"
-                                            class="bg-red-600 hover:bg-red-700 text-white px-3 py-2 rounded-lg text-sm transition">
+                                            class="bg-white/10 hover:bg-pink-700 text-white px-4 py-2 rounded-lg text-sm font-medium transition">
                                             Hapus
                                         </button>
 
@@ -130,7 +121,6 @@
                                 Belum ada data kategori.
                             </td>
                         </tr>
-
                     @endforelse
 
                 </tbody>
@@ -148,7 +138,7 @@
 
     {{-- Kembali ke Dashboard --}}
     <a href="{{ route('admin.dashboard') }}"
-        class="inline-block mt-6 text-red-500 hover:text-red-400 hover:underline transition">
+        class="inline-block mt-6 text-white-10 hover:text-pink-400 hover:underline transition">
         ← Kembali ke Dashboard
     </a>
 

@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Profil Saya - DJD Rental Outdoor</title>
+    <title>Profil Saya - DJD TrckRental</title>
 
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
@@ -17,7 +17,7 @@
         px-6 py-4 flex justify-between items-center">
 
         <h1 class="text-xl font-bold">
-            DJD <span class="text-red-500">Rental Outdoor</span>
+            DJD <span class="text-pink-500">TrckRental</span>
         </h1>
 
         <a href="{{ route('customer.dashboard') }}" class="text-sm text-gray-300 hover:text-red-500 transition">
@@ -36,7 +36,7 @@
             <div class="flex flex-col items-center mb-8">
 
                 <div
-                    class="w-24 h-24 rounded-full bg-red-600
+                    class="w-24 h-24 rounded-full bg-pink-600
                     flex items-center justify-center mb-4">
 
                     <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24"
@@ -63,8 +63,8 @@
             <!-- Pesan Berhasil -->
             @if (session('success'))
                 <div
-                    class="bg-green-900/40 border border-green-600
-                    text-green-400 p-4 rounded-lg mb-5">
+                    class="bg-pink-900/40 border border-pink-600
+                    text-pink-400 p-4 rounded-lg mb-5">
 
                     {{ session('success') }}
 
@@ -167,30 +167,21 @@
                 <div class="flex flex-wrap justify-self-center gap-3">
 
                     <button type="submit"
-                        class="bg-red-600 hover:bg-red-700 px-6 py-3
+                        class="bg-pink-600 hover:bg-pink-700 px-6 py-3
                         rounded-lg font-semibold transition duration-300">
-
                         Simpan Perubahan
-
                     </button>
 
                     <a href="{{ route('customer.dashboard') }}"
                         class="bg-[#393939] hover:bg-[#4a4a4a]
                         px-6 py-3 rounded-lg font-semibold
                         transition duration-300">
-
                         Batal
-
                     </a>
-
                 </div>
-
             </form>
-
         </div>
-
     </main>
-
 </body>
 
 </html>

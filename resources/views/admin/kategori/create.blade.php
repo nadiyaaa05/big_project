@@ -1,9 +1,8 @@
-
 <x-layouts.admin title="Tambah Kategori">
 
     {{-- Page Header --}}
     <x-slot name="header">
-        <div class="flex flex-col sm:flex-row justify-between sm:items-center gap-4 mb-6">
+        <div class="flex flex-col sm:flex-row justify-self-start sm:items-center gap-4 mb-6">
 
             <div>
                 <h2 class="text-2xl font-bold text-white">
@@ -14,12 +13,6 @@
                     Tambahkan kategori baru untuk mengelompokkan peralatan camping.
                 </p>
             </div>
-
-            <a href="{{ route('admin.kategori.index') }}"
-                class="inline-flex items-center justify-center bg-[#353535] hover:bg-[#454545] text-gray-300 px-5 py-3 rounded-lg text-sm font-semibold transition">
-                ← Kembali
-            </a>
-
         </div>
     </x-slot>
 
@@ -35,7 +28,7 @@
     @endif
 
     {{-- Form --}}
-    <div class="max-w-3xl bg-[#242424] border border-white/10 rounded-xl p-5 lg:p-8">
+    <div class="max-w-3xl mx-auto bg-[#242424] border border-white/10 rounded-xl p-5 lg:p-8">
 
         <form action="{{ route('admin.kategori.store') }}" method="POST">
 
@@ -46,16 +39,10 @@
 
                 <label for="name" class="block text-sm font-medium text-gray-300 mb-2">
                     Nama Kategori
-                    <span class="text-red-400">*</span>
                 </label>
 
-                <input
-                    type="text"
-                    name="name"
-                    id="name"
-                    value="{{ old('name') }}"
-                    placeholder="Contoh: Tenda, Tas Carrier, Peralatan Masak"
-                    required
+                <input type="text" name="name" id="name" value="{{ old('name') }}"
+                    placeholder="Contoh: Tenda, Tas Carrier, Peralatan Masak" required
                     class="w-full bg-[#171717] border border-white/10 text-white rounded-lg px-4 py-3 outline-none focus:ring-2 focus:ring-red-600 placeholder-gray-500">
 
                 @error('name')
@@ -71,11 +58,7 @@
                     Deskripsi
                 </label>
 
-                <textarea
-                    name="description"
-                    id="description"
-                    rows="4"
-                    placeholder="Masukkan deskripsi kategori..."
+                <textarea name="description" id="description" rows="4" placeholder="Masukkan deskripsi kategori..."
                     class="w-full bg-[#171717] border border-white/10 text-white rounded-lg px-4 py-3 outline-none focus:ring-2 focus:ring-red-600 placeholder-gray-500 resize-none">{{ old('description') }}</textarea>
 
                 @error('description')
@@ -93,7 +76,7 @@
                 </a>
 
                 <button type="submit"
-                    class="bg-red-600 hover:bg-red-700 text-white px-5 py-3 rounded-lg text-sm font-semibold transition">
+                    class="bg-pink-600 hover:bg-pink-800 text-white px-5 py-3 rounded-lg text-sm font-semibold transition">
                     Simpan Kategori
                 </button>
 

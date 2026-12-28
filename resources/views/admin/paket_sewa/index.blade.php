@@ -1,10 +1,9 @@
-
 <x-layouts.admin title="Paket Penyewaan">
 
     <x-slot name="header">
         <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-4 mb-6">
             <div>
-                <h2 class="text-2xl font-bold text-white">
+                <h2 class="text-2xl font-bold text-pink-300">
                     Paket Penyewaan
                 </h2>
                 <p class="text-gray-500 mt-1">
@@ -13,7 +12,7 @@
             </div>
 
             <a href="{{ route('admin.paket.create') }}"
-               class="bg-red-600 hover:bg-red-700 text-white px-4 py-2.5 rounded-lg text-sm font-semibold transition text-center">
+                class="bg-white/10 hover:bg-pink-700 text-white px-4 py-2.5 rounded-lg text-sm font-semibold transition text-center">
                 + Tambah Paket Sewa
             </a>
         </div>
@@ -23,7 +22,7 @@
 
         {{-- Alert --}}
         @if (session('success'))
-            <div class="mb-5 p-4 rounded-lg bg-green-500/10 border border-green-500/20 text-green-400">
+            <div class="mb-5 p-4 rounded-lg bg-pink-500/10 border border-pink-500/20 text-pink-400">
                 {{ session('success') }}
             </div>
         @endif
@@ -35,23 +34,19 @@
         @endif
 
         {{-- Pencarian --}}
-        <form action="{{ route('admin.paket.index') }}" method="GET"
-              class="flex flex-col sm:flex-row gap-3 mb-6">
+        <form action="{{ route('admin.paket.index') }}" method="GET" class="flex flex-col sm:flex-row gap-3 mb-6">
 
-            <input type="text"
-                   name="search"
-                   value="{{ request('search') }}"
-                   placeholder="Cari nama paket..."
-                   class="flex-1 bg-[#333333] border border-white/10 text-white placeholder-gray-500 rounded-lg px-4 py-2.5 outline-none focus:ring-2 focus:ring-red-600">
+            <input type="text" name="search" value="{{ request('search') }}" placeholder="Cari nama paket..."
+                class="flex-1 bg-[#333333] border border-white/10 text-white placeholder-gray-500 rounded-lg px-4 py-2.5 outline-none focus:ring-2 focus:ring-red-600">
 
             <div class="flex gap-2">
                 <button type="submit"
-                        class="bg-red-600 hover:bg-red-700 text-white px-5 py-2.5 rounded-lg transition">
+                    class="bg-pink-600 hover:bg-red-700 text-white px-5 py-2.5 rounded-lg transition">
                     Cari
                 </button>
 
                 <a href="{{ route('admin.paket.index') }}"
-                   class="bg-gray-600 hover:bg-gray-700 text-white px-5 py-2.5 rounded-lg transition">
+                    class="bg-white/10 hover:bg-gray-700 text-white px-5 py-2.5 rounded-lg transition">
                     Reset
                 </a>
             </div>
@@ -92,7 +87,8 @@
                                         @endphp
 
                                         @if ($peralatan)
-                                            <span class="inline-block bg-[#071B2B] text-blue-300 px-2 py-1 rounded text-xs">
+                                            <span
+                                                class="px-3 py-1 rounded-full text-xs bg-pink-500/10 text-pink-400 border border-pink-500/20">
                                                 {{ $peralatan->nama_peralatan }}
                                             </span>
                                         @endif
@@ -112,23 +108,22 @@
                                 <div class="flex justify-center gap-2">
 
                                     <a href="{{ route('admin.paket.edit', $paket->id) }}"
-                                       class="bg-yellow-600 hover:bg-yellow-700 text-white px-3 py-2 rounded-lg text-xs transition">
+                                        class="bg-gray-600 hover:bg-pink-900 text-white px-3 py-2 rounded-lg text-xs transition">
                                         Edit
                                     </a>
 
                                     <a href="{{ route('admin.paket.show', $paket->id) }}"
-                                       class="bg-blue-600 hover:bg-blue-700 text-white px-3 py-2 rounded-lg text-xs transition">
+                                        class="bg-gray-600 hover:bg-pink-700 text-white px-3 py-2 rounded-lg text-xs transition">
                                         Detail
                                     </a>
 
-                                    <form action="{{ route('admin.paket.destroy', $paket->id) }}"
-                                          method="POST"
-                                          onsubmit="return confirm('Yakin ingin menghapus paket ini?')">
+                                    <form action="{{ route('admin.paket.destroy', $paket->id) }}" method="POST"
+                                        onsubmit="return confirm('Yakin ingin menghapus paket ini?')">
                                         @csrf
                                         @method('DELETE')
 
                                         <button type="submit"
-                                                class="bg-red-600 hover:bg-red-700 text-white px-3 py-2 rounded-lg text-xs transition">
+                                            class="bg-gray-600 hover:bg-red-700 text-white px-3 py-2 rounded-lg text-xs transition">
                                             Hapus
                                         </button>
                                     </form>
@@ -160,7 +155,7 @@
     </div>
 
     <a href="{{ route('admin.dashboard') }}"
-        class="inline-block mt-6 text-red-500 hover:text-red-400 hover:underline transition">
+        class="inline-block mt-6 text-white-10 hover:text-pink-400 hover:underline transition">
         ← Kembali ke Dashboard
     </a>
 
