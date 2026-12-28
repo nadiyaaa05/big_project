@@ -18,7 +18,7 @@ class PaketPenyewaanSeeder extends Seeder
                 'nama_paket' => 'Paket Camping 2 Orang',
                 'peralatan' => ['PRL001', 'PRL008', 'PRL009'],
                 'harga' => 60000,
-                'lama_sewa' => '1 Hari',
+                'lama_sewa' => '1',
                 'keterangan' => 'Paket camping untuk dua orang.',
             ],
 
@@ -26,7 +26,7 @@ class PaketPenyewaanSeeder extends Seeder
                 'nama_paket' => 'Paket Camping 4 Orang',
                 'peralatan' => ['PRL002', 'PRL008', 'PRL009'],
                 'harga' => 10000,
-                'lama_sewa' => '1 Hari',
+                'lama_sewa' => '1',
                 'keterangan' => 'Paket camping untuk empat orang.',
             ],
 
@@ -34,7 +34,7 @@ class PaketPenyewaanSeeder extends Seeder
                 'nama_paket' => 'Paket Hiking',
                 'peralatan' => ['PRL004', 'PRL014', 'PRL019'],
                 'harga' => 50000,
-                'lama_sewa' => '1 Hari',
+                'lama_sewa' => '1',
                 'keterangan' => 'Paket perlengkapan untuk kegiatan hiking.',
             ],
         ];
